@@ -65,7 +65,8 @@ a {
   overflow: visible;
   width: fit-content;
   max-width: calc(100% - 0.25rem);
-  padding-right: 0.25rem;
+  /* Vertical ~py-2.5; right ~pr-3 (scaled from hero CTA px-4–px-6) */
+  padding: 0.375rem 0.75rem 0.375rem 0.45rem;
 }
 
 .hero-portrait-card--cyber {
