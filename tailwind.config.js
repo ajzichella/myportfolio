@@ -46,7 +46,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Figtree", "system-ui", "sans-serif"],
-        display: ["Raleway", "Figtree", "system-ui", "sans-serif"],
+        display: ['"DM Serif Display"', "Georgia", "Figtree", "serif"],
         caveat: ["Caveat", "cursive"]
       },
       keyframes: {
