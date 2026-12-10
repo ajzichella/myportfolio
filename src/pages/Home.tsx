@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import GradientText from "../components/GradientText";
-import BlurText from "../components/BlurText";
+import { HeroStatement } from "../components/HeroStatement";
 import GlareHover from "../components/GlareHover";
 import { CaseStudyCard } from "../components/CaseStudyCard";
 import { FateD4Icon } from "../components/FateD4Icon";
@@ -142,45 +142,7 @@ export function Home() {
               AJ Zichella
             </GradientText>
           </motion.div>
-          <BlurText
-            text="I'm a product designer & builder who turns ambiguous, technically complex problems into simple and secure solutions."
-            className="mt-5 max-w-3xl text-xl sm:text-2xl md:text-[2.125rem] lg:text-[2.375rem] text-[#999999] font-semibold leading-[1.55] gap-y-2"
-            delay={30}
-            animateBy="words"
-            direction="top"
-            stepDuration={0.15}
-            threshold={0}
-            animationFrom={undefined}
-            animationTo={undefined}
-            onAnimationComplete={undefined}
-            getWordClassName={(_: string, i: number) => {
-              if (i >= 2 && i <= 5) return "text-white font-bold";
-              if (i >= 13 && i <= 16) return "text-white font-bold";
-              return "";
-            }}
-          />
-          <motion.div
-            className="mt-6 flex items-center gap-2"
-            initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
-            animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.15, ease: "easeOut" }}
-          >
-            <span
-              className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#39ff14] shadow-[0_0_8px_2px_#39ff14] animate-blink"
-              aria-hidden
-            />
-            <p className="text-base text-[#999999]">
-              Senior product designer at{" "}
-              <a
-                href="https://www.digitalocean.com"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="font-medium text-[#00aeef] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
-              >
-                DigitalOcean
-              </a>
-            </p>
-          </motion.div>
+          <HeroStatement className="mt-5" />
           <motion.div
             className="mt-10"
             initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
