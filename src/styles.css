@@ -10,12 +10,6 @@
   .text-accent-readable {
     color: #a3e8f7;
   }
-
-  /* Raleway display headings: wider, even spacing for a mono-adjacent feel */
-  .font-display {
-    letter-spacing: 0.08em;
-    font-kerning: none;
-  }
 }
 
 body {

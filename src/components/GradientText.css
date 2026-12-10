@@ -44,8 +44,6 @@
   position: relative;
   z-index: 2;
   font-family: "Raleway", "Figtree", system-ui, sans-serif;
-  letter-spacing: 0.08em;
-  font-kerning: none;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
