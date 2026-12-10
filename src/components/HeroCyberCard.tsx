@@ -44,7 +44,7 @@ export function HeroCyberCard({ className = "" }: { className?: string }) {
           </span>
         ))}
       </span>
-      <span className="hero-portrait-card__cyber-lines">
+      <span className="hero-portrait-card__cyber-lines block text-[11px] font-semibold leading-snug text-slate-200">
         <span className="block">Specialization in</span>
         <span className="hero-cyber-chip__keyword mt-px block">cybersecurity</span>
       </span>
