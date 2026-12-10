@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { Pause, Play } from "lucide-react";
 import { cn } from "../../lib/utils";
+import { LOOP_VIDEO_VERSIONS } from "./loopVideoVersions";
 
 const base = import.meta.env.BASE_URL;
 
-export type LoopVideoSlug = "custom-roles" | "predefined-roles";
+export type LoopVideoSlug = keyof typeof LOOP_VIDEO_VERSIONS;
 
 const LABELS: Record<LoopVideoSlug, string> = {
   "custom-roles":
@@ -17,6 +18,7 @@ const LABELS: Record<LoopVideoSlug, string> = {
 /** Remotion-rendered card loop (source in /video), served from public/case-studies/<slug>/. */
 export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoSlug; className?: string }) {
   const dir = `${base}case-studies/${slug}/${slug}`;
+  const v = `?v=${LOOP_VIDEO_VERSIONS[slug]}`;
   const reduceMotion = useReducedMotion() ?? false;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [userPlaying, setUserPlaying] = useState(false);
@@ -50,7 +52,7 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
-        poster={`${dir}-poster.jpg`}
+        poster={`${dir}-poster.jpg${v}`}
         autoPlay={!reduceMotion}
         muted
         loop
@@ -58,8 +60,8 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
         preload="auto"
         aria-label={LABELS[slug]}
       >
-        <source src={`${dir}-loop.mp4`} type='video/mp4; codecs="avc1.640020"' />
-        <source src={`${dir}-loop.webm`} type='video/webm; codecs="vp9"' />
+        <source src={`${dir}-loop.mp4${v}`} type='video/mp4; codecs="avc1.640020"' />
+        <source src={`${dir}-loop.webm${v}`} type='video/webm; codecs="vp9"' />
       </video>
       {reduceMotion && (
         <button
