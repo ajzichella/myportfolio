@@ -28,7 +28,7 @@ function PageCrop({ sourceLeft, sourceTop, width, height }: { sourceLeft: number
 /** Swaps jkuck's "Member" for the real "Modifier" cell cropped from the susanjohnson row. */
 function RoleCell() {
   const frame = useCurrentFrame();
-  const t = progress(frame, F.roleSwap, 12);
+  const t = progress(frame, F.roleSwap, 14);
   if (t <= 0) return null;
   return (
     <div
@@ -42,10 +42,10 @@ function RoleCell() {
         background: DO.white,
       }}
     >
-      <div style={{ position: "absolute", top: -t * 28, opacity: 1 - t }}>
+      <div style={{ position: "absolute", top: -t * ROLE_CELL.height }}>
         <PageCrop sourceLeft={ROLE_CELL.left} sourceTop={ROLE_CELL.top} width={ROLE_CELL.width} height={ROLE_CELL.height} />
       </div>
-      <div style={{ position: "absolute", top: (1 - t) * 28, opacity: t }}>
+      <div style={{ position: "absolute", top: (1 - t) * ROLE_CELL.height }}>
         <PageCrop
           sourceLeft={ROLE_CELL.left}
           sourceTop={ROLE_CELL.modifierSourceTop}
@@ -59,7 +59,7 @@ function RoleCell() {
 
 function RowFlash() {
   const frame = useCurrentFrame();
-  const flash = interpolate(frame, [F.roleSwap, F.roleSwap + 6, F.roleSwap + 50], [0, 1, 0], {
+  const flash = interpolate(frame, [F.roleSwap - 2, F.roleSwap + 6, F.roleSwap + 36, F.roleSwap + 60], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -72,7 +72,7 @@ function RowFlash() {
         top: JKUCK_ROW.top + 1,
         width: JKUCK_ROW.width - 2,
         height: JKUCK_ROW.height - 1,
-        background: `rgba(0, 97, 235, ${0.08 * flash})`,
+        background: `rgba(0, 97, 235, ${0.1 * flash})`,
         boxShadow: `inset 3px 0 0 rgba(0, 97, 235, ${flash})`,
       }}
     />

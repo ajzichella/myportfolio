@@ -1,7 +1,7 @@
 import { makeCamera, makePath, type CameraKey } from "../shared/keyframes";
 
 export const FPS = 30;
-export const DURATION = 288;
+export const DURATION = 300;
 export const VIEWPORT = { width: 1280, height: 820 } as const;
 /** Figma frame 745:8490 ("0 Settings") in page px. */
 export const PAGE = { width: 1300, height: 1115 } as const;
@@ -17,8 +17,8 @@ export const F = {
   clickModifier: 128,
   clickConfirm: 184,
   modalClose: 188,
-  roleSwap: 204,
-  fadeOutStart: 270,
+  roleSwap: 220,
+  fadeOutStart: 282,
 } as const;
 
 export const CLICKS = [F.clickKebab, F.clickChangeRole, F.clickModifier, F.clickConfirm] as const;
