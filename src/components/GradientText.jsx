@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { motion, useMotionValue, useAnimationFrame, useTransform } from 'motion/react';
 import './GradientText.css';
 
@@ -10,14 +10,25 @@ export default function GradientText({
   showBorder = false,
   direction = 'horizontal',
   pauseOnHover = false,
+  interactiveLetters = false,
+  letterHoverColor = '#e8fbff',
+  letterHoverWeight = 800,
+  letterBaseWeight = 650,
   yoyo = true
 }) {
   const [isPaused, setIsPaused] = useState(false);
+  const [hoveredLetter, setHoveredLetter] = useState(null);
   const progress = useMotionValue(0);
   const elapsedRef = useRef(0);
   const lastTimeRef = useRef(null);
 
   const animationDuration = animationSpeed * 1000;
+
+  const textLabel = typeof children === 'string' ? children : null;
+  const letters = useMemo(() => {
+    if (!interactiveLetters || !textLabel) return null;
+    return textLabel.split('');
+  }, [interactiveLetters, textLabel]);
 
   useAnimationFrame(time => {
     if (isPaused) {
@@ -44,7 +55,6 @@ export default function GradientText({
         progress.set(100 - ((cycleTime - animationDuration) / animationDuration) * 100);
       }
     } else {
-      // Continuously increase position for seamless looping
       progress.set((elapsedRef.current / animationDuration) * 100);
     }
   });
@@ -57,12 +67,11 @@ export default function GradientText({
   const backgroundPosition = useTransform(progress, p => {
     if (direction === 'horizontal') {
       return `${p}% 50%`;
-    } else if (direction === 'vertical') {
-      return `50% ${p}%`;
-    } else {
-      // For diagonal, move only horizontally to avoid interference patterns
-      return `${p}% 50%`;
     }
+    if (direction === 'vertical') {
+      return `50% ${p}%`;
+    }
+    return `${p}% 50%`;
   });
 
   const handleMouseEnter = useCallback(() => {
@@ -71,11 +80,21 @@ export default function GradientText({
 
   const handleMouseLeave = useCallback(() => {
     if (pauseOnHover) setIsPaused(false);
+    setHoveredLetter(null);
+  }, [pauseOnHover]);
+
+  const handleLetterEnter = useCallback(index => {
+    setHoveredLetter(index);
+    if (pauseOnHover) setIsPaused(true);
+  }, [pauseOnHover]);
+
+  const handleLetterLeave = useCallback(() => {
+    setHoveredLetter(null);
+    if (pauseOnHover) setIsPaused(false);
   }, [pauseOnHover]);
 
   const gradientAngle =
     direction === 'horizontal' ? 'to right' : direction === 'vertical' ? 'to bottom' : 'to bottom right';
-  // Duplicate first color at the end for seamless looping
   const gradientColors = [...colors, colors[0]].join(', ');
 
   const gradientPaint = {
@@ -83,13 +102,30 @@ export default function GradientText({
     backgroundSize: direction === 'horizontal' ? '300% 100%' : direction === 'vertical' ? '100% 300%' : '300% 300%',
     backgroundRepeat: 'repeat'
   };
+
   const textFillStyle = {
     ...gradientPaint,
     backgroundPosition,
-    /* Inline beats inherited App `text-slate-50` and fixes cascade when CSS loads after Tailwind. */
     WebkitBackgroundClip: 'text',
     backgroundClip: 'text',
     color: 'transparent'
+  };
+
+  const letterGradientStyle = {
+    ...gradientPaint,
+    backgroundPosition,
+    WebkitBackgroundClip: 'text',
+    backgroundClip: 'text',
+    color: 'transparent',
+    fontVariationSettings: `"wght" ${letterBaseWeight}`
+  };
+
+  const letterHoverStyle = {
+    color: letterHoverColor,
+    fontVariationSettings: `"wght" ${letterHoverWeight}`,
+    WebkitBackgroundClip: 'border-box',
+    backgroundClip: 'border-box',
+    backgroundImage: 'none'
   };
 
   return (
@@ -99,9 +135,34 @@ export default function GradientText({
       onMouseLeave={handleMouseLeave}
     >
       {showBorder && <motion.div className="gradient-overlay" style={{ ...gradientPaint, backgroundPosition }} />}
-      <motion.div className="text-content" style={textFillStyle}>
-        {children}
-      </motion.div>
+      {letters ? (
+        <motion.div
+          className="text-content text-content--letters"
+          aria-label={textLabel}
+          role="text"
+        >
+          {letters.map((char, index) => {
+            const hovered = hoveredLetter === index;
+            const display = char === ' ' ? '\u00A0' : char;
+            return (
+              <motion.span
+                key={`${index}-${char}`}
+                className={`gradient-text-letter${hovered ? ' gradient-text-letter--hover' : ''}`}
+                style={hovered ? letterHoverStyle : letterGradientStyle}
+                onMouseEnter={() => handleLetterEnter(index)}
+                onMouseLeave={handleLetterLeave}
+                aria-hidden
+              >
+                {display}
+              </motion.span>
+            );
+          })}
+        </motion.div>
+      ) : (
+        <motion.div className="text-content" style={textFillStyle}>
+          {children}
+        </motion.div>
+      )}
     </motion.div>
   );
 }

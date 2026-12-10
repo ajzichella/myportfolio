@@ -134,6 +134,8 @@ export function Home() {
               colors={["#7ee8ff", "#00aeef", "#006b8f"]}
               direction="diagonal"
               animationSpeed={3}
+              interactiveLetters
+              pauseOnHover
               className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
             >
               AJ Zichella
