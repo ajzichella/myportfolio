@@ -143,7 +143,7 @@ export function Home() {
             </GradientText>
           </motion.div>
           <BlurText
-            text="I'm a Senior Product Designer with an 8+ year specialty in web apps for developer and retail experiences who is dedicated to crafting simple, pleasant, and usable experiences for humans."
+            text="I'm a product designer & builder who turns ambiguous, technically complex problems into simple and secure solutions."
             className="mt-4 max-w-2xl text-lg sm:text-xl md:text-[30px] text-[#999999] font-semibold leading-[1.6] gap-y-2"
             delay={30}
             animateBy="words"
@@ -154,9 +154,9 @@ export function Home() {
             animationTo={undefined}
             onAnimationComplete={undefined}
             getWordClassName={(_: string, i: number) => {
-              if (i >= 2 && i <= 4) return 'text-white font-bold';
-              if (i >= 7 && i <= 8) return 'text-white';
-              return '';
+              if (i >= 2 && i <= 5) return "text-white font-bold";
+              if (i >= 13 && i <= 16) return "text-white font-bold";
+              return "";
             }}
           />
           <motion.div
