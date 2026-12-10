@@ -3,6 +3,7 @@ import { loadFont } from "@remotion/google-fonts/Figtree";
 import { ClickRipple, Cursor, pressAmount } from "../shared/Cursor";
 import { PageChrome, PageHeader } from "./PageShell";
 import { PermissionsPanel } from "./PermissionsPanel";
+import { RequiredModal } from "./RequiredModal";
 import { SummaryPanel } from "./SummaryPanel";
 import {
   CLICKS,
@@ -27,7 +28,7 @@ export function CustomRolesLoop() {
   const cursor = cursorAt(frame);
   const cursorScreen = pageToScreen(cursor.x, cursor.y, cam);
   const pressed = pressAmount(frame, CLICKS);
-  /* Ends on the Continue click and dips through white so the loop seam reads as a reset. */
+  /* Ends on "Add permissions and continue" and dips through white so the loop seam reads as a reset. */
   const fade = interpolate(frame, [0, 8, F.fadeOutStart, DURATION - 1], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -57,6 +58,7 @@ export function CustomRolesLoop() {
           </div>
           <SummaryPanel />
           <PageChrome />
+          <RequiredModal />
         </div>
         <ClickRipple x={cursorScreen.x} y={cursorScreen.y} frame={frame} clicks={CLICKS} />
         <Cursor x={cursorScreen.x} y={cursorScreen.y} pressed={pressed} />

@@ -1,7 +1,7 @@
 import { Easing, interpolate } from "remotion";
 
 export const FPS = 30;
-export const DURATION = 330;
+export const DURATION = 436;
 export const VIEWPORT = { width: 1280, height: 820 } as const;
 /** Browser window in Figma page coordinates (template is 1286 wide). */
 export const PAGE = { width: 1286, height: 965 } as const;
@@ -31,7 +31,11 @@ export const F = {
   clickCreate: 204,
   clickUpdate: 236,
   clickContinue: 296,
-  fadeOutStart: 312,
+  modalIn: 304,
+  hoverRequiredBy: 350,
+  clickAdd: 404,
+  modalOut: 410,
+  fadeOutStart: 418,
 } as const;
 
 export const typedEnd = {
@@ -49,6 +53,7 @@ export const LAYOUT = {
   descriptionInputTop: 565,
   groupsTop: 1084,
   summary: { left: 826, top: 117, width: 424 },
+  requiredModal: { left: 443, top: 250, width: 600 },
 } as const;
 
 const SCROLLED_GROUP_TOP = LAYOUT.groupsTop - SCROLL_DISTANCE;
@@ -60,6 +65,8 @@ export const TARGET = {
   createBox: { x: LAYOUT.contentLeft + 44, y: SCROLLED_GROUP_TOP + 40 + 24 },
   updateBox: { x: LAYOUT.contentLeft + 44, y: SCROLLED_GROUP_TOP + 40 + 48 * 2 + 24 },
   continueBtn: { x: 1096, y: 668 },
+  requiredBy: { x: 611, y: 480 },
+  addBtn: { x: 1006, y: 660 },
 } as const;
 
 type CameraKey = { f: number; x: number; y: number; s: number };
@@ -68,6 +75,7 @@ const WIDE = { x: PAGE.width / 2, y: 0, s: 0 };
 const FORM = { x: 520, y: 430, s: 1.55 };
 const PERMISSIONS = { x: 500, y: 500, s: 1.6 };
 const SUMMARY = { x: 1000, y: 430, s: 1.38 };
+const REQUIRED_MODAL = { x: 743, y: 478, s: 1.35 };
 
 const CAMERA: CameraKey[] = [
   { f: 0, ...WIDE },
@@ -78,7 +86,9 @@ const CAMERA: CameraKey[] = [
   { f: 190, ...PERMISSIONS },
   { f: 248, ...PERMISSIONS },
   { f: 278, ...SUMMARY },
-  { f: DURATION, ...SUMMARY },
+  { f: 300, ...SUMMARY },
+  { f: 330, ...REQUIRED_MODAL },
+  { f: DURATION, ...REQUIRED_MODAL },
 ];
 
 type CursorKey = { f: number; x: number; y: number };
@@ -96,10 +106,14 @@ const CURSOR: CursorKey[] = [
   { f: 232, ...TARGET.updateBox },
   { f: 246, ...TARGET.updateBox },
   { f: 290, ...TARGET.continueBtn },
-  { f: DURATION, ...TARGET.continueBtn },
+  { f: 310, ...TARGET.continueBtn },
+  { f: 346, ...TARGET.requiredBy },
+  { f: 382, ...TARGET.requiredBy },
+  { f: 398, ...TARGET.addBtn },
+  { f: DURATION, ...TARGET.addBtn },
 ];
 
-export const CLICKS = [F.clickName, F.clickDescription, F.clickCreate, F.clickUpdate, F.clickContinue];
+export const CLICKS = [F.clickName, F.clickDescription, F.clickCreate, F.clickUpdate, F.clickContinue, F.clickAdd];
 
 const ease = Easing.bezier(0.65, 0, 0.35, 1);
 
