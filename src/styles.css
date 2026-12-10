@@ -78,8 +78,9 @@ a {
 
 .hero-portrait-card--cyber {
   position: relative;
-  padding-left: 0.45rem;
+  padding-left: 0.55rem;
   overflow: hidden;
+  border-radius: 0.5rem 0.35rem 0.35rem 0.5rem;
   cursor: default;
   transition:
     border-color 0.2s ease,
@@ -99,7 +100,9 @@ a {
   position: relative;
   z-index: 1;
   display: inline-block;
-  width: max-content;
+  min-width: 6.5rem;
+  max-width: 7.25rem;
+  text-wrap: balance;
 }
 
 .hero-cyber-chip__keyword {
