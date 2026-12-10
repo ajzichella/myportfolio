@@ -75,7 +75,7 @@ a {
   display: inline-flex;
   align-items: baseline;
   gap: 0;
-  color: #c4b5fd;
+  color: #ff9f40;
 }
 
 .hero-accent--secure .hero-accent-lock {
@@ -83,7 +83,7 @@ a {
   width: 0;
   height: 0.85em;
   overflow: hidden;
-  color: #a78bfa;
+  color: #fb923c;
   opacity: 0;
   margin-inline-end: 0;
   transition:
