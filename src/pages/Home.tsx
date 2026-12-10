@@ -142,7 +142,10 @@ export function Home() {
               AJ Zichella
             </GradientText>
           </motion.div>
-          <HeroStatement className="mt-5" />
+          <HeroStatement
+            className="mt-5"
+            digitalOceanTooltip={digitalOceanTooltipCopy}
+          />
           <motion.div
             className="mt-10"
             initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}

@@ -6,6 +6,10 @@ const portfolioTooltipPanelBase =
 export const csTooltipDo =
   `${portfolioTooltipPanelBase} left-1/2 max-w-[min(18rem,calc(100vw-2rem))] sm:max-w-[22rem] -translate-x-1/2 group-hover/do-cs:opacity-100 group-focus-within/do-cs:opacity-100`;
 
+/** DigitalOcean sticker on the home hero. */
+export const csTooltipDoHero =
+  `${portfolioTooltipPanelBase} bottom-[calc(100%+0.65rem)] left-1/2 z-[200] max-w-[min(18rem,calc(100vw-2rem))] sm:max-w-[22rem] -translate-x-1/2 group-hover/do-hero:opacity-100 group-focus-within/do-hero:opacity-100`;
+
 /** AMD logo tooltip (Home case studies). */
 export const csTooltipAmd =
   `${portfolioTooltipPanelBase} left-1/2 max-w-[min(13rem,calc(100vw-15rem))] sm:max-w-[15rem] -translate-x-1/2 group-hover/amd-cs:opacity-100 group-focus-within/amd-cs:opacity-100`;

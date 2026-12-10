@@ -51,6 +51,67 @@ a {
   color: #00aeef;
 }
 
+/* Home hero — Matrix “technically complex” pill */
+.hero-pill-matrix {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #020806;
+  box-shadow:
+    inset 0 0 0 1px rgba(74, 222, 128, 0.35),
+    0 0 12px rgba(34, 197, 94, 0.12);
+}
+
+.hero-pill-matrix__rain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 0 0.15rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.42em;
+  line-height: 1.05;
+  color: #22c55e;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.hero-pill-matrix__col {
+  display: flex;
+  flex-direction: column;
+  white-space: pre;
+  animation: hero-matrix-fall linear infinite;
+}
+
+.hero-pill-matrix__label {
+  position: relative;
+  z-index: 1;
+  padding: 0.35em 0.65em;
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #bbf7d0;
+  text-shadow:
+    0 0 8px rgba(34, 197, 94, 0.45),
+    0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes hero-matrix-fall {
+  0% {
+    transform: translateY(-55%);
+  }
+  100% {
+    transform: translateY(55%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pill-matrix__col {
+    animation: none;
+    opacity: 0.4;
+  }
+}
+
 .rainbow-cta {
   background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #8b5cf6, #ef4444);
   background-size: 200% 100%;
