@@ -4,12 +4,19 @@ import { Pause, Play } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 const base = import.meta.env.BASE_URL;
-const WEBM_SRC = `${base}case-studies/custom-roles/custom-roles-loop.webm`;
-const MP4_SRC = `${base}case-studies/custom-roles/custom-roles-loop.mp4`;
-const POSTER_SRC = `${base}case-studies/custom-roles/custom-roles-poster.jpg`;
 
-/** Remotion-rendered loop of the Figma "Create custom role" step (source in /video). */
-export function CustomRolesCardVisual({ className = "" }: { className?: string }) {
+export type LoopVideoSlug = "custom-roles" | "predefined-roles";
+
+const LABELS: Record<LoopVideoSlug, string> = {
+  "custom-roles":
+    "Animated walkthrough of creating a DigitalOcean custom role: naming it, selecting Projects create and update permissions while the summary updates, then clicking Continue",
+  "predefined-roles":
+    "Animated walkthrough of changing a DigitalOcean team member's role: opening the row menu, choosing Change role, selecting Modifier, and the members table updating",
+};
+
+/** Remotion-rendered card loop (source in /video), served from public/case-studies/<slug>/. */
+export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoSlug; className?: string }) {
+  const dir = `${base}case-studies/${slug}/${slug}`;
   const reduceMotion = useReducedMotion() ?? false;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [userPlaying, setUserPlaying] = useState(false);
@@ -43,16 +50,16 @@ export function CustomRolesCardVisual({ className = "" }: { className?: string }
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
-        poster={POSTER_SRC}
+        poster={`${dir}-poster.jpg`}
         autoPlay={!reduceMotion}
         muted
         loop
         playsInline
         preload="auto"
-        aria-label="Animated walkthrough of creating a DigitalOcean custom role: naming it, selecting Projects create and update permissions while the summary updates, then clicking Continue"
+        aria-label={LABELS[slug]}
       >
-        <source src={MP4_SRC} type='video/mp4; codecs="avc1.640020"' />
-        <source src={WEBM_SRC} type='video/webm; codecs="vp9"' />
+        <source src={`${dir}-loop.mp4`} type='video/mp4; codecs="avc1.640020"' />
+        <source src={`${dir}-loop.webm`} type='video/webm; codecs="vp9"' />
       </video>
       {reduceMotion && (
         <button

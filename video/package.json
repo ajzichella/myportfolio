@@ -8,7 +8,12 @@
     "render:custom-roles": "remotion render src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
     "render:custom-roles:webm": "remotion render src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-loop.webm --codec=vp9 --crf=34",
     "still:custom-roles": "remotion still src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-poster.jpg --frame=24 --image-format=jpeg --jpeg-quality=85",
-    "render": "npm run render:custom-roles && npm run render:custom-roles:webm && npm run still:custom-roles"
+    "render:predefined-roles": "remotion render src/index.ts PredefinedRolesLoop ../public/case-studies/predefined-roles/predefined-roles-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:predefined-roles:webm": "remotion render src/index.ts PredefinedRolesLoop ../public/case-studies/predefined-roles/predefined-roles-loop.webm --codec=vp9 --crf=34",
+    "still:predefined-roles": "remotion still src/index.ts PredefinedRolesLoop ../public/case-studies/predefined-roles/predefined-roles-poster.jpg --frame=150 --image-format=jpeg --jpeg-quality=85",
+    "render:all-custom-roles": "npm run render:custom-roles && npm run render:custom-roles:webm && npm run still:custom-roles",
+    "render:all-predefined-roles": "npm run render:predefined-roles && npm run render:predefined-roles:webm && npm run still:predefined-roles",
+    "render": "npm run render:all-custom-roles && npm run render:all-predefined-roles"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.549",

@@ -27,13 +27,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Platform", label: "collaboration" },
     ],
     link: "/case-studies/predefined-roles",
-    images: [`${base}invite-team-members.png`, `${base}rbac-role-modal.png`],
-    imageAlts: [
-      "Invite team members screen showing member list and roles",
-      "Change role modal for assigning a predefined RBAC role",
-    ],
-    sideOverlapSecondLeftExtraPx: 12,
-    sideOverlapSecondTopExtraPx: 32,
+    cardVisual: "predefined-roles",
   },
   {
     company: "DigitalOcean | Cloud Computing & Hosting",

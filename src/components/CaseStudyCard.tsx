@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { ImageLightbox } from "./ImageLightbox";
-import { CustomRolesCardVisual } from "./case-study-visuals/CustomRolesCardVisual";
+import { LoopVideoCardVisual, type LoopVideoSlug } from "./case-study-visuals/LoopVideoCardVisual";
 import { cn } from "../lib/utils";
 
 export interface Study {
@@ -25,7 +25,7 @@ export interface Study {
   /** Side-overlap layout only: nudge the front (second) image down by this many px */
   sideOverlapSecondTopExtraPx?: number;
   /** Right-column animated visual (replaces static `images` when set). */
-  cardVisual?: "custom-roles";
+  cardVisual?: LoopVideoSlug;
 }
 
 interface CaseStudyCardProps {
@@ -50,7 +50,7 @@ export function CaseStudyCard({
 
   const images = study.images;
   const imageCount = images?.length ?? 0;
-  const hasAnimatedVisual = study.cardVisual === "custom-roles";
+  const hasAnimatedVisual = study.cardVisual != null;
   const hasImages =
     !hasAnimatedVisual && (imageCount === 1 || imageCount === 2);
   const altFor = (i: 0 | 1) =>
@@ -166,9 +166,9 @@ export function CaseStudyCard({
             </a>
           )}
         </div>
-        {hasAnimatedVisual && study.cardVisual === "custom-roles" && (
+        {study.cardVisual && (
           <div className="order-first aspect-[64/41] w-full overflow-hidden rounded-lg lg:hidden">
-            <CustomRolesCardVisual />
+            <LoopVideoCardVisual slug={study.cardVisual} />
           </div>
         )}
         {/* Single hero image */}
@@ -408,9 +408,9 @@ export function CaseStudyCard({
           <div className="hidden lg:block lg:w-1/2 lg:flex-none" aria-hidden />
         )}
       </div>
-      {hasAnimatedVisual && study.cardVisual === "custom-roles" && (
+      {study.cardVisual && (
         <div className="absolute inset-y-0 left-[calc(50%+1.5rem)] right-0 hidden lg:block">
-          <CustomRolesCardVisual />
+          <LoopVideoCardVisual slug={study.cardVisual} />
         </div>
       )}
       <ImageLightbox
