@@ -48,7 +48,6 @@ export function CaseStudyCard({
     null,
   );
 
-  const [visualPaused, setVisualPaused] = useState(false);
   const images = study.images;
   const imageCount = images?.length ?? 0;
   const hasAnimatedVisual = study.cardVisual === "custom-roles";
@@ -78,8 +77,6 @@ export function CaseStudyCard({
         (hasAnimatedVisual || (hasImages && imageCount === 2)) && "overflow-visible",
         !hasAnimatedVisual && !(hasImages && imageCount === 2) && "overflow-hidden",
       )}
-      onMouseEnter={() => setVisualPaused(true)}
-      onMouseLeave={() => setVisualPaused(false)}
     >
       <div
         className={`relative flex h-full gap-8 ${hasImages || hasAnimatedVisual ? "flex-col lg:flex-row lg:items-stretch" : "flex-row"}`}
@@ -173,16 +170,10 @@ export function CaseStudyCard({
         {hasAnimatedVisual && study.cardVisual === "custom-roles" && (
           <>
             <div className="order-first w-full lg:hidden">
-              <CustomRolesCardVisual
-                paused={visualPaused}
-                onOpen={(src, alt) => setLightbox({ src, alt })}
-              />
+              <CustomRolesCardVisual />
             </div>
-            <div className="relative hidden min-w-0 shrink-0 flex-col items-end justify-start lg:flex lg:w-1/2 lg:flex-none">
-              <CustomRolesCardVisual
-                paused={visualPaused}
-                onOpen={(src, alt) => setLightbox({ src, alt })}
-              />
+            <div className="relative hidden min-w-0 shrink-0 flex-col items-end justify-center lg:flex lg:w-1/2 lg:flex-none">
+              <CustomRolesCardVisual />
             </div>
           </>
         )}

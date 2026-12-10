@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-case-study-videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion compositions for case study card loops. Renders to ../public/case-studies/.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:custom-roles": "remotion render src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "still:custom-roles": "remotion still src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-poster.jpg --frame=150 --image-format=jpeg --jpeg-quality=85",
+    "render": "npm run render:custom-roles && npm run still:custom-roles"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "typescript": "^7.0.2"
+  }
+}
