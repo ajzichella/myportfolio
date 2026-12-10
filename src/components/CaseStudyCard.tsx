@@ -178,7 +178,7 @@ export function CaseStudyCard({
           </>
         )}
         {/* Single hero image */}
-        {images && imageCount === 1 && (
+        {hasImages && images && imageCount === 1 && (
           <>
             <div
               className={`flex w-full justify-center order-first lg:hidden ${imageChromeSingle}`}
@@ -226,7 +226,7 @@ export function CaseStudyCard({
           </>
         )}
         {/* Two stacked images — side-overlap (RBAC / Kafka) */}
-        {images && imageCount === 2 && study.twoImageLayout !== "hero-phone" && (
+        {hasImages && images && imageCount === 2 && study.twoImageLayout !== "hero-phone" && (
           <>
             <div className="w-full lg:hidden order-first">
               <div className="flex items-start gap-2">
@@ -322,7 +322,7 @@ export function CaseStudyCard({
           </>
         )}
         {/* Two stacked images — hero-phone (wide desktop + narrow phone overlay) */}
-        {images && imageCount === 2 && study.twoImageLayout === "hero-phone" && (
+        {hasImages && images && imageCount === 2 && study.twoImageLayout === "hero-phone" && (
           <>
             <div className="w-full lg:hidden order-first">
               <div className="flex items-start justify-center gap-3">

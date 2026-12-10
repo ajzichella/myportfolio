@@ -15,15 +15,6 @@ export const CASE_STUDIES: Study[] = [
     ],
     link: "/case-studies/custom-roles",
     cardVisual: "custom-roles",
-    images: [
-      `${base}create%20CR_thumb.png`,
-      `${base}custom_modal.png`,
-    ],
-    imageAlts: [
-      "Create custom role flow with stepper, role details, granular permissions, and summary sidebar with permission totals",
-      "Change role modal with custom role search and role selection list in DigitalOcean team settings",
-    ],
-    sideOverlapSecondLeftExtraPx: 12,
   },
   {
     company: "DigitalOcean | Cloud Computing & Hosting",
