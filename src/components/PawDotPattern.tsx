@@ -6,7 +6,7 @@ const DPR = 1;
 const MAX_FPS = 30;
 const MIN_FRAME_MS = 1000 / MAX_FPS;
 
-const GRID_SPACING = 52;
+const GRID_SPACING = 58;
 const PAW_SCALE = 1.05;
 const PAW_NATIVE = 16;
 
