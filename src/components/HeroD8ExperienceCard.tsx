@@ -1,122 +1,75 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
-
-const ROLL_MS = 1400;
-const TICK_MS = 70;
-
-function D8Face({ value, className }: { value: number; className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 40 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden
-    >
-      <path
-        d="M20 3 37 20 20 37 3 20 20 3Z"
-        className="fill-[#00aeef]/20 stroke-[#0090c8]"
-        strokeWidth="1.75"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20 8 31 20 20 32 9 20 20 8Z"
-        className="stroke-[#007daa]/50"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-      <text
-        x="20"
-        y="25"
-        textAnchor="middle"
-        className="fill-[#0369a1] text-[13px] font-bold"
-        style={{ fontFamily: "Figtree, system-ui, sans-serif" }}
-      >
-        {value}
-      </text>
-    </svg>
-  );
-}
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 
 export function HeroD8ExperienceCard({ className = "" }: { className?: string }) {
   const prefersReducedMotion = useReducedMotion();
-  const [face, setFace] = useState(8);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const [rolling, setRolling] = useState(false);
-  const rollingRef = useRef(false);
-  const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const finishRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [ready, setReady] = useState(false);
 
-  const clearTimers = useCallback(() => {
-    if (tickRef.current) clearInterval(tickRef.current);
-    if (finishRef.current) clearTimeout(finishRef.current);
-    tickRef.current = null;
-    finishRef.current = null;
+  const iframeSrc = useMemo(() => {
+    const base = import.meta.env.BASE_URL || "/";
+    const root = base.endsWith("/") ? base : `${base}/`;
+    return `${root}major-dice/hero-d8-chip.html?result=8`;
   }, []);
 
-  useEffect(() => () => clearTimers(), [clearTimers]);
+  useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.data?.type === "hero-d8-ready") setReady(true);
+      if (event.data?.type === "hero-d8-roll-complete") setRolling(false);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  useEffect(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+    const unlock = () => {
+      iframe.contentWindow?.postMessage({ type: "fate-unlock-audio" }, "*");
+    };
+    iframe.addEventListener("load", unlock);
+    return () => iframe.removeEventListener("load", unlock);
+  }, [iframeSrc]);
 
   const roll = useCallback(() => {
-    if (rollingRef.current) return;
-    clearTimers();
-
-    if (prefersReducedMotion) {
-      setFace(8);
-      return;
-    }
-
-    rollingRef.current = true;
+    if (rolling || !ready || prefersReducedMotion) return;
     setRolling(true);
-    tickRef.current = setInterval(() => {
-      setFace(1 + Math.floor(Math.random() * 8));
-    }, TICK_MS);
-
-    finishRef.current = setTimeout(() => {
-      if (tickRef.current) clearInterval(tickRef.current);
-      tickRef.current = null;
-      setFace(8);
-      rollingRef.current = false;
-      setRolling(false);
-      finishRef.current = null;
-    }, ROLL_MS);
-  }, [clearTimers, prefersReducedMotion]);
+    iframeRef.current?.contentWindow?.postMessage(
+      { type: "hero-d8-roll", result: 8 },
+      "*",
+    );
+    window.setTimeout(() => setRolling(false), 3200);
+  }, [prefersReducedMotion, ready, rolling]);
 
   return (
     <button
       type="button"
       onClick={roll}
-      disabled={rolling}
-      aria-label={
-        rolling
-          ? "Rolling the d8 die"
-          : "Roll the d8 die — lands on 8 years of product design experience"
-      }
-      className={`hero-portrait-card flex items-center gap-3 text-left transition-shadow hover:shadow-[0_12px_40px_rgba(0,0,0,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-wait ${className}`}
+      disabled={rolling || !ready}
+      aria-label="Roll the 3D d8 — 8 years of product design experience"
+      className={`hero-portrait-card flex items-center gap-2 text-left transition-colors hover:border-slate-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-wait ${className}`}
     >
-      <motion.span
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e0f7ff] shadow-inner ring-1 ring-[#00aeef]/25"
-        animate={
-          rolling && !prefersReducedMotion
-            ? {
-                rotate: [0, -14, 18, -10, 12, 0],
-                scale: [1, 1.08, 0.96, 1.05, 1],
-              }
-            : { rotate: 0, scale: 1 }
-        }
-        transition={
-          rolling
-            ? { duration: ROLL_MS / 1000, ease: "easeInOut" }
-            : { duration: 0.2 }
-        }
-      >
-        <D8Face value={face} className="h-9 w-9" />
-      </motion.span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-bold leading-snug text-slate-900">
+      <span className="hero-portrait-card__die relative h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
+        <iframe
+          ref={iframeRef}
+          title="3D d8 die"
+          src={iframeSrc}
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 border-0 bg-transparent"
+          style={{ background: "transparent", colorScheme: "normal" }}
+          tabIndex={-1}
+          aria-hidden
+        />
+      </span>
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="block text-[11px] font-semibold text-slate-200">
           8 years of product design experience
         </span>
-        <span className="mt-0.5 block text-xs font-medium text-slate-500">
-          {rolling ? "Rolling…" : "Tap the die to roll again"}
-        </span>
+        {!prefersReducedMotion && (
+          <span className="mt-0.5 block text-[10px] text-slate-500">
+            {rolling ? "Rolling…" : "Roll the die"}
+          </span>
+        )}
       </span>
     </button>
   );

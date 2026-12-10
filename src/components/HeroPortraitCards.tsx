@@ -3,25 +3,25 @@ import { HeroD8ExperienceCard } from "./HeroD8ExperienceCard";
 
 export function HeroPortraitCards() {
   return (
-  <>
-      <HeroD8ExperienceCard className="absolute left-0 top-[6%] z-20 max-w-[min(100%,17.5rem)] -translate-x-[4%] sm:max-w-[19rem] sm:-translate-x-[8%] lg:-translate-x-[12%]" />
+    <>
+      <HeroD8ExperienceCard className="absolute bottom-[3%] left-0 z-20 max-w-[10.75rem] sm:max-w-[11.25rem]" />
       <div
-        className="hero-portrait-card absolute bottom-[10%] right-0 z-20 flex max-w-[min(100%,17.5rem)] translate-x-[2%] items-center gap-3 sm:max-w-[18rem] sm:translate-x-[6%] lg:translate-x-[10%]"
+        className="hero-portrait-card absolute bottom-[3%] right-0 z-20 flex max-w-[10.75rem] items-center gap-2 sm:max-w-[11.5rem]"
         role="note"
       >
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d1fae5] shadow-inner ring-1 ring-emerald-500/25">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-emerald-500/10 ring-1 ring-emerald-500/20">
           <Shield
-            className="h-6 w-6 text-emerald-600"
+            className="h-4 w-4 text-emerald-400/85"
             strokeWidth={2.25}
             aria-hidden
           />
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-bold leading-snug text-slate-900">
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block text-[11px] font-semibold text-slate-200">
             Specialization in cybersecurity
           </span>
-          <span className="mt-0.5 block text-xs font-medium text-slate-500">
-            IAM, cloud protection &amp; secure workflows
+          <span className="mt-0.5 block text-[10px] text-slate-500">
+            IAM &amp; cloud protection
           </span>
         </span>
       </div>
