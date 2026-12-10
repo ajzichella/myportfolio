@@ -112,8 +112,10 @@ function viewportHalfSize() {
   };
 }
 
-/** Tighter than fate-roll so the d8 stays inside the portrait chip. */
-const CHIP_BARRIER_SCALE = 0.62;
+/** Slightly tighter than fate-roll — too small causes endless rerolls / jitter. */
+const CHIP_BARRIER_SCALE = 0.84;
+
+let heroRollInFlight = false;
 
 function updatePhysicsBarriers(box) {
   const hw = box.display.containerWidth * CHIP_BARRIER_SCALE;
@@ -379,20 +381,58 @@ function unlockAudio(box) {
   });
 }
 
-function triggerFateRoll(room, forcedValue) {
-  const notation = `1d8@${forcedValue}`;
+function clampForcedValue(forcedValue) {
+  const n = parseInt(String(forcedValue), 10);
+  return String(Math.min(8, Math.max(1, Number.isFinite(n) ? n : 8)));
+}
+
+function ensureDieShowsValue(box, forcedValue) {
+  const want = parseInt(clampForcedValue(forcedValue), 10);
+  const dice = box.diceList[0];
+  if (!dice) return want;
+
+  const last = parseInt(dice.getLastValue().value, 10);
+  if (!Number.isFinite(last) || last !== want) {
+    box.swapDiceFace(dice, want);
+    dice.storeRolledValue("forced");
+  }
+
+  if (dice.body) {
+    dice.body.type = CANNON.Body.KINEMATIC;
+    dice.body.velocity.set(0, 0, 0);
+    dice.body.angularVelocity.set(0, 0, 0);
+  }
+
+  box.rolling = false;
+  box.renderer.render(box.scene, box.camera);
+  return want;
+}
+
+/** Low boost + cleared state — avoids wild physics in the tiny chip iframe. */
+function triggerHeroRoll(room, forcedValue) {
+  const value = clampForcedValue(forcedValue);
+  const box = room.DiceBox;
+
+  if (heroRollInFlight || box.rolling) return;
+
+  const notation = `1d8@${value}`;
   room.set.value = notation;
   applyFateDieLook(window.DiceRoller);
-  ensureCanvasVisible(room.DiceBox);
-  removeTableSurface(room.DiceBox);
+  ensureCanvasVisible(box);
+  removeTableSurface(box);
 
-  const notationVectors = room.DiceBox.startClickThrow(notation);
+  const vector = { x: 0.12, y: -0.1 };
+  const dist = Math.hypot(vector.x, vector.y) || 1;
+  const boost = 1.1;
+  const notationVectors = box.getNotationVectors(notation, vector, boost, dist);
+
   if (!notationVectors || notationVectors.error) {
-    console.error("Fate roll notation failed", notationVectors);
-    notifyParent(forcedValue);
+    console.error("Hero d8 notation failed", notationVectors);
+    notifyParent(value);
     return;
   }
 
+  heroRollInFlight = true;
   room.sendNetworkedRoll(notationVectors);
 }
 
@@ -420,7 +460,10 @@ waitFor(() => window.DiceRoller)
     unlockAudio(box);
 
     window.removeEventListener("resize", dr.on_window_resize);
-    window.addEventListener("resize", () => fitViewport(box, room));
+    window.addEventListener("resize", () => {
+      if (heroRollInFlight || box.rolling) return;
+      fitViewport(box, room);
+    });
 
     window.addEventListener("message", (event) => {
       if (event.data?.type === "fate-unlock-audio") {
@@ -428,8 +471,7 @@ waitFor(() => window.DiceRoller)
       }
       if (event.data?.type === "hero-d8-roll") {
         const raw = parseInt(String(event.data.result ?? forcedResult), 10);
-        const value = Math.min(8, Math.max(1, Number.isFinite(raw) ? raw : 8));
-        triggerFateRoll(room, String(value));
+        triggerHeroRoll(room, String(raw));
       }
     });
 
@@ -449,10 +491,12 @@ waitFor(() => window.DiceRoller)
           callback.call(this, notation);
         }
 
-        const dice = box.diceList[0];
-        const value = dice
-          ? parseInt(dice.getLastValue().value, 10)
-          : parseInt(forcedResult, 10);
+        heroRollInFlight = false;
+        const want =
+          notationVectors?.result?.[0] != null
+            ? clampForcedValue(notationVectors.result[0])
+            : forcedResult;
+        const value = ensureDieShowsValue(box, want);
         notifyParent(value);
       });
     };
@@ -466,7 +510,7 @@ waitFor(() => window.DiceRoller)
       hideSpectrumUi();
       fitViewport(box, room);
       unlockAudio(box);
-      triggerFateRoll(room, forcedResult);
+      triggerHeroRoll(room, forcedResult);
     }, 400);
   })
   .catch((error) => {

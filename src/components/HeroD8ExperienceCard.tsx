@@ -39,7 +39,6 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       { type: "hero-d8-roll", result: 8 },
       "*",
     );
-    window.setTimeout(() => setRolling(false), 3200);
   }, [prefersReducedMotion, ready, rolling]);
 
   return (
@@ -62,9 +61,9 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
         />
       </span>
       <span className="hero-portrait-card__copy shrink-0 leading-snug">
-        <span className="hero-portrait-card__copy-lines block text-[11px] font-semibold text-slate-200">
-          <span className="block">years of product</span>
-          <span className="mt-px block">design experience</span>
+        <span className="hero-portrait-card__copy-lines text-[11px] font-semibold leading-snug text-slate-200">
+          <span className="block w-max">years of product</span>
+          <span className="mt-px block w-max">design experience</span>
         </span>
       </span>
     </button>
