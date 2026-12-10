@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { motion } from "motion/react";
+import GradientText from "./GradientText";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
 import { HeroMatrixPill } from "./HeroMatrixPill";
 import { csTooltipDoHero } from "../lib/portfolioTooltip";

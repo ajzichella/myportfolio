@@ -60,14 +60,15 @@ a {
     text-shadow 0.2s ease;
 }
 
-.hero-accent--simple {
-  color: #a3e8f7;
+/* Inline GradientText in hero sentence — match title letter hover, hero type scale */
+.hero-statement-gradient.animated-gradient-text {
+  vertical-align: baseline;
+  align-items: baseline;
 }
 
-.hero-accent--simple:hover,
-.hero-accent--simple:focus-visible {
-  color: #d4f4fc;
-  text-shadow: 0 0 14px rgb(0 174 239 / 0.35);
+.hero-statement-gradient .text-content--letters {
+  padding: 0.12em 0.06em 0.14em;
+  margin: -0.12em -0.06em -0.14em;
 }
 
 .hero-accent--secure {
@@ -185,6 +186,10 @@ a {
   .hero-accent--matrix:hover .hero-accent-matrix__rain,
   .hero-accent--matrix:focus-visible .hero-accent-matrix__rain {
     opacity: 0.3;
+  }
+
+  .hero-accent--secure .hero-accent-lock {
+    transition: none;
   }
 
   .hero-accent--secure:hover .hero-accent-lock,
