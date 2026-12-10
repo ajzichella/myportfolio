@@ -18,7 +18,6 @@ export default function GradientText({
   yoyo = true
 }) {
   const [isPaused, setIsPaused] = useState(false);
-  const [wordHovered, setWordHovered] = useState(false);
   const [hoveredLetter, setHoveredLetter] = useState(null);
   const progress = useMotionValue(0);
   const elapsedRef = useRef(0);
@@ -78,12 +77,10 @@ export default function GradientText({
 
   const handleMouseEnter = useCallback(() => {
     if (pauseOnHover) setIsPaused(true);
-    if (wholeWordHover) setWordHovered(true);
-  }, [pauseOnHover, wholeWordHover]);
+  }, [pauseOnHover]);
 
   const handleMouseLeave = useCallback(() => {
     if (pauseOnHover) setIsPaused(false);
-    setWordHovered(false);
     setHoveredLetter(null);
   }, [pauseOnHover]);
 
@@ -125,10 +122,6 @@ export default function GradientText({
   };
 
   const letterHoverStyle = {
-    fontVariationSettings: `"wght" ${letterHoverWeight}`
-  };
-
-  const wordHoverStyle = {
     fontVariationSettings: `"wght" ${letterHoverWeight}`
   };
 
@@ -194,21 +187,14 @@ export default function GradientText({
         </motion.div>
       ) : wholeWordHover && textLabel ? (
         <motion.div className="text-content text-content--word-hover" aria-label={textLabel} role="text">
-          <span
-            className={`gradient-text-word${wordHovered ? ' gradient-text-word--hover' : ''}`}
-            style={wordHovered ? wordHoverStyle : undefined}
-            aria-hidden
-          >
-            {wordHovered ? (
-              <>
-                <span className="gradient-text-word-glow" aria-hidden>
-                  {textLabel}
-                </span>
-                <span className="gradient-text-letter-face">{textLabel}</span>
-              </>
-            ) : (
-              <motion.span style={wordAtRestStyle}>{textLabel}</motion.span>
-            )}
+          <span className="gradient-text-word" aria-hidden>
+            <span className="gradient-text-word-at-rest" style={wordAtRestStyle}>
+              {textLabel}
+            </span>
+            <span className="gradient-text-word-hover-layer" aria-hidden>
+              <span className="gradient-text-word-glow">{textLabel}</span>
+              <span className="gradient-text-letter-face">{textLabel}</span>
+            </span>
           </span>
         </motion.div>
       ) : (
