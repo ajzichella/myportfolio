@@ -61,16 +61,23 @@ a {
   backdrop-filter: blur(10px);
 }
 
+/* Shared chip inset (top / right / bottom) — left differs per variant */
+.hero-portrait-card--die,
+.hero-portrait-card--cyber {
+  padding-top: 0.375rem;
+  padding-right: 0.75rem;
+  padding-bottom: 0.375rem;
+}
+
 .hero-portrait-card--die {
   overflow: visible;
   width: fit-content;
   max-width: calc(100% - 0.25rem);
-  /* Vertical ~py-2.5; right ~pr-3 (scaled from hero CTA px-4–px-6) */
-  padding: 0.375rem 0.75rem 0.375rem 0.45rem;
+  padding-left: 0.45rem;
 }
 
 .hero-portrait-card--cyber {
-  padding: 0.375rem 0.75rem 0.375rem 0.55rem;
+  padding-left: 0.55rem;
   border-left: 2px solid rgb(52 211 153 / 0.42);
   border-radius: 0.5rem 0.35rem 0.35rem 0.5rem;
 }
@@ -97,8 +104,8 @@ a {
   position: relative;
   width: 2.35rem;
   height: 2.35rem;
-  overflow: hidden;
-  margin: -0.35rem 0 -0.35rem -1rem;
+  overflow: visible;
+  margin: 0 0 0 -1rem;
 }
 
 .hero-portrait-card__die-frame {
