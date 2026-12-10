@@ -73,13 +73,22 @@ a {
 .hero-accent--secure {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.2em;
+  gap: 0;
   color: #c4b5fd;
 }
 
 .hero-accent--secure .hero-accent-lock {
+  flex-shrink: 0;
+  width: 0;
+  height: 0.85em;
+  overflow: hidden;
   color: #a78bfa;
-  opacity: 0.9;
+  opacity: 0;
+  margin-inline-end: 0;
+  transition:
+    width 0.22s ease,
+    opacity 0.18s ease,
+    margin-inline-end 0.22s ease;
 }
 
 .hero-accent--secure:hover,
@@ -90,7 +99,9 @@ a {
 
 .hero-accent--secure:hover .hero-accent-lock,
 .hero-accent--secure:focus-visible .hero-accent-lock {
+  width: 0.85em;
   opacity: 1;
+  margin-inline-end: 0.15em;
   animation: hero-lock-wiggle 0.55s ease;
 }
 
