@@ -75,6 +75,13 @@
   user-select: none;
 }
 
+.gradient-text-letter-word {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: baseline;
+}
+
 .gradient-text-letter {
   position: relative;
   z-index: 0;

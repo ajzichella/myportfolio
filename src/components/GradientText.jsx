@@ -31,6 +31,26 @@ export default function GradientText({
     return textLabel.split('');
   }, [wholeWordHover, interactiveLetters, textLabel]);
 
+  const letterWordGroups = useMemo(() => {
+    if (!letters || !textLabel) return null;
+    const groups = [];
+    let word = [];
+    for (let index = 0; index < textLabel.length; index += 1) {
+      const char = textLabel[index];
+      if (char === ' ') {
+        if (word.length > 0) {
+          groups.push({ type: 'word', chars: word });
+          word = [];
+        }
+        groups.push({ type: 'space', index });
+      } else {
+        word.push({ char, index });
+      }
+    }
+    if (word.length > 0) groups.push({ type: 'word', chars: word });
+    return groups;
+  }, [letters, textLabel]);
+
   useAnimationFrame(time => {
     if (solidAtRest || isPaused) {
       lastTimeRef.current = null;
@@ -142,17 +162,17 @@ export default function GradientText({
       onMouseLeave={handleMouseLeave}
     >
       {showBorder && <motion.div className="gradient-overlay" style={{ ...gradientPaint, backgroundPosition }} />}
-      {letters ? (
+      {letters && letterWordGroups ? (
         <motion.div
           className="text-content text-content--letters"
           aria-label={textLabel}
           role="text"
         >
-          {letters.map((char, index) => {
-            if (char === ' ') {
+          {letterWordGroups.map((group, groupIndex) => {
+            if (group.type === 'space') {
               return (
                 <span
-                  key={`space-${index}`}
+                  key={`space-${group.index}`}
                   className="gradient-text-letter-space"
                   aria-hidden
                 >
@@ -161,27 +181,33 @@ export default function GradientText({
               );
             }
 
-            const hovered = hoveredLetter === index;
             return (
-              <motion.span
-                key={`${index}-${char}`}
-                className={`gradient-text-letter${hovered ? ' gradient-text-letter--hover' : ''}`}
-                style={hovered ? letterHoverStyle : letterGradientStyle}
-                onMouseEnter={() => handleLetterEnter(index)}
-                onMouseLeave={handleLetterLeave}
-                aria-hidden
-              >
-                {hovered ? (
-                  <>
-                    <span className="gradient-text-letter-glow" aria-hidden>
-                      {char}
-                    </span>
-                    <span className="gradient-text-letter-face">{char}</span>
-                  </>
-                ) : (
-                  char
-                )}
-              </motion.span>
+              <span key={`word-${groupIndex}`} className="gradient-text-letter-word">
+                {group.chars.map(({ char, index }) => {
+                  const hovered = hoveredLetter === index;
+                  return (
+                    <motion.span
+                      key={`${index}-${char}`}
+                      className={`gradient-text-letter${hovered ? ' gradient-text-letter--hover' : ''}`}
+                      style={hovered ? letterHoverStyle : letterGradientStyle}
+                      onMouseEnter={() => handleLetterEnter(index)}
+                      onMouseLeave={handleLetterLeave}
+                      aria-hidden
+                    >
+                      {hovered ? (
+                        <>
+                          <span className="gradient-text-letter-glow" aria-hidden>
+                            {char}
+                          </span>
+                          <span className="gradient-text-letter-face">{char}</span>
+                        </>
+                      ) : (
+                        char
+                      )}
+                    </motion.span>
+                  );
+                })}
+              </span>
             );
           })}
         </motion.div>
