@@ -43,7 +43,7 @@
   display: inline-block;
   position: relative;
   z-index: 2;
-  font-family: "Kalnia", "Figtree", Georgia, serif;
+  font-family: "Stack Sans Notch", "Figtree", system-ui, sans-serif;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
