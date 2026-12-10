@@ -69,39 +69,55 @@ a {
     filter 0.2s ease;
 }
 
-.hero-pill:hover,
-.hero-pill:focus-visible {
+.hero-pill-matrix:hover,
+.hero-pill-matrix:focus-visible {
   transform: translateY(-1px) scale(1.03);
 }
 
+/* Muted chips — closer to surrounding copy, accent on hover only */
 .hero-pill--simple {
-  background: #00aeef;
-  color: #020617;
+  color: #cbd5e1;
+  background: rgb(15 23 42 / 0.85);
+  box-shadow: inset 0 0 0 1px rgb(100 116 139 / 0.35);
 }
 
 .hero-pill--simple:hover,
 .hero-pill--simple:focus-visible {
-  box-shadow: 0 0 18px rgba(0, 174, 239, 0.45);
-  filter: brightness(1.06);
+  transform: translateY(-0.5px);
+  color: #d4f4fc;
+  background: rgb(0 174 239 / 0.1);
+  box-shadow:
+    inset 0 0 0 1px rgb(0 174 239 / 0.28),
+    0 0 10px rgb(0 174 239 / 0.12);
+  filter: none;
 }
 
 .hero-pill--secure {
   gap: 0.25rem;
-  background: rgb(124 58 237 / 0.9);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgb(196 181 253 / 0.25);
+  color: #cbd5e1;
+  background: rgb(15 23 42 / 0.85);
+  box-shadow: inset 0 0 0 1px rgb(100 116 139 / 0.35);
+}
+
+.hero-pill--secure .hero-pill-lock {
+  color: #a78bfa;
+  opacity: 0.85;
 }
 
 .hero-pill--secure:hover,
 .hero-pill--secure:focus-visible {
+  transform: translateY(-0.5px);
+  color: #ede9fe;
+  background: rgb(139 92 246 / 0.12);
   box-shadow:
-    inset 0 0 0 1px rgb(196 181 253 / 0.35),
-    0 0 18px rgb(139 92 246 / 0.45);
+    inset 0 0 0 1px rgb(167 139 250 / 0.3),
+    0 0 10px rgb(139 92 246 / 0.12);
 }
 
 .hero-pill--secure:hover .hero-pill-lock,
 .hero-pill--secure:focus-visible .hero-pill-lock {
-  animation: hero-lock-wiggle 0.5s ease;
+  opacity: 1;
+  animation: hero-lock-wiggle 0.55s ease;
 }
 
 .hero-pill-matrix {
@@ -182,16 +198,20 @@ a {
     transform: rotate(0deg);
   }
   30% {
-    transform: rotate(-10deg);
+    transform: rotate(-6deg);
   }
   70% {
-    transform: rotate(10deg);
+    transform: rotate(6deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-pill:hover,
-  .hero-pill:focus-visible {
+  .hero-pill-matrix:hover,
+  .hero-pill-matrix:focus-visible,
+  .hero-pill--simple:hover,
+  .hero-pill--simple:focus-visible,
+  .hero-pill--secure:hover,
+  .hero-pill--secure:focus-visible {
     transform: none;
   }
 
