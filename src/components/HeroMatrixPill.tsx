@@ -23,7 +23,7 @@ export function HeroMatrixPill() {
   );
 
   return (
-    <span className="hero-pill-matrix inline-flex shrink-0 align-baseline text-[0.9em]">
+    <span className="hero-pill hero-pill-matrix" tabIndex={0}>
       <span className="hero-pill-matrix__rain" aria-hidden>
         {columns.map((column) => (
           <span

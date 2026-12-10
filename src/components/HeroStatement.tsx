@@ -5,12 +5,6 @@ import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
 import { HeroMatrixPill } from "./HeroMatrixPill";
 import { csTooltipDoHero } from "../lib/portfolioTooltip";
 
-const heroPillAccent =
-  "inline-flex shrink-0 rounded-full bg-[#00aeef] px-2.5 py-0.5 text-[0.9em] font-semibold leading-tight text-slate-950";
-
-const heroPillSecure =
-  "inline-flex shrink-0 items-center gap-1 rounded-full bg-violet-600/90 px-2.5 py-0.5 text-[0.9em] font-semibold leading-tight text-white ring-1 ring-inset ring-violet-300/25";
-
 type HeroStatementProps = {
   className?: string;
   digitalOceanTooltip: ReactNode;
@@ -32,10 +26,16 @@ export function HeroStatement({
         <span>who turns ambiguous,</span>
         <HeroMatrixPill />
         <span>problems into</span>
-        <span className={heroPillAccent}>simple</span>
+        <span className="hero-pill hero-pill--simple" tabIndex={0}>
+          simple
+        </span>
         <span>and</span>
-        <span className={heroPillSecure}>
-          <Lock className="h-[0.85em] w-[0.85em] shrink-0" strokeWidth={2.25} aria-hidden />
+        <span className="hero-pill hero-pill--secure" tabIndex={0}>
+          <Lock
+            className="hero-pill-lock h-[0.85em] w-[0.85em] shrink-0"
+            strokeWidth={2.25}
+            aria-hidden
+          />
           secure
         </span>
         <span>solutions.</span>
