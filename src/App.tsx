@@ -66,7 +66,7 @@ export function App() {
           />
         </div>
       </div>
-      <nav className={`flex flex-col gap-1 px-4 text-sm font-medium ${variant === "mobile" ? "mt-24" : "mt-4"}`}>
+      <nav className={`flex flex-col gap-1 px-4 text-sm font-semibold ${variant === "mobile" ? "mt-24" : "mt-4"}`}>
         <NavLink
           to="/"
           end
