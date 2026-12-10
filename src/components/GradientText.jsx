@@ -137,8 +137,19 @@ export default function GradientText({
           role="text"
         >
           {letters.map((char, index) => {
+            if (char === ' ') {
+              return (
+                <span
+                  key={`space-${index}`}
+                  className="gradient-text-letter-space"
+                  aria-hidden
+                >
+                  {'\u00A0'}
+                </span>
+              );
+            }
+
             const hovered = hoveredLetter === index;
-            const display = char === ' ' ? '\u00A0' : char;
             return (
               <motion.span
                 key={`${index}-${char}`}
@@ -148,7 +159,7 @@ export default function GradientText({
                 onMouseLeave={handleLetterLeave}
                 aria-hidden
               >
-                {display}
+                {char}
               </motion.span>
             );
           })}

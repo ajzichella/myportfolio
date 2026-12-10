@@ -59,9 +59,9 @@
   flex-wrap: wrap;
   align-items: baseline;
   overflow: visible;
-  /* Room for rainbow bloom (offset by negative margin on parent modifier) */
-  padding: 0.45em 0.3em 0.55em;
-  margin: -0.45em -0.3em -0.55em;
+  /* Room for drop-shadow halo (offset by negative margin on parent modifier) */
+  padding: 0.28em 0.15em 0.32em;
+  margin: -0.28em -0.15em -0.32em;
   background: none;
   color: inherit;
   -webkit-background-clip: border-box;
