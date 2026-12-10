@@ -14,6 +14,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Transparent", label: "granular permissions" },
     ],
     link: "/case-studies/custom-roles",
+    cardVisual: "custom-roles",
     images: [
       `${base}create%20CR_thumb.png`,
       `${base}custom_modal.png`,

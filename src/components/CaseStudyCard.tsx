@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { ImageLightbox } from "./ImageLightbox";
+import { CustomRolesCardVisual } from "./case-study-visuals/CustomRolesCardVisual";
 import { cn } from "../lib/utils";
 
 export interface Study {
@@ -23,6 +24,8 @@ export interface Study {
   sideOverlapSecondLeftExtraPx?: number;
   /** Side-overlap layout only: nudge the front (second) image down by this many px */
   sideOverlapSecondTopExtraPx?: number;
+  /** Right-column animated visual (replaces static `images` when set). */
+  cardVisual?: "custom-roles";
 }
 
 interface CaseStudyCardProps {
@@ -45,9 +48,12 @@ export function CaseStudyCard({
     null,
   );
 
+  const [visualPaused, setVisualPaused] = useState(false);
   const images = study.images;
   const imageCount = images?.length ?? 0;
-  const hasImages = imageCount === 1 || imageCount === 2;
+  const hasAnimatedVisual = study.cardVisual === "custom-roles";
+  const hasImages =
+    !hasAnimatedVisual && (imageCount === 1 || imageCount === 2);
   const altFor = (i: 0 | 1) =>
     study.imageAlts?.[i] ?? "Case study screenshot";
 
@@ -69,14 +75,17 @@ export function CaseStudyCard({
       className={cn(
         "relative rounded-xl case-study-card p-8 lg:min-h-[min(380px,46vh)]",
         glassIntensity === "light" && "case-study-card--light-glass",
-        hasImages && imageCount === 2 ? "overflow-visible" : "overflow-hidden",
+        (hasAnimatedVisual || (hasImages && imageCount === 2)) && "overflow-visible",
+        !hasAnimatedVisual && !(hasImages && imageCount === 2) && "overflow-hidden",
       )}
+      onMouseEnter={() => setVisualPaused(true)}
+      onMouseLeave={() => setVisualPaused(false)}
     >
       <div
-        className={`relative flex h-full gap-8 ${hasImages ? "flex-col lg:flex-row lg:items-stretch" : "flex-row"}`}
+        className={`relative flex h-full gap-8 ${hasImages || hasAnimatedVisual ? "flex-col lg:flex-row lg:items-stretch" : "flex-row"}`}
       >
         <div
-          className={`flex min-w-0 flex-1 flex-col gap-4 rounded-xl ${hasImages ? "w-full lg:w-1/2 lg:flex-none lg:min-h-0" : "w-full"}`}
+          className={`flex min-w-0 flex-1 flex-col gap-4 rounded-xl ${hasImages || hasAnimatedVisual ? "w-full lg:w-1/2 lg:flex-none lg:min-h-0" : "w-full"}`}
         >
           <div>
             <p className="text-sm font-medium text-accent-readable flex items-center gap-2">
@@ -161,6 +170,22 @@ export function CaseStudyCard({
             </a>
           )}
         </div>
+        {hasAnimatedVisual && study.cardVisual === "custom-roles" && (
+          <>
+            <div className="order-first w-full lg:hidden">
+              <CustomRolesCardVisual
+                paused={visualPaused}
+                onOpen={(src, alt) => setLightbox({ src, alt })}
+              />
+            </div>
+            <div className="relative hidden min-w-0 shrink-0 flex-col items-end justify-start lg:flex lg:w-1/2 lg:flex-none">
+              <CustomRolesCardVisual
+                paused={visualPaused}
+                onOpen={(src, alt) => setLightbox({ src, alt })}
+              />
+            </div>
+          </>
+        )}
         {/* Single hero image */}
         {images && imageCount === 1 && (
           <>
@@ -394,7 +419,9 @@ export function CaseStudyCard({
             </div>
           </>
         )}
-        {!hasImages && <div className="hidden lg:block lg:w-1/2 lg:flex-none" aria-hidden />}
+        {!hasImages && !hasAnimatedVisual && (
+          <div className="hidden lg:block lg:w-1/2 lg:flex-none" aria-hidden />
+        )}
       </div>
       <ImageLightbox
         open={lightbox != null}
