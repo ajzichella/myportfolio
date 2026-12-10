@@ -11,7 +11,6 @@ export default function GradientText({
   direction = 'horizontal',
   pauseOnHover = false,
   interactiveLetters = false,
-  letterHoverColor = '#e8fbff',
   letterHoverWeight = 800,
   letterBaseWeight = 650,
   yoyo = true
