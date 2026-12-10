@@ -198,7 +198,7 @@ export function About() {
               <motion.div
                 {...fadeUp}
                 transition={{ duration: 0.45, delay: 0.12 }}
-                className="relative mx-auto mt-6 w-full max-w-xl overflow-hidden rounded-xl case-study-card p-4 transition-all duration-300 sm:p-5 lg:mx-0"
+                className="relative mx-auto mt-6 w-full max-w-xl overflow-hidden rounded-xl case-study-card case-study-card--no-left-accent p-4 transition-all duration-300 sm:p-5 lg:mx-0"
               >
                 <div className="relative z-[1] flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <div className="min-w-0 text-center sm:text-left">
