@@ -107,14 +107,17 @@ function ensureCanvasVisible(box) {
 
 function viewportHalfSize() {
   return {
-    w: Math.max(Math.floor(window.innerWidth / 2), 64),
-    h: Math.max(Math.floor(window.innerHeight / 2), 64),
+    w: Math.max(Math.floor(window.innerWidth / 2), 52),
+    h: Math.max(Math.floor(window.innerHeight / 2), 52),
   };
 }
 
+/** Tighter than fate-roll so the d8 stays inside the portrait chip. */
+const CHIP_BARRIER_SCALE = 0.62;
+
 function updatePhysicsBarriers(box) {
-  const hw = box.display.containerWidth * 0.93;
-  const hh = box.display.containerHeight * 0.93;
+  const hw = box.display.containerWidth * CHIP_BARRIER_SCALE;
+  const hh = box.display.containerHeight * CHIP_BARRIER_SCALE;
   const planes = box.world.bodies.filter(
     (body) => body.mass === 0 && body.shapes[0]?.type === CANNON.Shape.types.PLANE,
   );
