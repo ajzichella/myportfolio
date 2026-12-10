@@ -23,10 +23,10 @@ export function HeroStatement({
       transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
     >
       <p className="font-display flex flex-wrap items-baseline gap-x-1.5 gap-y-2 overflow-visible border-b border-slate-800 pb-4 text-lg font-semibold leading-normal text-slate-300 sm:text-xl md:text-[1.9375rem] lg:text-[2.125rem]">
-        <span className="text-white">Product designer &amp; builder</span>
-        <span>who turns ambiguous,</span>
+        <span className="font-semibold text-white">Product designer &amp; builder</span>
+        <span className="font-normal">who turns ambiguous,</span>
         <HeroMatrixPill />
-        <span>problems into</span>
+        <span className="font-normal">problems into</span>
         <GradientText
           wholeWordHover
           solidAtRest="#00d4ff"
@@ -34,7 +34,7 @@ export function HeroStatement({
         >
           simple
         </GradientText>
-        <span>and</span>
+        <span className="font-normal">and</span>
         <span className="hero-accent hero-accent--secure" tabIndex={0}>
           <Lock
             className="hero-accent-lock h-[0.85em] w-[0.85em] shrink-0"
@@ -43,7 +43,7 @@ export function HeroStatement({
           />
           secure
         </span>
-        <span>solutions.</span>
+        <span className="font-normal">solutions.</span>
       </p>
 
       <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-base text-slate-500 sm:text-lg">
