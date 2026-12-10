@@ -517,7 +517,7 @@ export function CaseStudyDDoSProtection() {
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-white md:text-3xl">
               DDoS Protection
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+            <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
               This case study is password protected. Please enter the{" "}
               <span className="relative z-[100] inline-flex items-center group/ddos-pw-tip">
                 <span
@@ -626,14 +626,14 @@ export function CaseStudyDDoSProtection() {
           >
             <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 ring-1 ring-inset ring-amber-300/[0.08]">
               <span className="mt-0.5 shrink-0 text-base leading-none" aria-hidden>🤫</span>
-              <p className="text-sm leading-relaxed text-amber-200/80">
+              <p className="text-base leading-relaxed text-amber-200/80">
                 <span className="font-semibold text-amber-300">Secret Menu Item</span>
                 {" "}– Please keep confidential
               </p>
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Problem</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Unbeknownst to the customer, DigitalOcean already performs protective
                 actions from DDoS (Distributed Denial of Service) attacks on their behalf,
                 primarily to defend network operability. Due to users being unaware of
@@ -642,7 +642,7 @@ export function CaseStudyDDoSProtection() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Solution</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Find an optimal way to quickly bring to market a simply priced DDoS
                 Protection product built atop existing capability. Adding the value of
                 event visibility helps users become more aware of issues and a native
@@ -652,7 +652,7 @@ export function CaseStudyDDoSProtection() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Goals</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Build a DDoS Protection product that brings value to the user within their
                 pricing needs that provides value and awareness of their
                 infrastructure&apos;s health.
@@ -800,19 +800,19 @@ export function CaseStudyDDoSProtection() {
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
             <div>
               <dt className={labelClass}>My role</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Product Designer lead
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Timeline</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 5 months
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Collaboration</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Growth, PM, Network Security, Internet Edge and Backbone (IEB), Back-end
                 Eng, Front-end Eng, Full-stack Eng, Insights, Marketing, Pdocs, Finance,
                 Billing, Legal, Support, UX Research
@@ -1764,7 +1764,7 @@ export function CaseStudyDDoSProtection() {
           </div>
         </motion.section>
 
-        <p className="mt-12 text-center text-sm text-[#999999]">
+        <p className="mt-12 text-center text-base text-[#999999]">
           <Link to="/case-studies" className={linkClass}>
             ← All case studies
           </Link>

@@ -417,7 +417,7 @@ export function CaseStudyPredefinedRoles() {
           >
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Problem</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 With only 3 available roles at the time, the demand for more
                 granular access to secure users&apos; infrastructure was loud.
                 Users needed a way to further isolate access to managing
@@ -426,7 +426,7 @@ export function CaseStudyPredefinedRoles() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Solution</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Ship additional roles for users to select from based on the most
                 common use cases and user requests and help them easily assign
                 that new access.
@@ -434,7 +434,7 @@ export function CaseStudyPredefinedRoles() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Goals</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Help admin users enforce the principle of least privilege, offer
                 more restrictive RBAC solutions that still feel simple, and set
                 the platform up for the next phases of access control.
@@ -563,20 +563,20 @@ export function CaseStudyPredefinedRoles() {
           <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <dt className={labelClass}>My role</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Product design lead and workstream owner for the end-to-end
                 experience.
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Timeline</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 102 business days from kickoff to general availability.
               </dd>
             </div>
             <div className="sm:col-span-2 lg:col-span-1">
               <dt className={labelClass}>Collaboration</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Product designers, PMs, TPMs, backend and frontend engineering,
                 Insights, Marketing/GTM, product docs, UX research, Support,
                 API, and engineering directors and managers.
@@ -895,7 +895,7 @@ export function CaseStudyPredefinedRoles() {
                     className="w-full rounded-lg"
                     onOpen={setImageLightbox}
                   />
-                  <figcaption className="mt-2 max-w-3xl text-sm leading-relaxed text-[#999999]">
+                  <figcaption className="mt-2 max-w-3xl text-base leading-relaxed text-[#999999]">
                     Clear comms reduce surprise and support tickets during
                     large-scale role migrations.
                   </figcaption>
@@ -926,7 +926,7 @@ export function CaseStudyPredefinedRoles() {
             <h2 className="text-lg font-semibold text-white md:text-xl">
               See it on DigitalOcean
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#999999] md:text-base">
+            <p className="mt-2 max-w-xl text-base text-[#999999] md:text-lg">
               Official launch post with product context and user impact.
             </p>
           </div>
@@ -1029,7 +1029,7 @@ export function CaseStudyPredefinedRoles() {
           </div>
         </motion.section>
 
-        <p className="mt-12 text-center text-sm text-[#999999]">
+        <p className="mt-12 text-center text-base text-[#999999]">
           <Link to="/case-studies" className={linkClass}>
             ← All case studies
           </Link>

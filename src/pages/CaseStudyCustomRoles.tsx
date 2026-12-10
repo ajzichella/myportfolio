@@ -398,7 +398,7 @@ export function CaseStudyCustomRoles() {
           >
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Problem</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Users need more granular access than predefined roles alone.
                 The risk is repeating what they dislike elsewhere: dense
                 permission lists, unclear dependencies, and combinations that set
@@ -407,7 +407,7 @@ export function CaseStudyCustomRoles() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Solution</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Provide a simple experience where users can create custom roles with
                 the permissions they desire and easily assign those roles to their
                 team members.
@@ -415,7 +415,7 @@ export function CaseStudyCustomRoles() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Goals</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Keep access secure with no surprises (least privilege), prevent
                 failures by not allowing role definitions that would break in use, and
                 keep creation simple to meet needs of enterprise security-focused users.
@@ -522,21 +522,21 @@ export function CaseStudyCustomRoles() {
           <dl className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <dt className={labelClass}>My role</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 IAM design lead for end-to-end UX: creation, required and related
                 permissions, assignment paths, and post-create management.
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Research</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 13 interviews and 9 usability participants across prototype sessions,
                 plus ongoing IAM/RBAC session summaries.
               </dd>
             </div>
             <div className="sm:col-span-2 lg:col-span-1">
               <dt className={labelClass}>Artifacts</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 PRFAQ for RBAC phase 2, custom roles workbook, permission naming
                 and categorization references, and the shared IAM spreadsheet
                 used across product areas.
@@ -650,7 +650,7 @@ export function CaseStudyCustomRoles() {
           </h2>
           <p
             id="cr-strategy-intro"
-            className="relative z-[1] mt-4 max-w-3xl text-sm leading-relaxed text-[#999999] md:text-base"
+            className="relative z-[1] mt-4 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg"
           >
             I created these core principles to guide both myself and team members in order
             to establish alignment and ensure our decisions reflected our goals and user
@@ -662,7 +662,7 @@ export function CaseStudyCustomRoles() {
                 <h4 className="text-base font-semibold tracking-tight text-[#7ee8ff] md:text-lg">
                   No surprises
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+                <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   Users should not be surprised they have more (or less) permissions
                   than expected. This also follows the Principle of Least Privilege.
                   Language and selection stay plain so each permission reads like what
@@ -674,7 +674,7 @@ export function CaseStudyCustomRoles() {
                 <h4 className="text-base font-semibold tracking-tight text-[#c4b5fd] md:text-lg">
                   Prevent failures
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+                <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   In the spirit of DO Simple, users should not be able to create any custom
                   roles that would result in failures. The experience sets them up for success.
                   Additionally, this lessens UX and technical burdens by avoiding extra experiences to
@@ -685,7 +685,7 @@ export function CaseStudyCustomRoles() {
                 <h4 className="text-base font-semibold tracking-tight text-[#5eead4] md:text-lg">
                   Simplicity is everything
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+                <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   In research, users compared this work to other clouds and said again and
                   again how much they dislike those role experiences, with too many permissions
                   and too much complexity. CRUD-shaped coverage of core resource types, paired
@@ -866,7 +866,7 @@ roles they may have already created to jump start the selection process if the u
                 className="h-auto max-h-[min(920px,88vh)] w-full rounded-lg object-contain"
                 onOpen={setImageLightbox}
               />
-              <figcaption className="mt-2 max-w-3xl text-sm leading-relaxed text-[#999999]">
+              <figcaption className="mt-2 max-w-3xl text-base leading-relaxed text-[#999999]">
                 Optional assign during creation keeps the team table, search, and
                 summary totals in one place so admins can ship the role without an
                 extra trip through settings.
@@ -935,7 +935,7 @@ roles they may have already created to jump start the selection process if the u
             <h2 className="text-lg font-semibold text-white md:text-xl">
               See it on DigitalOcean
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#999999] md:text-base">
+            <p className="mt-2 max-w-xl text-base text-[#999999] md:text-lg">
               Official launch post on custom roles: what they are, how they work,
               key features, and how teams use them with least privilege.
             </p>
@@ -1091,7 +1091,7 @@ roles they may have already created to jump start the selection process if the u
           ) : null}
         </motion.section>
 
-        <p className="mt-12 text-center text-sm text-[#999999]">
+        <p className="mt-12 text-center text-base text-[#999999]">
           <Link to="/case-studies" className={linkClass}>
             ← All case studies
           </Link>

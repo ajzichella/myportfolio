@@ -260,7 +260,7 @@ export function CaseStudyKafka() {
           >
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Problem</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Our scaling users want to use a managed service for their Kafka clusters so
                 they can have more time to focus on their goals instead of their architecture.
                 Self-managed Kafka is a huge learning curve and challenge for users and takes
@@ -269,7 +269,7 @@ export function CaseStudyKafka() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Solution</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Integrate Kafka into our Managed Database engine solutions and provide a
                 simple experience to setup Kafka-specific inputs. This allows users to not
                 worry about the provisioning, managing, scaling, updating, and security of
@@ -279,7 +279,7 @@ export function CaseStudyKafka() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Goals</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Ensure Apache Kafka is fully integrated into our Managed Database engines
                 with high availability and reliability with an easy-to-use experience that
                 breaks down Kafka&apos;s complex &ldquo;Topics&rdquo;.
@@ -416,19 +416,19 @@ export function CaseStudyKafka() {
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
             <div>
               <dt className={labelClass}>My role</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Product Designer Lead for DBaaS
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Timeline</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 3 months
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Collaboration</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 PM, Technical PM, Back-end Eng, Front-end Eng, Insights, Marketing, Pdocs
               </dd>
             </div>
@@ -828,7 +828,7 @@ export function CaseStudyKafka() {
           </div>
         </motion.section>
 
-        <p className="mt-12 text-center text-sm text-[#999999]">
+        <p className="mt-12 text-center text-base text-[#999999]">
           <Link to="/case-studies" className={linkClass}>
             ← All case studies
           </Link>

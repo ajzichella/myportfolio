@@ -181,7 +181,7 @@ export function Portfolio() {
           )}
         </div>
 
-        <p className="mt-12 text-center text-sm text-[#999999]">
+        <p className="mt-12 text-center text-base text-[#999999]">
           <Link
             to="/"
             className="font-medium text-[#00aeef] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"

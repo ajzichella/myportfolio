@@ -88,17 +88,47 @@
 
 .gradient-text-letter--hover {
   z-index: 1;
-  color: #e8fbff;
-  font-variation-settings: "wght" 800;
+  color: transparent;
   -webkit-background-clip: border-box;
   background-clip: border-box;
   background-image: none;
-  /* Rainbow halo follows the glyph outline (.rainbow-cta spectrum) */
-  filter:
-    drop-shadow(0 0 1px rgba(239, 68, 68, 0.42))
-    drop-shadow(0 0 3px rgba(249, 115, 22, 0.34))
-    drop-shadow(0 0 5px rgba(234, 179, 8, 0.28))
-    drop-shadow(0 0 7px rgba(34, 197, 94, 0.26))
-    drop-shadow(0 0 9px rgba(59, 130, 246, 0.3))
-    drop-shadow(0 0 12px rgba(139, 92, 246, 0.26));
+  font-variation-settings: "wght" 800;
+}
+
+/* Blurred rainbow duplicate of the glyph — reads as a soft halo, not a stroke */
+.gradient-text-letter-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  background-image: linear-gradient(
+    90deg,
+    #ef4444,
+    #f97316,
+    #eab308,
+    #22c55e,
+    #3b82f6,
+    #8b5cf6,
+    #ef4444
+  );
+  background-size: 200% 100%;
+  animation: rainbow-shift 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(7px);
+  opacity: 0.72;
+  transform: scale(1.12);
+  transform-origin: 50% 55%;
+  z-index: 0;
+}
+
+.gradient-text-letter-face {
+  position: relative;
+  z-index: 1;
+  color: #e8fbff;
+  font: inherit;
+  font-variation-settings: inherit;
 }

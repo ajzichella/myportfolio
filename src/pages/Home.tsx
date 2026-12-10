@@ -446,7 +446,7 @@ export function Home() {
                 </span>
                 <span className="text-lg font-semibold text-slate-300">years of experience</span>
               </div>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#999999] md:text-lg">
                 Spanning across <span className="text-slate-200">cloud infrastructure</span>,{" "} <span className="text-slate-200">IAM (Identity and Access Management)</span>,{" "}and <span className="text-slate-200"> retail eCommerce</span>.{" "}
                               I turn ambiguous, complex problems into measurable, usable, and delightful experiences for B2B and B2C users.
               </p>
@@ -464,7 +464,7 @@ export function Home() {
               <div className="pointer-events-none absolute -left-4 -bottom-4 h-36 w-36 rounded-full bg-emerald-500/12 blur-2xl" aria-hidden />
               <Users className="h-5 w-5 text-emerald-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Leadership that ships</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 Led a team of{" "}
                 <span className="font-medium text-emerald-300">8 designers</span>{" "}
                 through a tight launch, giving designers a sense of ownership of their product. Also mentored junior and mid-level designers, helping them grow their skills and confidence.
@@ -483,7 +483,7 @@ export function Home() {
               <div className="pointer-events-none absolute -right-4 -top-4 h-32 w-32 rounded-full bg-indigo-500/10 blur-2xl" aria-hidden />
               <Award className="h-5 w-5 text-indigo-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">IAM &amp; eCommerce specialist</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 Deep experience in IAM, platform-wide permissions, audit-friendly logs, and enhancing the eCommerce shopping experience from product discovery to checkout. Every design decision directly affects security and revenue.
               </p>
             </motion.div>
@@ -500,7 +500,7 @@ export function Home() {
               <div className="pointer-events-none absolute -left-4 -bottom-4 h-32 w-32 rounded-full bg-amber-500/10 blur-2xl" aria-hidden />
               <Code2 className="h-5 w-5 text-amber-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Product Design × Design Engineering</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 Senior product designer that leverages tools to build realistic prototypes in code to validate early,
                 reduce handoff friction, and increase shipping speed from PRD to GA.
               </p>
@@ -518,7 +518,7 @@ export function Home() {
               <div className="pointer-events-none absolute -right-4 -top-4 h-32 w-32 rounded-full bg-purple-500/10 blur-2xl" aria-hidden />
               <Route className="h-5 w-5 text-purple-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Own end-to-end experiences</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 I define strategic opportunities, simplify complex workflows, and lead design from concept
                 to delivery with product and engineering partners - balancing craft, speed, user empathy, and
                 business impact.
@@ -537,7 +537,7 @@ export function Home() {
               <div className="pointer-events-none absolute -left-4 -bottom-4 h-32 w-32 rounded-full bg-rose-500/10 blur-2xl" aria-hidden />
               <Handshake className="h-5 w-5 text-rose-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Collaboration at the center</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 I partner closely with product, engineering, researchers, security, pdocs, and other stakeholders to strategize product requirements, insert user voices, run workshops,
                 share context early, and align on trade-offs and shifting requirements so design decisions stick while keeping teams focused and unblocked. Strong
                 collaboration turns fuzzy goals into shipped work the whole team can stand behind.

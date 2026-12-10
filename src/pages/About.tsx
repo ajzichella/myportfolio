@@ -440,7 +440,7 @@ export function About() {
                     <p className="m-0 mb-1.5 block text-base font-bold leading-tight text-white sm:text-lg">
                       My tech stack
                     </p>
-                    <ul className="m-0 list-none space-y-1.5 pl-0 text-sm leading-relaxed sm:text-base">
+                    <ul className="m-0 list-none space-y-1.5 pl-0 text-base leading-relaxed sm:text-lg">
                       <li>
                         <span className="font-medium text-white">Cursor</span>{" "}
                         <span className="text-[#999999]">
@@ -538,7 +538,7 @@ export function About() {
                     Senior Product Designer I, Design Engineer · July 2022 –
                     present
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+                  <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                     Product design lead on{" "}
                     <span className="text-slate-300">
                       Identity and Access Management (IAM)
@@ -581,7 +581,7 @@ export function About() {
                   <p className="mt-1 text-xs text-[#999999] md:text-sm">
                     UI/UX Designer · October 2018 – June 2022
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+                  <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                     Designed GUI and web SaaS for tens of thousands of{" "}
                     <span className="text-slate-300">B2B</span> users and built an{" "}
                     <span className="text-slate-300">atomic design system</span>{" "}
@@ -602,7 +602,7 @@ export function About() {
 
                 <li className="rounded-xl border border-slate-600/50 bg-slate-900/40 px-5 py-4 ring-1 ring-inset ring-white/5">
                   <h4 className="font-semibold text-white">AMD</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#999999] md:text-base">
+                  <p className="mt-2 text-base leading-relaxed text-[#999999] md:text-lg">
                     Worked on a major product release as the sole lead product
                     designer. Details are under NDA.
                   </p>
@@ -610,7 +610,7 @@ export function About() {
 
                 <li className="rounded-xl border border-slate-600/50 bg-slate-900/40 px-5 py-4 ring-1 ring-inset ring-white/5">
                   <h4 className="font-semibold text-white">Earlier roles</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-[#999999] md:text-base">
+                  <p className="mt-2 text-base leading-relaxed text-[#999999] md:text-lg">
                     <span className="text-slate-300">Jimmy Jazz</span>: digital
                     designer (UI/web, eCommerce, mobile app design, marketing,
                     retouching, conversion-focused UX).{" "}

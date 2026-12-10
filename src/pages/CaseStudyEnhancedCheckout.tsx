@@ -215,7 +215,7 @@ export function CaseStudyEnhancedCheckout() {
           >
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Problem</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 The checkout processes tens of millions of dollars per month in revenue from
                 our clients/users. The checkout has been used for quite awhile by our
                 clients is outdated and is an overall frustrating user experience. Checkout
@@ -224,14 +224,14 @@ export function CaseStudyEnhancedCheckout() {
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Solution</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 An enhanced checkout experience that focuses on users to decrease time
                 needed for checkout completion and improved usability
               </p>
             </div>
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Goals</p>
-              <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 Increase revenue and eCommerce conversion rate. Decrease checkout
                 abandonments
               </p>
@@ -315,7 +315,7 @@ export function CaseStudyEnhancedCheckout() {
             <h2 className="text-lg font-semibold text-white md:text-xl">
               View Desktop Prototype
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#999999] md:text-base">
+            <p className="mt-2 max-w-xl text-base text-[#999999] md:text-lg">
               Interactive high-fidelity prototype of the enhanced checkout experience.
             </p>
           </div>
@@ -385,19 +385,19 @@ export function CaseStudyEnhancedCheckout() {
           <dl className="mt-8 grid gap-6 sm:grid-cols-3">
             <div>
               <dt className={labelClass}>My role</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Product Designer
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Collaboration</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Funding clients, stakeholders, product team, development team
               </dd>
             </div>
             <div>
               <dt className={labelClass}>Context</dt>
-              <dd className="mt-2 text-sm leading-relaxed text-slate-200 md:text-base">
+              <dd className="mt-2 text-base leading-relaxed text-slate-200 md:text-lg">
                 Client-funded project; met with funding clients in person to gather
                 requirements before design began
               </dd>
@@ -702,7 +702,7 @@ export function CaseStudyEnhancedCheckout() {
           </ul>
         </motion.section>
 
-        <p className="mt-12 text-center text-sm text-[#999999]">
+        <p className="mt-12 text-center text-base text-[#999999]">
           <Link to="/case-studies" className={linkClass}>
             ← All case studies
           </Link>

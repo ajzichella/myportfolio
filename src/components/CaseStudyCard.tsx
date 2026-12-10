@@ -102,7 +102,7 @@ export function CaseStudyCard({
               {study.title}
             </h3>
           </div>
-          <p className="text-sm leading-relaxed text-slate-300 break-words">
+          <p className="text-base leading-relaxed text-slate-300 break-words">
             {study.description}
           </p>
           <div className="flex flex-wrap gap-2">
