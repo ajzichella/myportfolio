@@ -14,7 +14,7 @@
 
 body {
   @apply font-sans antialiased;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Figtree", system-ui, sans-serif;
 }
 
 /* Dark theme scrollbars — black track + slate thumb (Tailwind slate-700/600). */
@@ -602,7 +602,7 @@ a {
   min-height: 2.35em;
   /* Less bottom / more top: bubble “body” sits above the tail in the SVG viewBox */
   padding: 0.56em 1em 0.3em;
-  font-family: "Fredoka", "Inter", system-ui, sans-serif;
+  font-family: "Fredoka", "Figtree", system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(1.35rem, 3.5vw + 0.4rem, 2.35rem);
   line-height: 1.05;
