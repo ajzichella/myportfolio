@@ -144,7 +144,7 @@ export function Home() {
           </motion.div>
           <BlurText
             text="I'm a product designer & builder who turns ambiguous, technically complex problems into simple and secure solutions."
-            className="mt-4 max-w-2xl text-lg sm:text-xl md:text-[30px] text-[#999999] font-semibold leading-[1.6] gap-y-2"
+            className="mt-5 max-w-3xl text-xl sm:text-2xl md:text-[2.125rem] lg:text-[2.375rem] text-[#999999] font-semibold leading-[1.55] gap-y-2"
             delay={30}
             animateBy="words"
             direction="top"
