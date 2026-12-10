@@ -172,7 +172,7 @@ export function Home() {
           </motion.div>
             </div>
             <motion.div
-              className="relative shrink-0 w-full max-w-[340px] lg:max-w-[360px] xl:max-w-[380px]"
+              className="relative shrink-0 w-full max-w-[340px] overflow-visible lg:max-w-[360px] xl:max-w-[380px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, ease: "easeOut" }}

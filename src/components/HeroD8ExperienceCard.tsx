@@ -48,14 +48,14 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       onClick={roll}
       disabled={rolling || !ready}
       aria-label="Roll the 3D d8 — 8 years of product design experience"
-      className={`hero-portrait-card flex items-center gap-2 text-left transition-colors hover:border-slate-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-wait ${className}`}
+      className={`hero-portrait-card hero-portrait-card--die flex items-center gap-1.5 overflow-visible text-left transition-colors hover:border-slate-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-wait ${className}`}
     >
-      <span className="hero-portrait-card__die relative h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
+      <span className="hero-portrait-card__die relative shrink-0 overflow-visible" aria-hidden>
         <iframe
           ref={iframeRef}
           title="3D d8 die"
           src={iframeSrc}
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[140%] w-[140%] -translate-x-1/2 -translate-y-1/2 border-0 bg-transparent"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[4.25rem] w-[4.25rem] -translate-x-1/2 -translate-y-1/2 border-0 bg-transparent"
           style={{ background: "transparent", colorScheme: "normal" }}
           tabIndex={-1}
           aria-hidden
