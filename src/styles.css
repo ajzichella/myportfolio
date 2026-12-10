@@ -51,6 +51,18 @@ a {
   color: #00aeef;
 }
 
+/* Floating stat cards on hero portrait (reference-style chips) */
+.hero-portrait-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  background: rgb(255 255 255 / 0.94);
+  padding: 0.625rem 0.875rem;
+  box-shadow:
+    0 10px 36px rgb(0 0 0 / 0.24),
+    0 1px 0 rgb(255 255 255 / 0.85) inset;
+  backdrop-filter: blur(10px);
+}
+
 /* Home hero — accent-colored words (no pill chrome) */
 .hero-accent {
   font-weight: 600;
@@ -94,8 +106,8 @@ a {
 
 .hero-accent--secure:hover,
 .hero-accent--secure:focus-visible {
-  color: #ede9fe;
-  text-shadow: 0 0 12px rgb(139 92 246 / 0.3);
+  color: #ffd699;
+  text-shadow: 0 0 12px rgb(255 159 64 / 0.38);
 }
 
 .hero-accent--secure:hover .hero-accent-lock,

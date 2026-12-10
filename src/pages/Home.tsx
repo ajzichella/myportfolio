@@ -15,6 +15,7 @@ import {
 import GradientText from "../components/GradientText";
 import { brandCyanGradient } from "../lib/brandGradient";
 import { HeroStatement } from "../components/HeroStatement";
+import { HeroPortraitCards } from "../components/HeroPortraitCards";
 import GlareHover from "../components/GlareHover";
 import { CaseStudyCard } from "../components/CaseStudyCard";
 import { FateD4Icon } from "../components/FateD4Icon";
@@ -171,11 +172,12 @@ export function Home() {
           </motion.div>
             </div>
             <motion.div
-              className="shrink-0 w-full max-w-[340px] lg:max-w-[360px] xl:max-w-[380px]"
+              className="relative shrink-0 w-full max-w-[340px] lg:max-w-[360px] xl:max-w-[380px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
+              <HeroPortraitCards />
               <GlareHover
                 width="100%"
                 height="auto"
