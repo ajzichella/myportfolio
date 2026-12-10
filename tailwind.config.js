@@ -46,7 +46,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Figtree", "system-ui", "sans-serif"],
-        display: ["Asimovian", "Figtree", "system-ui", "sans-serif"],
+        display: ['"Press Start 2P"', "Figtree", "system-ui", "sans-serif"],
         caveat: ["Caveat", "cursive"]
       },
       keyframes: {
