@@ -107,8 +107,8 @@ function ensureCanvasVisible(box) {
 
 function viewportHalfSize() {
   return {
-    w: Math.max(Math.floor(window.innerWidth / 2), 52),
-    h: Math.max(Math.floor(window.innerHeight / 2), 52),
+    w: Math.max(Math.floor(window.innerWidth / 2), 64),
+    h: Math.max(Math.floor(window.innerHeight / 2), 64),
   };
 }
 
