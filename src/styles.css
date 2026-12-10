@@ -66,22 +66,31 @@ a {
   width: max-content;
   max-width: calc(100% - 0.25rem);
   padding-right: 0.55rem;
-  padding-left: 1.35rem;
 }
 
 .hero-portrait-card--die .hero-portrait-card__copy {
+  position: relative;
+  z-index: 1;
   min-width: 8.75rem;
 }
 
+/* Die spills left of the chip; iframe is right-aligned so copy stays clear */
 .hero-portrait-card__die {
-  width: 0.25rem;
+  position: relative;
+  width: 2.75rem;
   height: 2.75rem;
   overflow: visible;
-  margin: -0.55rem 0 -0.55rem -1.15rem;
+  margin: -0.5rem 0 -0.5rem -1.25rem;
 }
 
-.hero-portrait-card__die iframe {
+.hero-portrait-card__die-frame {
+  position: absolute;
+  right: 0;
+  top: 50%;
   display: block;
+  width: 4.25rem;
+  height: 4.25rem;
+  transform: translateY(-50%);
 }
 
 /* Home hero — accent-colored words (no pill chrome) */
