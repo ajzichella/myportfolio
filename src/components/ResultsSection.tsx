@@ -238,7 +238,7 @@ export function ResultsSection({
             </p>
 
             <h2 id={headingId} className="mt-4 block leading-tight">
-              <span className={resultMetricNumberClass}>{title}</span>
+              <span className={`font-display ${resultMetricNumberClass}`}>{title}</span>
             </h2>
 
             <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#b8c0cc] md:text-lg">

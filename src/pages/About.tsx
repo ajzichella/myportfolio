@@ -246,7 +246,7 @@ export function About() {
                 <UserRound className="h-5 w-5 shrink-0 text-[#00aeef]" aria-hidden />
                 <h3
                   id="about-who-heading"
-                  className="text-xl font-bold tracking-tight text-white"
+                  className="font-display text-xl font-bold tracking-tight text-white"
                 >
                   Who I am
                 </h3>
@@ -333,7 +333,7 @@ export function About() {
                 />
                 <h3
                   id="about-philosophies-heading"
-                  className="text-xl font-bold tracking-tight text-white"
+                  className="font-display text-xl font-bold tracking-tight text-white"
                 >
                   My design philosophies
                 </h3>
@@ -375,7 +375,7 @@ export function About() {
                 <Award className="h-5 w-5 shrink-0 text-[#00aeef]" aria-hidden />
                 <h3
                   id="about-years-heading"
-                  className="text-xl font-bold tracking-tight text-white"
+                  className="font-display text-xl font-bold tracking-tight text-white"
                 >
                   8+ years of visually solving complex problems
                 </h3>
@@ -399,7 +399,7 @@ export function About() {
                 />
                 <h3
                   id="about-focus-heading"
-                  className="text-xl font-bold tracking-tight text-white"
+                  className="font-display text-xl font-bold tracking-tight text-white"
                 >
                   What I focus on
                 </h3>
@@ -507,7 +507,7 @@ export function About() {
               />
               <h2
                 id="about-career-section-heading"
-                className="text-xl font-bold tracking-tight text-white"
+                className="font-display text-xl font-bold tracking-tight text-white"
               >
                 Experience
               </h2>
@@ -635,7 +635,7 @@ export function About() {
                 <GraduationCap className="h-5 w-5 shrink-0 text-[#00aeef]" aria-hidden />
                 <h3
                   id="about-certs-heading"
-                  className="text-xl font-bold tracking-tight text-white"
+                  className="font-display text-xl font-bold tracking-tight text-white"
                 >
                   Certifications
                 </h3>

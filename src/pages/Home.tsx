@@ -294,7 +294,7 @@ export function Home() {
             className="mb-4 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
           >
             <div className="min-w-0">
-              <h2 className="text-2xl font-bold text-white md:text-3xl">
+              <h2 className="font-display text-2xl font-bold text-white md:text-3xl">
                 Case Studies
               </h2>
             </div>
@@ -420,7 +420,7 @@ export function Home() {
             transition={{ duration: 0.4 }}
             className="mb-8"
           >
-            <h2 className="text-2xl font-bold text-white md:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-white md:text-3xl">
               Me in a nutshell
             </h2>
           </motion.div>
@@ -562,7 +562,7 @@ export function Home() {
           >
             <h2
               id="kind-words-heading"
-              className="text-2xl font-bold text-white md:text-3xl"
+              className="font-display text-2xl font-bold text-white md:text-3xl"
             >
               Kind words
             </h2>

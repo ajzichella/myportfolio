@@ -30,7 +30,7 @@ const linkClass =
   "font-medium text-[#00aeef] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm";
 
 const sectionTitle =
-  "text-xl font-bold tracking-tight text-white md:text-2xl";
+  "font-display text-xl font-bold tracking-tight text-white md:text-2xl";
 
 const labelClass = "text-xs font-semibold uppercase tracking-wide text-accent-readable";
 
@@ -707,7 +707,7 @@ export function CaseStudyPredefinedRoles() {
           </div>
           <BlurText
             text={RBAC_SHEET_TYPING_HEADING}
-            className="mt-10 md:mt-12 text-accent-readable text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl"
+            className="font-display mt-10 md:mt-12 text-accent-readable text-2xl font-bold tracking-tight md:text-3xl lg:text-4xl"
             delay={20}
             animateBy="words"
             direction="top"
@@ -787,7 +787,7 @@ export function CaseStudyPredefinedRoles() {
               </h2>
               <BlurText
                 text="Experience & communication"
-                className="pt-8 text-accent-readable text-2xl font-bold tracking-tight md:pt-10 md:text-3xl lg:pt-12 lg:text-4xl"
+                className="font-display pt-8 text-accent-readable text-2xl font-bold tracking-tight md:pt-10 md:text-3xl lg:pt-12 lg:text-4xl"
                 delay={20}
                 animateBy="words"
                 direction="top"

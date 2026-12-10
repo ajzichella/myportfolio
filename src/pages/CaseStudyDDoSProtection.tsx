@@ -61,7 +61,7 @@ const fadeUpGlass = {
 const linkClass =
   "font-medium text-[#00aeef] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm";
 
-const sectionTitle = "text-xl font-bold tracking-tight text-white md:text-2xl";
+const sectionTitle = "font-display text-xl font-bold tracking-tight text-white md:text-2xl";
 
 const labelClass = "text-xs font-semibold uppercase tracking-wide text-accent-readable";
 
@@ -699,7 +699,7 @@ export function CaseStudyDDoSProtection() {
                   Beta launch impact
                 </p>
                 <h2 id="ddos-results-heading" className="mt-4 block leading-tight">
-                  <span className={resultMetricClass}>Results</span>
+                  <span className={`font-display ${resultMetricClass}`}>Results</span>
                 </h2>
                 <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#b8c0cc] md:text-lg">
                   A layoff right before GA cut key resources and single point of failure teammates. The launch
@@ -1217,7 +1217,7 @@ export function CaseStudyDDoSProtection() {
             </h2>
             <BlurText
               text="Experience, creating safety & awareness"
-              className="pt-8 text-accent-readable text-2xl font-bold tracking-tight md:pt-10 md:text-3xl lg:pt-12 lg:text-4xl"
+              className="font-display pt-8 text-accent-readable text-2xl font-bold tracking-tight md:pt-10 md:text-3xl lg:pt-12 lg:text-4xl"
               delay={20}
               animateBy="words"
               direction="top"
