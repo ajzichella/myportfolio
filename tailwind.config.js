@@ -46,7 +46,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Figtree", "system-ui", "sans-serif"],
-        display: ['"Roboto Mono"', "Figtree", "ui-monospace", "monospace"],
+        display: ["Raleway", "Figtree", "system-ui", "sans-serif"],
         caveat: ["Caveat", "cursive"]
       },
       keyframes: {

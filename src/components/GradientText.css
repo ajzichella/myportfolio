@@ -43,7 +43,7 @@
   display: inline-block;
   position: relative;
   z-index: 2;
-  font-family: "Roboto Mono", "Figtree", ui-monospace, monospace;
+  font-family: "Raleway", "Figtree", system-ui, sans-serif;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
