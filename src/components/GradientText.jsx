@@ -121,16 +121,12 @@ export default function GradientText({
   };
 
   const letterHoverStyle = {
-    color: letterHoverColor,
-    fontVariationSettings: `"wght" ${letterHoverWeight}`,
-    WebkitBackgroundClip: 'border-box',
-    backgroundClip: 'border-box',
-    backgroundImage: 'none'
+    fontVariationSettings: `"wght" ${letterHoverWeight}`
   };
 
   return (
     <motion.div
-      className={`animated-gradient-text ${showBorder ? 'with-border' : ''} ${className}`}
+      className={`animated-gradient-text${letters ? ' animated-gradient-text--letters' : ''} ${showBorder ? 'with-border' : ''} ${className}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
