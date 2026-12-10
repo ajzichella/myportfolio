@@ -48,7 +48,7 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       onClick={roll}
       disabled={rolling || !ready}
       aria-label="Roll the 3D d8 — 8 years of product design experience"
-      className={`hero-portrait-card hero-portrait-card--die flex items-center gap-2 overflow-visible text-left transition-colors hover:border-slate-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-wait ${className}`}
+      className={`hero-portrait-card hero-portrait-card--die flex w-fit items-center gap-1.5 overflow-visible text-left transition-colors hover:border-slate-600/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:cursor-wait ${className}`}
     >
       <span className="hero-portrait-card__die shrink-0 overflow-visible" aria-hidden>
         <iframe

@@ -63,9 +63,9 @@ a {
 
 .hero-portrait-card--die {
   overflow: visible;
-  width: max-content;
+  width: fit-content;
   max-width: calc(100% - 0.25rem);
-  padding-right: 0.3rem;
+  padding-right: 0.25rem;
 }
 
 .hero-portrait-card--cyber {
@@ -84,14 +84,11 @@ a {
 .hero-portrait-card--die .hero-portrait-card__copy {
   position: relative;
   z-index: 1;
-  min-width: 8.75rem;
+  width: fit-content;
 }
 
 .hero-portrait-card__copy-lines {
-  display: inline-block;
-  min-width: 7.75rem;
-  max-width: 8.25rem;
-  text-wrap: balance;
+  width: max-content;
 }
 
 /* Die spills left of the chip; iframe is right-aligned so copy stays clear */
