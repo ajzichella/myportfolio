@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { FixedBlobBackdrop } from "../components/BlobBackground";
 import { CaseStudyCard } from "../components/CaseStudyCard";
 import GradientText from "../components/GradientText";
+import { brandCyanGradient } from "../lib/brandGradient";
 import { CASE_STUDIES, getAllTags } from "../data/caseStudies";
 
 const TAGS_PARAM = "tags";
@@ -100,7 +101,7 @@ export function Portfolio() {
         >
           <h1 className="text-2xl font-bold md:text-3xl">
             <GradientText
-              colors={["#7ee8ff", "#00aeef", "#006b8f"]}
+              colors={[...brandCyanGradient]}
               direction="diagonal"
               animationSpeed={3}
             >

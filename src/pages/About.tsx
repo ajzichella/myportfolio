@@ -14,6 +14,7 @@ import { FixedBlobBackdrop, SOFT_FIXED_BLOB_PRESET } from "../components/BlobBac
 import GlareHover from "../components/GlareHover";
 import { LinkedInLogoSolid } from "../components/LinkedInLogoSolid";
 import GradientText from "../components/GradientText";
+import { brandCyanGradient } from "../lib/brandGradient";
 import OrbitingItems3D from "../components/animata/list/orbiting-items-3-d";
 
 const assetBase = import.meta.env.BASE_URL;
@@ -150,7 +151,7 @@ export function About() {
             <div className="min-w-0 flex-1 text-center lg:pt-1 lg:text-left">
               <h1 className="inline-block min-w-0">
                 <GradientText
-                  colors={["#7ee8ff", "#00aeef", "#006b8f"]}
+                  colors={[...brandCyanGradient]}
                   direction="diagonal"
                   animationSpeed={3}
                   className="text-3xl font-bold tracking-tight md:text-4xl"

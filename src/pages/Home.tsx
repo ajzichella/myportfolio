@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import GradientText from "../components/GradientText";
+import { brandCyanGradient } from "../lib/brandGradient";
 import { HeroStatement } from "../components/HeroStatement";
 import GlareHover from "../components/GlareHover";
 import { CaseStudyCard } from "../components/CaseStudyCard";
@@ -132,7 +133,7 @@ export function Home() {
             transition={{ duration: 0.35, ease: "easeOut" }}
           >
             <GradientText
-              colors={["#7ee8ff", "#00aeef", "#006b8f"]}
+              colors={[...brandCyanGradient]}
               direction="diagonal"
               animationSpeed={3}
               interactiveLetters

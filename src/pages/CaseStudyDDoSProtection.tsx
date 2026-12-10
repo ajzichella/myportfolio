@@ -6,6 +6,7 @@ import { FixedBlobBackdrop } from "../components/BlobBackground";
 import { Bubbles } from "../components/Bubbles";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
 import GradientText from "../components/GradientText";
+import { brandCyanGradient } from "../lib/brandGradient";
 import BlurText from "../components/BlurText";
 import { LaunchImpactPartyPopper } from "../components/ResultsSectionBadge";
 import { PEER_FEEDBACK_HEARTS } from "../data/peerFeedbackHearts";
@@ -603,7 +604,7 @@ export function CaseStudyDDoSProtection() {
           </p>
           <h1 className="mt-3 pt-4">
             <GradientText
-              colors={["#7ee8ff", "#00aeef", "#006b8f"]}
+              colors={[...brandCyanGradient]}
               direction="diagonal"
               animationSpeed={3}
               className="text-3xl font-bold tracking-tight md:text-4xl"

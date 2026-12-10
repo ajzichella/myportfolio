@@ -28,11 +28,8 @@ export function HeroStatement({
         <HeroMatrixPill />
         <span>problems into</span>
         <GradientText
-          colors={["#7ee8ff", "#00aeef", "#006b8f"]}
-          direction="diagonal"
-          animationSpeed={3}
           wholeWordHover
-          pauseOnHover
+          solidAtRest="#00d4ff"
           className="hero-statement-gradient text-[1em] font-semibold leading-[inherit] tracking-normal"
         >
           simple

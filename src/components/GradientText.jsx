@@ -12,6 +12,7 @@ export default function GradientText({
   pauseOnHover = false,
   interactiveLetters = false,
   wholeWordHover = false,
+  solidAtRest = null,
   letterHoverWeight = 800,
   letterBaseWeight = 650,
   yoyo = true
@@ -32,7 +33,7 @@ export default function GradientText({
   }, [wholeWordHover, interactiveLetters, textLabel]);
 
   useAnimationFrame(time => {
-    if (isPaused) {
+    if (solidAtRest || isPaused) {
       lastTimeRef.current = null;
       return;
     }
@@ -131,10 +132,15 @@ export default function GradientText({
     fontVariationSettings: `"wght" ${letterHoverWeight}`
   };
 
-  const wordAtRestStyle = {
-    ...textFillStyle,
-    fontVariationSettings: `"wght" ${letterBaseWeight}`
-  };
+  const wordAtRestStyle = solidAtRest
+    ? {
+        color: solidAtRest,
+        fontVariationSettings: `"wght" ${letterBaseWeight}`
+      }
+    : {
+        ...textFillStyle,
+        fontVariationSettings: `"wght" ${letterBaseWeight}`
+      };
 
   return (
     <motion.div
