@@ -26,13 +26,13 @@ export function HeroStatement({
         <span>who turns ambiguous,</span>
         <HeroMatrixPill />
         <span>problems into</span>
-        <span className="hero-pill hero-pill--simple" tabIndex={0}>
+        <span className="hero-accent hero-accent--simple" tabIndex={0}>
           simple
         </span>
         <span>and</span>
-        <span className="hero-pill hero-pill--secure" tabIndex={0}>
+        <span className="hero-accent hero-accent--secure" tabIndex={0}>
           <Lock
-            className="hero-pill-lock h-[0.85em] w-[0.85em] shrink-0"
+            className="hero-accent-lock h-[0.85em] w-[0.85em] shrink-0"
             strokeWidth={2.25}
             aria-hidden
           />

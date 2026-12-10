@@ -9,7 +9,7 @@ function randomColumn(): string {
   ).join("");
 }
 
-/** “technically complex” chip with a subtle Matrix-style 01 rain behind the label. */
+/** “technically complex” — green accent text; Matrix 01 rain on hover only. */
 export function HeroMatrixPill() {
   const columns = useMemo(
     () =>
@@ -23,12 +23,12 @@ export function HeroMatrixPill() {
   );
 
   return (
-    <span className="hero-pill hero-pill-matrix" tabIndex={0}>
-      <span className="hero-pill-matrix__rain" aria-hidden>
+    <span className="hero-accent hero-accent--matrix" tabIndex={0}>
+      <span className="hero-accent-matrix__rain" aria-hidden>
         {columns.map((column) => (
           <span
             key={column.id}
-            className="hero-pill-matrix__col"
+            className="hero-accent-matrix__col"
             style={{
               animationDuration: `${column.duration}s`,
               animationDelay: `${column.delay}s`,
@@ -40,7 +40,7 @@ export function HeroMatrixPill() {
           </span>
         ))}
       </span>
-      <span className="hero-pill-matrix__label">technically complex</span>
+      <span className="hero-accent-matrix__label">technically complex</span>
     </span>
   );
 }
