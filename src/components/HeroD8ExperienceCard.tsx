@@ -61,15 +61,11 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
           aria-hidden
         />
       </span>
-      <span className="min-w-0 flex-1 leading-tight">
+      <span className="hero-portrait-card__copy shrink-0 leading-snug">
         <span className="block text-[11px] font-semibold text-slate-200">
-          8 years of product design experience
+          <span className="whitespace-nowrap">8 years</span>
+          <span className="mt-px block">of product design experience</span>
         </span>
-        {!prefersReducedMotion && (
-          <span className="mt-0.5 block text-[10px] text-slate-500">
-            {rolling ? "Rolling…" : "Roll the die"}
-          </span>
-        )}
       </span>
     </button>
   );

@@ -4,7 +4,7 @@ import { HeroD8ExperienceCard } from "./HeroD8ExperienceCard";
 export function HeroPortraitCards() {
   return (
     <>
-      <HeroD8ExperienceCard className="absolute bottom-[3%] left-0 z-20 max-w-[10.75rem] sm:max-w-[11.25rem]" />
+      <HeroD8ExperienceCard className="absolute bottom-[3%] left-0 z-20 w-max max-w-[calc(100%-0.25rem)]" />
       <div
         className="hero-portrait-card absolute bottom-[3%] right-0 z-20 flex max-w-[10.75rem] items-center gap-2 sm:max-w-[11.5rem]"
         role="note"

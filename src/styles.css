@@ -63,7 +63,14 @@ a {
 
 .hero-portrait-card--die {
   overflow: visible;
+  width: max-content;
+  max-width: calc(100% - 0.25rem);
+  padding-right: 0.55rem;
   padding-left: 1.35rem;
+}
+
+.hero-portrait-card--die .hero-portrait-card__copy {
+  min-width: 8.75rem;
 }
 
 .hero-portrait-card__die {
