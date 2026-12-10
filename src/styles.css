@@ -61,143 +61,14 @@ a {
   backdrop-filter: blur(10px);
 }
 
-/* Shared chip inset (top / right / bottom) — left differs per variant */
-.hero-portrait-card--die,
-.hero-portrait-card--cyber {
-  padding-top: 0.375rem;
-  padding-right: 0.75rem;
-  padding-bottom: 0.375rem;
-}
-
 .hero-portrait-card--die {
   overflow: visible;
   width: fit-content;
   max-width: calc(100% - 0.25rem);
+  padding-top: 0.375rem;
+  padding-right: 0.75rem;
+  padding-bottom: 0.375rem;
   padding-left: 0.45rem;
-}
-
-.hero-portrait-card--cyber {
-  position: relative;
-  padding-left: 0.55rem;
-  overflow: hidden;
-  border-radius: 0.5rem 0.35rem 0.35rem 0.5rem;
-  cursor: default;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.hero-portrait-card--cyber:hover,
-.hero-portrait-card--cyber:focus-visible {
-  border-color: rgb(52 211 153 / 0.32);
-  box-shadow:
-    0 6px 18px rgb(0 0 0 / 0.38),
-    0 0 18px rgb(34 197 94 / 0.14);
-  outline: none;
-}
-
-.hero-portrait-card__cyber-lines {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  min-width: 6.5rem;
-  max-width: 7.25rem;
-  text-wrap: balance;
-}
-
-.hero-cyber-chip__keyword {
-  color: #86efac;
-  transition:
-    color 0.2s ease,
-    text-shadow 0.2s ease;
-}
-
-.hero-portrait-card--cyber:hover .hero-cyber-chip__keyword,
-.hero-portrait-card--cyber:focus-visible .hero-cyber-chip__keyword {
-  color: #bbf7d0;
-  text-shadow: 0 0 10px rgb(34 197 94 / 0.35);
-}
-
-.hero-cyber-chip__rain {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: flex;
-  justify-content: space-evenly;
-  padding: 0 0.1rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.34rem;
-  line-height: 1.05;
-  color: #22c55e;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.hero-portrait-card--cyber:hover .hero-cyber-chip__rain,
-.hero-portrait-card--cyber:focus-visible .hero-cyber-chip__rain {
-  opacity: 0.45;
-}
-
-.hero-cyber-chip__col {
-  display: flex;
-  flex-direction: column;
-  white-space: pre;
-  animation: none;
-}
-
-.hero-portrait-card--cyber:hover .hero-cyber-chip__col,
-.hero-portrait-card--cyber:focus-visible .hero-cyber-chip__col {
-  animation: hero-matrix-fall linear infinite;
-}
-
-.hero-cyber-chip__scan {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgb(34 197 94 / 0.07) 48%,
-    transparent 100%
-  );
-  transform: translateY(-100%);
-}
-
-.hero-portrait-card--cyber:hover .hero-cyber-chip__scan,
-.hero-portrait-card--cyber:focus-visible .hero-cyber-chip__scan {
-  opacity: 1;
-  animation: hero-cyber-scan 2.4s ease-in-out infinite;
-}
-
-@keyframes hero-cyber-scan {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(100%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-portrait-card--cyber:hover .hero-cyber-chip__col,
-  .hero-portrait-card--cyber:focus-visible .hero-cyber-chip__col {
-    animation: none;
-  }
-
-  .hero-portrait-card--cyber:hover .hero-cyber-chip__rain,
-  .hero-portrait-card--cyber:focus-visible .hero-cyber-chip__rain {
-    opacity: 0.25;
-  }
-
-  .hero-portrait-card--cyber:hover .hero-cyber-chip__scan,
-  .hero-portrait-card--cyber:focus-visible .hero-cyber-chip__scan {
-    animation: none;
-    opacity: 0.35;
-    transform: none;
-  }
 }
 
 .hero-portrait-card--die .hero-portrait-card__copy {
