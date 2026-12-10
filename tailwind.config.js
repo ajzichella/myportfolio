@@ -46,7 +46,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Figtree", "system-ui", "sans-serif"],
-        display: ["Kalnia", "Figtree", "Georgia", "serif"],
+        display: ['"Stack Sans Notch"', "Figtree", "system-ui", "sans-serif"],
         caveat: ["Caveat", "cursive"]
       },
       keyframes: {
