@@ -65,7 +65,20 @@ a {
   overflow: visible;
   width: max-content;
   max-width: calc(100% - 0.25rem);
-  padding-right: 0.55rem;
+  padding-right: 0.3rem;
+}
+
+.hero-portrait-card--cyber {
+  padding: 0.35rem 0.4rem 0.35rem 0.55rem;
+  border-left: 2px solid rgb(52 211 153 / 0.42);
+  border-radius: 0.5rem 0.35rem 0.35rem 0.5rem;
+}
+
+.hero-portrait-card__cyber-lines {
+  display: inline-block;
+  min-width: 6.5rem;
+  max-width: 7.25rem;
+  text-wrap: balance;
 }
 
 .hero-portrait-card--die .hero-portrait-card__copy {
