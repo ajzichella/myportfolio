@@ -22,7 +22,7 @@ export function HeroStatement({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
     >
-      <p className="font-display flex flex-wrap items-baseline gap-x-1.5 gap-y-2 overflow-visible border-b border-slate-800/55 pb-4 text-lg font-semibold leading-normal text-slate-300 sm:text-xl md:text-[1.9375rem] lg:text-[2.125rem]">
+      <p className="font-display flex flex-wrap items-baseline gap-x-1.5 gap-y-2 overflow-visible border-b border-slate-800 pb-4 text-lg font-semibold leading-normal text-slate-300 sm:text-xl md:text-[1.9375rem] lg:text-[2.125rem]">
         <span className="text-white">Product designer &amp; builder</span>
         <span>who turns ambiguous,</span>
         <HeroMatrixPill />
