@@ -74,8 +74,7 @@ export function CaseStudyCard({
       className={cn(
         "relative rounded-xl case-study-card p-8 lg:min-h-[min(380px,46vh)]",
         glassIntensity === "light" && "case-study-card--light-glass",
-        (hasAnimatedVisual || (hasImages && imageCount === 2)) && "overflow-visible",
-        !hasAnimatedVisual && !(hasImages && imageCount === 2) && "overflow-hidden",
+        hasImages && imageCount === 2 ? "overflow-visible" : "overflow-hidden",
       )}
     >
       <div
@@ -168,14 +167,9 @@ export function CaseStudyCard({
           )}
         </div>
         {hasAnimatedVisual && study.cardVisual === "custom-roles" && (
-          <>
-            <div className="order-first w-full lg:hidden">
-              <CustomRolesCardVisual />
-            </div>
-            <div className="relative hidden min-w-0 shrink-0 flex-col items-end justify-center lg:flex lg:w-1/2 lg:flex-none">
-              <CustomRolesCardVisual />
-            </div>
-          </>
+          <div className="order-first aspect-[4/3] w-full overflow-hidden rounded-lg lg:hidden">
+            <CustomRolesCardVisual />
+          </div>
         )}
         {/* Single hero image */}
         {hasImages && images && imageCount === 1 && (
@@ -414,6 +408,11 @@ export function CaseStudyCard({
           <div className="hidden lg:block lg:w-1/2 lg:flex-none" aria-hidden />
         )}
       </div>
+      {hasAnimatedVisual && study.cardVisual === "custom-roles" && (
+        <div className="absolute inset-y-0 left-[calc(50%+1.5rem)] right-0 hidden lg:block">
+          <CustomRolesCardVisual />
+        </div>
+      )}
       <ImageLightbox
         open={lightbox != null}
         onClose={() => setLightbox(null)}

@@ -1,9 +1,10 @@
 import { Easing, interpolate } from "remotion";
 
 export const FPS = 30;
-export const DURATION = 480;
-export const VIEWPORT = { width: 1200, height: 960 } as const;
-export const PAGE = { width: 1440, height: 880 } as const;
+export const DURATION = 330;
+export const VIEWPORT = { width: 1280, height: 960 } as const;
+/** Browser window in Figma page coordinates (template is 1286 wide). */
+export const PAGE = { width: 1286, height: 965 } as const;
 
 /** Figma IAM / RBAC tokens (DigitalOcean cloud UI). */
 export const DO = {
@@ -14,73 +15,91 @@ export const DO = {
   greyLightest: "#F3F5F9",
   blue: "#0061EB",
   blueTint: "#F3F8FF",
-  green: "#15CD72",
-  nav: "#0B1A3D",
   white: "#FFFFFF",
 } as const;
 
+export const ROLE_NAME = "DevOps";
+export const ROLE_DESCRIPTION = "vm and container management";
+
 export const F = {
-  clickCreate: 92,
-  clickUpdate: 136,
-  clickContinue: 214,
-  modalIn: 222,
-  hoverRequiredBy: 268,
-  clickAdd: 318,
-  modalOut: 326,
-  stepAdvance: 412,
-  fadeOutStart: 462,
+  clickName: 58,
+  typeNameStart: 62,
+  clickDescription: 96,
+  typeDescriptionStart: 100,
+  scrollStart: 136,
+  scrollEnd: 176,
+  clickCreate: 204,
+  clickUpdate: 236,
+  clickContinue: 296,
+  fadeOutStart: 312,
 } as const;
 
-/** Page-space targets for the cursor (centres). */
+export const typedEnd = {
+  name: F.typeNameStart + ROLE_NAME.length * 2,
+  description: F.typeDescriptionStart + ROLE_DESCRIPTION.length,
+};
+
+/** How far the main column scrolls to bring the permission groups into view. */
+export const SCROLL_DISTANCE = 700;
+
+/** Page-space layout pulled from Figma frame 2912:18319. */
+export const LAYOUT = {
+  contentLeft: 240,
+  nameInputTop: 451,
+  descriptionInputTop: 565,
+  groupsTop: 1084,
+  summary: { left: 826, top: 117, width: 424 },
+} as const;
+
+const SCROLLED_GROUP_TOP = LAYOUT.groupsTop - SCROLL_DISTANCE;
+
+/** Page-space targets for the cursor (centres, after any scroll). */
 export const TARGET = {
-  createBox: { x: 304, y: 504 },
-  updateBox: { x: 304, y: 600 },
-  continueBtn: { x: 1090, y: 640 },
-  requiredBy: { x: 588, y: 466 },
-  addBtn: { x: 856, y: 646 },
+  nameInput: { x: 420, y: LAYOUT.nameInputTop + 24 },
+  descriptionInput: { x: 470, y: LAYOUT.descriptionInputTop + 24 },
+  createBox: { x: LAYOUT.contentLeft + 44, y: SCROLLED_GROUP_TOP + 40 + 24 },
+  updateBox: { x: LAYOUT.contentLeft + 44, y: SCROLLED_GROUP_TOP + 40 + 48 * 2 + 24 },
+  continueBtn: { x: 1038, y: 664 },
 } as const;
 
 type CameraKey = { f: number; x: number; y: number; s: number };
 
-const WIDE = { x: 720, y: 440, s: 0.8 };
-const SUMMARY = { x: 990, y: 430, s: 1.3 };
+const WIDE = { x: PAGE.width / 2, y: PAGE.height / 2, s: 0 };
+const FORM = { x: 520, y: 440, s: 1.55 };
+const PERMISSIONS = { x: 500, y: 500, s: 1.6 };
+const SUMMARY = { x: 1000, y: 470, s: 1.45 };
 
 const CAMERA: CameraKey[] = [
   { f: 0, ...WIDE },
-  { f: 36, ...WIDE },
-  { f: 76, x: 520, y: 556, s: 1.6 },
-  { f: 150, x: 520, y: 556, s: 1.6 },
-  { f: 188, ...SUMMARY },
-  { f: 216, ...SUMMARY },
-  { f: 250, x: 720, y: 480, s: 1.32 },
-  { f: 328, x: 720, y: 480, s: 1.32 },
-  { f: 354, ...SUMMARY },
-  { f: 384, ...SUMMARY },
-  { f: 410, ...WIDE },
-  { f: DURATION, ...WIDE },
+  { f: 22, ...WIDE },
+  { f: 54, ...FORM },
+  { f: 128, ...FORM },
+  { f: 160, x: 560, y: 500, s: 1.2 },
+  { f: 190, ...PERMISSIONS },
+  { f: 248, ...PERMISSIONS },
+  { f: 278, ...SUMMARY },
+  { f: DURATION, ...SUMMARY },
 ];
 
 type CursorKey = { f: number; x: number; y: number };
 
 const CURSOR: CursorKey[] = [
-  { f: 0, x: 1500, y: 900 },
-  { f: 44, x: 1500, y: 900 },
-  { f: 86, x: TARGET.createBox.x, y: TARGET.createBox.y },
-  { f: 104, x: TARGET.createBox.x, y: TARGET.createBox.y },
-  { f: 130, x: TARGET.updateBox.x, y: TARGET.updateBox.y },
-  { f: 150, x: TARGET.updateBox.x, y: TARGET.updateBox.y },
-  { f: 206, x: TARGET.continueBtn.x, y: TARGET.continueBtn.y },
-  { f: 228, x: TARGET.continueBtn.x, y: TARGET.continueBtn.y },
-  { f: 262, x: TARGET.requiredBy.x, y: TARGET.requiredBy.y },
-  { f: 284, x: TARGET.requiredBy.x, y: TARGET.requiredBy.y },
-  { f: 312, x: TARGET.addBtn.x, y: TARGET.addBtn.y },
-  { f: 336, x: TARGET.addBtn.x, y: TARGET.addBtn.y },
-  { f: 380, x: 1240, y: 820 },
-  { f: 420, x: 1560, y: 960 },
-  { f: DURATION, x: 1560, y: 960 },
+  { f: 0, x: 900, y: 1000 },
+  { f: 26, x: 900, y: 1000 },
+  { f: 54, ...TARGET.nameInput },
+  { f: 76, ...TARGET.nameInput },
+  { f: 92, ...TARGET.descriptionInput },
+  { f: 132, ...TARGET.descriptionInput },
+  { f: 176, x: 620, y: 560 },
+  { f: 198, ...TARGET.createBox },
+  { f: 212, ...TARGET.createBox },
+  { f: 232, ...TARGET.updateBox },
+  { f: 246, ...TARGET.updateBox },
+  { f: 290, ...TARGET.continueBtn },
+  { f: DURATION, ...TARGET.continueBtn },
 ];
 
-export const CLICKS = [F.clickCreate, F.clickUpdate, F.clickContinue, F.clickAdd];
+export const CLICKS = [F.clickName, F.clickDescription, F.clickCreate, F.clickUpdate, F.clickContinue];
 
 const ease = Easing.bezier(0.65, 0, 0.35, 1);
 
@@ -99,14 +118,34 @@ function segment<T extends { f: number }>(keys: T[], frame: number): [T, T, numb
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** Smallest zoom at which the page still covers the whole frame. */
+const MIN_SCALE = Math.max(VIEWPORT.width / PAGE.width, VIEWPORT.height / PAGE.height);
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
 export function cameraAt(frame: number) {
   const [a, b, t] = segment(CAMERA, frame);
-  return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), s: lerp(a.s, b.s, t) };
+  const s = Math.max(MIN_SCALE, lerp(Math.max(a.s, MIN_SCALE), Math.max(b.s, MIN_SCALE), t));
+  const halfW = VIEWPORT.width / 2 / s;
+  const halfH = VIEWPORT.height / 2 / s;
+  return {
+    x: clamp(lerp(a.x, b.x, t), halfW, PAGE.width - halfW),
+    y: clamp(lerp(a.y, b.y, t), halfH, PAGE.height - halfH),
+    s,
+  };
 }
 
 export function cursorAt(frame: number) {
   const [a, b, t] = segment(CURSOR, frame);
   return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) };
+}
+
+export function scrollAt(frame: number) {
+  return interpolate(frame, [F.scrollStart, F.scrollEnd], [0, SCROLL_DISTANCE], {
+    easing: ease,
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 }
 
 export function pageToScreen(px: number, py: number, cam: { x: number; y: number; s: number }) {

@@ -1,13 +1,10 @@
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { Button, RollingValue, Text, flashAmount } from "./ui";
-import { DO, F } from "./timeline";
+import { DO, F, LAYOUT } from "./timeline";
 
 const READ_AT = F.clickCreate + 8;
 const CREATE_AT = F.clickCreate + 2;
 const UPDATE_AT = F.clickUpdate + 2;
-const REQ_READ_AT = F.modalOut + 26;
-const REQ_UPDATE_AT = F.modalOut + 34;
-const REQ_OTHER_AT = F.modalOut + 42;
 
 type Step = { at: number; value: string; meta: string[] };
 
@@ -26,7 +23,6 @@ const ROWS: { label: string; height: number; steps: Step[] }[] = [
     steps: [
       { at: 0, value: "4", meta: ["team settings / droplet /", "databases / load balancer"] },
       { at: READ_AT, value: "5", meta: ["projects / team settings / droplet /", "databases / load balancer"] },
-      { at: REQ_READ_AT, value: "6", meta: ["projects / team settings / droplet /", "databases / load balancer / regions"] },
     ],
   },
   {
@@ -35,7 +31,6 @@ const ROWS: { label: string; height: number; steps: Step[] }[] = [
     steps: [
       { at: 0, value: "2", meta: ["team settings / droplet"] },
       { at: UPDATE_AT, value: "3", meta: ["projects / team settings / droplet"] },
-      { at: REQ_UPDATE_AT, value: "4", meta: ["projects / team settings / droplet / regions"] },
     ],
   },
   {
@@ -46,14 +41,7 @@ const ROWS: { label: string; height: number; steps: Step[] }[] = [
   {
     label: "Other access",
     height: 82,
-    steps: [
-      { at: 0, value: "2", meta: ["kubernetes (1): access cluster", "team settings (1): history"] },
-      {
-        at: REQ_OTHER_AT,
-        value: "3",
-        meta: ["kubernetes (1): access cluster", "team settings (1): history · vpc (1): assign"],
-      },
-    ],
+    steps: [{ at: 0, value: "2", meta: ["kubernetes (1): access cluster", "team settings (1): history"] }],
   },
 ];
 
@@ -62,9 +50,6 @@ const TOTAL_STEPS = [
   { at: CREATE_AT, value: "11" },
   { at: READ_AT, value: "12" },
   { at: UPDATE_AT, value: "13" },
-  { at: REQ_READ_AT, value: "14" },
-  { at: REQ_UPDATE_AT, value: "15" },
-  { at: REQ_OTHER_AT, value: "16" },
 ];
 
 function SummaryRow({ label, height, steps }: (typeof ROWS)[number]) {
@@ -119,10 +104,10 @@ export function SummaryPanel() {
     <div
       style={{
         position: "absolute",
-        left: 880,
-        top: 96,
-        width: 420,
-        height: 652,
+        left: LAYOUT.summary.left,
+        top: LAYOUT.summary.top,
+        width: LAYOUT.summary.width,
+        height: 752,
         boxSizing: "border-box",
         background: DO.white,
         border: `1px solid ${DO.grey}`,

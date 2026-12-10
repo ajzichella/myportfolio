@@ -1,10 +1,10 @@
 import { Img, staticFile, useCurrentFrame } from "remotion";
 import { Checkbox, RollingValue, Text, flashAmount } from "./ui";
-import { DO, F } from "./timeline";
+import { DO, F, LAYOUT } from "./timeline";
 
 const ROW_H = 48;
 const HEADER_H = 40;
-const WIDTH = 560;
+const WIDTH = 495;
 
 const border = `2px solid ${DO.greyLight}`;
 
@@ -99,77 +99,106 @@ function PermissionRow({
   );
 }
 
-export function PermissionsPanel() {
+function InfoIcon() {
   return (
-    <div style={{ position: "absolute", left: 260, top: 250, width: WIDTH }}>
-      <Text size={22} weight={600}>
-        Granular permissions
-      </Text>
-      <div style={{ marginTop: 6, width: 520 }}>
-        <Text color={DO.greyDark}>
-          Select granular permissions to define roles that can be assigned to team members.
-        </Text>
-      </div>
-      <div style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 8 }}>
-        <div style={{ position: "relative", width: 18, height: 18 }}>
-          <Img src={staticFile("icons/info-ellipse.svg")} style={{ width: 18, height: 18 }} />
-          <div style={{ position: "absolute", left: 8, top: 7, width: 2, height: 6, background: DO.white }} />
-          <div style={{ position: "absolute", left: 8, top: 4, width: 2, height: 2, background: DO.white }} />
-        </div>
-        <Text size={14} color={DO.greyDark}>
-          Read permissions are required within the same resource type
-        </Text>
-      </div>
-      <div
-        style={{
-          marginTop: 14,
-          height: 40,
-          border: `1px solid ${DO.grey}`,
-          borderRadius: 3,
-          display: "flex",
-          alignItems: "center",
-          padding: "0 12px",
-          boxSizing: "border-box",
-          background: DO.white,
-        }}
-      >
-        <Text size={15} color={DO.grey}>
-          Search by resource type
-        </Text>
-      </div>
-
-      <div style={{ position: "absolute", top: 190, width: WIDTH }}>
-        <GroupHeader
-          label="Projects"
-          checkedAt={F.clickCreate + 1}
-          count={
-            <RollingValue
-              steps={[
-                { at: 0, value: "0" },
-                { at: F.clickCreate + 2, value: "2" },
-                { at: F.clickUpdate + 2, value: "3" },
-              ]}
-              suffix=" / 4"
-            />
-          }
-        />
-        <PermissionRow name="create" description="Create Projects" checkedAt={F.clickCreate} />
-        <PermissionRow
-          name="read"
-          description="View Projects"
-          checkedAt={F.clickCreate + 6}
-          faded
-          highlightAt={F.clickCreate + 6}
-        />
-        <PermissionRow name="update" description="Modify existing projects" checkedAt={F.clickUpdate} />
-        <PermissionRow name="delete" description="Delete Projects" checkedAt={null} />
-        <div style={{ height: 16 }} />
-        <GroupHeader label="Droplet" checkedAt={0} count="4 / 4" collapsed />
-        <div style={{ height: 8 }} />
-        <GroupHeader label="Firewall" checkedAt={null} count="0 / 4" collapsed />
-        <div style={{ height: 8 }} />
-        <GroupHeader label="Kubernetes" checkedAt={0} count="1 / 3" collapsed />
-      </div>
+    <div style={{ position: "relative", width: 18, height: 18, flexShrink: 0 }}>
+      <Img src={staticFile("icons/info-ellipse.svg")} style={{ width: 18, height: 18 }} />
+      <div style={{ position: "absolute", left: 8, top: 7, width: 2, height: 6, background: DO.white }} />
+      <div style={{ position: "absolute", left: 8, top: 4, width: 2, height: 2, background: DO.white }} />
     </div>
   );
 }
+
+/** Figma 2927:39436 onward — "Permissions" section, search, and resource groups. */
+export function PermissionsPanel() {
+  return (
+    <>
+      <div style={{ position: "absolute", left: LAYOUT.contentLeft, top: 678, width: WIDTH }}>
+        <Text size={24} weight={600} style={{ display: "block", lineHeight: 1.25 }}>
+          Permissions
+        </Text>
+        <Text style={{ display: "block", marginTop: 8 }}>
+          Select granular permissions to define roles that can be assigned to team members.
+        </Text>
+        <Text weight={600} color={DO.blue} style={{ display: "block", marginTop: 8 }}>
+          Custom roles permissions ↗
+        </Text>
+      </div>
+      <div style={{ position: "absolute", left: LAYOUT.contentLeft, top: 869, width: WIDTH }}>
+        <Text size={18} weight={600} style={{ display: "block", lineHeight: 1.3 }}>
+          Granular permissions
+        </Text>
+        <div style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 8 }}>
+          <InfoIcon />
+          <Text size={14} color={DO.greyDark}>
+            Read permissions are required within the same resource type
+          </Text>
+        </div>
+        <div
+          style={{
+            marginTop: 18,
+            height: 48,
+            border: `1px solid ${DO.greyDark}`,
+            borderRadius: 3,
+            display: "flex",
+            alignItems: "center",
+            padding: "0 16px",
+            boxSizing: "border-box",
+            background: DO.white,
+          }}
+        >
+          <Text color={DO.grey}>Search by resource type</Text>
+        </div>
+      </div>
+      <PermissionGroups />
+    </>
+  );
+}
+
+function PermissionGroups() {
+  return (
+    <div style={{ position: "absolute", left: LAYOUT.contentLeft, top: LAYOUT.groupsTop, width: WIDTH }}>
+      <Text weight={600} style={{ position: "absolute", top: -40 }}>
+        Account and platform management
+      </Text>
+      <GroupHeader
+        label="Projects"
+        checkedAt={F.clickCreate + 1}
+        count={
+          <RollingValue
+            steps={[
+              { at: 0, value: "0" },
+              { at: F.clickCreate + 2, value: "2" },
+              { at: F.clickUpdate + 2, value: "3" },
+            ]}
+            suffix=" / 4"
+          />
+        }
+      />
+      <PermissionRow name="create" description="Create Projects" checkedAt={F.clickCreate} />
+      <PermissionRow
+        name="read"
+        description="View Projects"
+        checkedAt={F.clickCreate + 6}
+        faded
+        highlightAt={F.clickCreate + 6}
+      />
+      <PermissionRow name="update" description="Modify existing projects" checkedAt={F.clickUpdate} />
+      <PermissionRow name="delete" description="Delete Projects" checkedAt={null} />
+      {COLLAPSED_GROUPS.map((group) => (
+        <div key={group.label} style={{ marginTop: 8 }}>
+          <GroupHeader label={group.label} checkedAt={group.checked ? 0 : null} count={group.count} collapsed />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const COLLAPSED_GROUPS = [
+  { label: "Droplet", count: "4 / 4", checked: true },
+  { label: "Firewall", count: "0 / 4", checked: false },
+  { label: "Kubernetes", count: "1 / 3", checked: true },
+  { label: "Load Balancer", count: "0 / 4", checked: false },
+  { label: "Databases", count: "0 / 5", checked: false },
+  { label: "Spaces", count: "0 / 4", checked: false },
+];
