@@ -7,3 +7,10 @@ export const chesterOrange = {
   icon: "#fb923c",
   hoverText: "#ffd699",
 } as const;
+
+/** Hero “technically complex” — saturated green to pair with cyan simple + orange secure. */
+export const heroMatrixGreen = {
+  text: "#00ff8c",
+  rain: "#00ff66",
+  hoverGlow: "rgb(0 255 140 / 0.42)",
+} as const;

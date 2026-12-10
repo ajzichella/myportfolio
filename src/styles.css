@@ -160,12 +160,12 @@ a {
   display: inline-block;
   overflow: visible;
   vertical-align: baseline;
-  color: #86efac;
+  color: #00ff8c;
 }
 
 .hero-accent--matrix:hover,
 .hero-accent--matrix:focus-visible {
-  text-shadow: 0 0 12px rgb(34 197 94 / 0.35);
+  text-shadow: 0 0 14px rgb(0 255 140 / 0.42);
 }
 
 .hero-accent-matrix__rain {
@@ -177,7 +177,7 @@ a {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.38em;
   line-height: 1.05;
-  color: #22c55e;
+  color: #00ff66;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -185,7 +185,7 @@ a {
 
 .hero-accent--matrix:hover .hero-accent-matrix__rain,
 .hero-accent--matrix:focus-visible .hero-accent-matrix__rain {
-  opacity: 0.55;
+  opacity: 0.62;
 }
 
 .hero-accent-matrix__col {
