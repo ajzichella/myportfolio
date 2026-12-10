@@ -74,6 +74,13 @@ a {
   min-width: 8.75rem;
 }
 
+.hero-portrait-card__copy-lines {
+  display: inline-block;
+  min-width: 7.75rem;
+  max-width: 8.25rem;
+  text-wrap: balance;
+}
+
 /* Die spills left of the chip; iframe is right-aligned so copy stays clear */
 .hero-portrait-card__die {
   position: relative;

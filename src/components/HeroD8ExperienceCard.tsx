@@ -62,9 +62,9 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
         />
       </span>
       <span className="hero-portrait-card__copy shrink-0 leading-snug">
-        <span className="block text-[11px] font-semibold text-slate-200">
-          <span className="whitespace-nowrap">8 years</span>
-          <span className="mt-px block">of product design experience</span>
+        <span className="hero-portrait-card__copy-lines block text-[11px] font-semibold text-slate-200">
+          <span className="block">years of product</span>
+          <span className="mt-px block">design experience</span>
         </span>
       </span>
     </button>
