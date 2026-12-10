@@ -46,7 +46,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Figtree", "system-ui", "sans-serif"],
-        display: ['"Titillium Web"', "Figtree", "system-ui", "sans-serif"],
+        display: ['"Rethink Sans"', "Figtree", "system-ui", "sans-serif"],
         caveat: ["Caveat", "cursive"]
       },
       keyframes: {
