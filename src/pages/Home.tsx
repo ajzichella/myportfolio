@@ -139,7 +139,7 @@ export function Home() {
               animationSpeed={3}
               interactiveLetters
               pauseOnHover
-              className="pb-1 text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl sm:leading-[1.1] md:text-6xl lg:text-7xl xl:text-8xl"
+              className="pb-1 text-[2.5rem] font-bold leading-[1.12] tracking-tight sm:text-[3.25rem] sm:leading-[1.1] md:text-[4.25rem] lg:text-[5rem] xl:text-[6.75rem]"
             >
               AJ Zichella
             </GradientText>
