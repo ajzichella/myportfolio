@@ -150,7 +150,7 @@ export function Button({
   style?: CSSProperties;
 }) {
   const frame = useCurrentFrame();
-  const press = interpolate(frame, [pressedAt - 2, pressedAt, pressedAt + 6], [0, 1, 0], {
+  const press = interpolate(frame, [pressedAt - 2, pressedAt, pressedAt + 12], [0, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -167,7 +167,7 @@ export function Button({
         color: primary ? DO.white : DO.blue,
         fontSize: 16,
         fontWeight: 600,
-        transform: `scale(${1 - press * 0.03})`,
+        transform: `scale(${1 - press * 0.04})`,
         ...style,
       }}
     >

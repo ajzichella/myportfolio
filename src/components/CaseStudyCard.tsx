@@ -167,7 +167,7 @@ export function CaseStudyCard({
           )}
         </div>
         {hasAnimatedVisual && study.cardVisual === "custom-roles" && (
-          <div className="order-first aspect-[4/3] w-full overflow-hidden rounded-lg lg:hidden">
+          <div className="order-first aspect-[64/41] w-full overflow-hidden rounded-lg lg:hidden">
             <CustomRolesCardVisual />
           </div>
         )}

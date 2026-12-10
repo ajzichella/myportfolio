@@ -2,7 +2,7 @@ import { Easing, interpolate } from "remotion";
 
 export const FPS = 30;
 export const DURATION = 330;
-export const VIEWPORT = { width: 1280, height: 960 } as const;
+export const VIEWPORT = { width: 1280, height: 820 } as const;
 /** Browser window in Figma page coordinates (template is 1286 wide). */
 export const PAGE = { width: 1286, height: 965 } as const;
 
@@ -59,15 +59,15 @@ export const TARGET = {
   descriptionInput: { x: 470, y: LAYOUT.descriptionInputTop + 24 },
   createBox: { x: LAYOUT.contentLeft + 44, y: SCROLLED_GROUP_TOP + 40 + 24 },
   updateBox: { x: LAYOUT.contentLeft + 44, y: SCROLLED_GROUP_TOP + 40 + 48 * 2 + 24 },
-  continueBtn: { x: 1038, y: 664 },
+  continueBtn: { x: 1096, y: 668 },
 } as const;
 
 type CameraKey = { f: number; x: number; y: number; s: number };
 
-const WIDE = { x: PAGE.width / 2, y: PAGE.height / 2, s: 0 };
-const FORM = { x: 520, y: 440, s: 1.55 };
+const WIDE = { x: PAGE.width / 2, y: 0, s: 0 };
+const FORM = { x: 520, y: 430, s: 1.55 };
 const PERMISSIONS = { x: 500, y: 500, s: 1.6 };
-const SUMMARY = { x: 1000, y: 470, s: 1.45 };
+const SUMMARY = { x: 1000, y: 430, s: 1.38 };
 
 const CAMERA: CameraKey[] = [
   { f: 0, ...WIDE },
