@@ -66,9 +66,9 @@ a {
   align-items: baseline;
 }
 
-.hero-statement-gradient .text-content--letters {
-  padding: 0.12em 0.06em 0.14em;
-  margin: -0.12em -0.06em -0.14em;
+.hero-statement-gradient .text-content--word-hover {
+  padding: 0.1em 0.05em 0.22em;
+  margin: -0.1em -0.05em -0.22em;
 }
 
 .hero-accent--secure {
@@ -109,7 +109,7 @@ a {
 .hero-accent--matrix {
   position: relative;
   display: inline-block;
-  overflow: hidden;
+  overflow: visible;
   vertical-align: baseline;
   color: #86efac;
 }
@@ -122,6 +122,7 @@ a {
 .hero-accent-matrix__rain {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   display: flex;
   justify-content: space-evenly;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;

@@ -60,9 +60,9 @@
   flex-wrap: wrap;
   align-items: baseline;
   overflow: visible;
-  /* Room for drop-shadow halo (offset by negative margin on parent modifier) */
-  padding: 0.28em 0.15em 0.32em;
-  margin: -0.28em -0.15em -0.32em;
+  /* Room for halo + descenders (y, p, g) with background-clip:text */
+  padding: 0.28em 0.15em 0.42em;
+  margin: -0.28em -0.15em -0.42em;
   background: none;
   color: inherit;
   -webkit-background-clip: border-box;
@@ -82,6 +82,8 @@
   cursor: default;
   font-family: inherit;
   font-variation-settings: "wght" 650;
+  /* background-clip:text trims descenders without extra box space */
+  padding-bottom: 0.08em;
   transition:
     font-variation-settings 0.18s ease,
     filter 0.18s ease;
@@ -137,8 +139,8 @@
 .text-content--word-hover {
   display: inline-block;
   overflow: visible;
-  padding: 0.12em 0.06em 0.14em;
-  margin: -0.12em -0.06em -0.14em;
+  padding: 0.12em 0.06em 0.22em;
+  margin: -0.12em -0.06em -0.22em;
   background: none;
   color: inherit;
   -webkit-background-clip: border-box;
