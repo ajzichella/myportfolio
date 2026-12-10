@@ -43,9 +43,6 @@ export function HeroStatement({
 
       <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-base text-slate-500 sm:text-lg">
         <span>Prev</span>
-        <span className="text-slate-600" aria-hidden>
-          @
-        </span>
         <span className="relative z-[100] inline-flex max-w-full items-center group/do-hero">
           <a
             href="https://www.digitalocean.com"
