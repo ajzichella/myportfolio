@@ -10,7 +10,8 @@
 }
 
 /* Letter hover glow must paint outside the glyph bounds */
-.animated-gradient-text--letters {
+.animated-gradient-text--letters,
+.animated-gradient-text--word-hover {
   overflow: visible;
 }
 
@@ -131,4 +132,61 @@
   color: #e8fbff;
   font: inherit;
   font-variation-settings: inherit;
+}
+
+.text-content--word-hover {
+  display: inline-block;
+  overflow: visible;
+  padding: 0.12em 0.06em 0.14em;
+  margin: -0.12em -0.06em -0.14em;
+  background: none;
+  color: inherit;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+.gradient-text-word {
+  position: relative;
+  display: inline-block;
+  cursor: default;
+  font-family: inherit;
+  font-variation-settings: "wght" 650;
+  transition: font-variation-settings 0.18s ease;
+}
+
+.gradient-text-word--hover {
+  color: transparent;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  background-image: none;
+}
+
+.gradient-text-word-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  color: transparent;
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  background-image: linear-gradient(
+    90deg,
+    #ef4444,
+    #f97316,
+    #eab308,
+    #22c55e,
+    #3b82f6,
+    #8b5cf6,
+    #ef4444
+  );
+  background-size: 200% 100%;
+  animation: rainbow-shift 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(7px);
+  opacity: 0.72;
+  transform: scale(1.08);
+  transform-origin: 50% 55%;
+  z-index: 0;
 }

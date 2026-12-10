@@ -27,9 +27,16 @@ export function HeroStatement({
         <span>who turns ambiguous,</span>
         <HeroMatrixPill />
         <span>problems into</span>
-        <span className="hero-accent hero-accent--simple" tabIndex={0}>
+        <GradientText
+          colors={["#7ee8ff", "#00aeef", "#006b8f"]}
+          direction="diagonal"
+          animationSpeed={3}
+          wholeWordHover
+          pauseOnHover
+          className="hero-statement-gradient text-[1em] font-semibold leading-[inherit] tracking-normal"
+        >
           simple
-        </span>
+        </GradientText>
         <span>and</span>
         <span className="hero-accent hero-accent--secure" tabIndex={0}>
           <Lock

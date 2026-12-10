@@ -11,11 +11,13 @@ export default function GradientText({
   direction = 'horizontal',
   pauseOnHover = false,
   interactiveLetters = false,
+  wholeWordHover = false,
   letterHoverWeight = 800,
   letterBaseWeight = 650,
   yoyo = true
 }) {
   const [isPaused, setIsPaused] = useState(false);
+  const [wordHovered, setWordHovered] = useState(false);
   const [hoveredLetter, setHoveredLetter] = useState(null);
   const progress = useMotionValue(0);
   const elapsedRef = useRef(0);
@@ -25,9 +27,9 @@ export default function GradientText({
 
   const textLabel = typeof children === 'string' ? children : null;
   const letters = useMemo(() => {
-    if (!interactiveLetters || !textLabel) return null;
+    if (wholeWordHover || !interactiveLetters || !textLabel) return null;
     return textLabel.split('');
-  }, [interactiveLetters, textLabel]);
+  }, [wholeWordHover, interactiveLetters, textLabel]);
 
   useAnimationFrame(time => {
     if (isPaused) {
@@ -75,10 +77,12 @@ export default function GradientText({
 
   const handleMouseEnter = useCallback(() => {
     if (pauseOnHover) setIsPaused(true);
-  }, [pauseOnHover]);
+    if (wholeWordHover) setWordHovered(true);
+  }, [pauseOnHover, wholeWordHover]);
 
   const handleMouseLeave = useCallback(() => {
     if (pauseOnHover) setIsPaused(false);
+    setWordHovered(false);
     setHoveredLetter(null);
   }, [pauseOnHover]);
 
@@ -123,9 +127,18 @@ export default function GradientText({
     fontVariationSettings: `"wght" ${letterHoverWeight}`
   };
 
+  const wordHoverStyle = {
+    fontVariationSettings: `"wght" ${letterHoverWeight}`
+  };
+
+  const wordAtRestStyle = {
+    ...textFillStyle,
+    fontVariationSettings: `"wght" ${letterBaseWeight}`
+  };
+
   return (
     <motion.div
-      className={`animated-gradient-text${letters ? ' animated-gradient-text--letters' : ''} ${showBorder ? 'with-border' : ''} ${className}`}
+      className={`animated-gradient-text${letters ? ' animated-gradient-text--letters' : ''}${wholeWordHover && textLabel ? ' animated-gradient-text--word-hover' : ''} ${showBorder ? 'with-border' : ''} ${className}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -172,6 +185,25 @@ export default function GradientText({
               </motion.span>
             );
           })}
+        </motion.div>
+      ) : wholeWordHover && textLabel ? (
+        <motion.div className="text-content text-content--word-hover" aria-label={textLabel} role="text">
+          <span
+            className={`gradient-text-word${wordHovered ? ' gradient-text-word--hover' : ''}`}
+            style={wordHovered ? wordHoverStyle : undefined}
+            aria-hidden
+          >
+            {wordHovered ? (
+              <>
+                <span className="gradient-text-word-glow" aria-hidden>
+                  {textLabel}
+                </span>
+                <span className="gradient-text-letter-face">{textLabel}</span>
+              </>
+            ) : (
+              <motion.span style={wordAtRestStyle}>{textLabel}</motion.span>
+            )}
+          </span>
         </motion.div>
       ) : (
         <motion.div className="text-content" style={textFillStyle}>
