@@ -163,6 +163,9 @@ export function HeroStatement({
           </span>
         </BlurWord>
         <BlurWord index={lead.length + middle.length + tail.length + 4} className="font-normal">
+          scalable
+        </BlurWord>
+        <BlurWord index={lead.length + middle.length + tail.length + 5} className="font-normal">
           solutions.
         </BlurWord>
       </p>
