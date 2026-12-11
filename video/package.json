@@ -19,7 +19,7 @@
     "render:all-ddos-protection": "npm run render:ddos-protection && npm run render:ddos-protection:webm && npm run still:ddos-protection && npm run versions",
     "render:kafka": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
     "render:kafka:webm": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.webm --codec=vp9 --crf=34",
-    "still:kafka": "remotion still src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-poster.jpg --frame=220 --image-format=jpeg --jpeg-quality=85",
+    "still:kafka": "remotion still src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-poster.jpg --frame=242 --image-format=jpeg --jpeg-quality=85",
     "render:all-kafka": "npm run render:kafka && npm run render:kafka:webm && npm run still:kafka && npm run versions",
     "render": "npm run render:all-custom-roles && npm run render:all-predefined-roles && npm run render:all-ddos-protection && npm run render:all-kafka",
     "versions": "node scripts/write-versions.mjs"

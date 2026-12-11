@@ -6,60 +6,78 @@ export const VIEWPORT = { width: 1280, height: 820 };
 export const NAV = 71;
 export const SIDE = 200;
 
-/** Wide shot: sidebar plus the full create page. */
-export const FULL = { x: 0, y: 0, w: 1440, h: (VIEWPORT.height * 1440) / VIEWPORT.width };
-/** After create: everything to the right of the sidebar, so the top nav stays whole. */
-const ZOOM_W = 1240;
-export const ZOOMED = { x: SIDE, y: 0, w: ZOOM_W, h: (VIEWPORT.height * ZOOM_W) / VIEWPORT.width };
+const vh = (w: number) => (VIEWPORT.height * w) / VIEWPORT.width;
+
+/**
+ * Create form. The column ends near x=855, so the frame stops just past it
+ * instead of showing the empty page to the right of the form.
+ */
+const CREATE_W = 920;
+export const CREATE_CAM = { x: 0, y: 0, w: CREATE_W, h: vh(CREATE_W) };
+
+/** Tight on the provisioning bar. Width is shorter than the bar, so the camera can travel it. */
+const BAR_W = 250;
+const BAR = { y: 96, w: BAR_W, h: vh(BAR_W) };
+const BAR_TRACK = { x: 241, full: 500 };
+
+/** Overview tabs, just below the provisioning bar so the bar has panned off. */
+const TABS_W = 680;
+const TABS_CAM = { x: 180, y: 196, w: TABS_W, h: vh(TABS_W) };
+
+/** Overview tab with step 2, the Create Topic form, filling the cluster page. */
+const FORM_W = 1255;
+const FORM_CAM = { x: 0, y: 86, w: FORM_W, h: vh(FORM_W) };
+
+/** Topics & Users. Content column, nav pinned, no sidebar. */
+const TOPICS_W = 1240;
+export const TOPICS_CAM = { x: SIDE, y: 0, w: TOPICS_W, h: vh(TOPICS_W) };
 
 export const F = {
   scrollKafka: 12,
-  atKafka: 50,
-  scrollPlans: 70,
-  atPlans: 104,
-  scrollCreate: 128,
-  atCost: 168,
-  hoverDetails: 190,
-  leaveDetails: 236,
-  atButton: 256,
-  clickCreate: 272,
-  zoomStart: 286,
-  zoomEnd: 314,
-  toStarted: 314,
-  progressEnd: 378,
-  toTopic: 418,
-  clickTopic: 466,
-  toConnect: 482,
-  clickContinue: 534,
-  toNext: 550,
-  clickTab: 598,
-  toTopics: 614,
-  scrollTopics: 630,
-  topicsEnd: 686,
-  fadeOutStart: 702,
+  atKafka: 48,
+  scrollPlans: 66,
+  atPlans: 102,
+  scrollName: 120,
+  atName: 156,
+  scrollCost: 172,
+  atCost: 210,
+  hoverDetails: 222,
+  leaveDetails: 262,
+  atButton: 276,
+  clickCreate: 292,
+  zoomStart: 306,
+  zoomEnd: 330,
+  toStarted: 330,
+  barPanEnd: 404,
+  toTopic: 434,
+  formEnd: 490,
+  atTab: 524,
+  clickTab: 540,
+  toTopics: 558,
+  scrollTopics: 572,
+  topicsEnd: 640,
+  fadeOutStart: 656,
 } as const;
 
-export const DURATION = 734;
+export const DURATION = 688;
 
 const SCROLL = {
-  kafka: 680,
-  plans: 1140,
-  create: 1780,
-  started: 0,
-  topic: 100,
-  connect: 318,
-  next: 16,
-  topics: 460,
+  kafka: 1017,
+  plans: 1274,
+  name: 1792,
+  /** Tooltip top sits just under the nav; the create button stays in frame. */
+  cost: 2208,
+  /** Stops at the bottom border of the users table, before the add-user form. */
+  topics: 168,
 } as const;
 
-/** Stage y of the create button while the form is scrolled to the cost section. */
-const BUTTON_STAGE_Y = 2640 - SCROLL.create;
-/** Zoom into the cost + button, dropping the sidebar and the top of the form. */
-const ZOOM_INTO = {
-  x: SIDE,
-  y: BUTTON_STAGE_Y - ZOOMED.h * 0.78,
-  w: ZOOMED.w,
-  h: ZOOMED.h,
+const BUTTON_STAGE_Y = 2640 - SCROLL.cost;
+const ZOOM_W = 420;
+const ZOOM_BTN = {
+  x: 370 - ZOOM_W * 0.5,
+  y: BUTTON_STAGE_Y - vh(ZOOM_W) * 0.5,
+  w: ZOOM_W,
+  h: vh(ZOOM_W),
 };
 
 const createScroll = makePath([
@@ -68,9 +86,11 @@ const createScroll = makePath([
   { f: F.atKafka, x: 0, y: SCROLL.kafka },
   { f: F.scrollPlans, x: 0, y: SCROLL.kafka },
   { f: F.atPlans, x: 0, y: SCROLL.plans },
-  { f: F.scrollCreate, x: 0, y: SCROLL.plans },
-  { f: F.atCost, x: 0, y: SCROLL.create },
-  { f: DURATION, x: 0, y: SCROLL.create },
+  { f: F.scrollName, x: 0, y: SCROLL.plans },
+  { f: F.atName, x: 0, y: SCROLL.name },
+  { f: F.scrollCost, x: 0, y: SCROLL.name },
+  { f: F.atCost, x: 0, y: SCROLL.cost },
+  { f: DURATION, x: 0, y: SCROLL.cost },
 ]);
 
 const topicsScroll = makePath([
@@ -80,21 +100,19 @@ const topicsScroll = makePath([
   { f: DURATION, x: 0, y: SCROLL.topics },
 ]);
 
-export type ScreenId = "create" | "started" | "topic" | "connect" | "next" | "topics";
+export type ScreenId = "create" | "started" | "topic" | "topics";
 
 export function screenAt(frame: number): ScreenId {
   if (frame < F.toStarted) return "create";
   if (frame < F.toTopic) return "started";
-  if (frame < F.toConnect) return "topic";
-  if (frame < F.toNext) return "connect";
-  if (frame < F.toTopics) return "next";
+  if (frame < F.toTopics) return "topic";
   return "topics";
 }
 
 export function scrollOf(id: ScreenId, frame: number) {
   if (id === "create") return createScroll(frame).y;
   if (id === "topics") return topicsScroll(frame).y;
-  return SCROLL[id];
+  return 0;
 }
 
 export type Camera = { x: number; y: number; w: number; h: number };
@@ -108,15 +126,33 @@ function lerpCam(a: Camera, b: Camera, t: number): Camera {
   };
 }
 
-export function cameraAt(frame: number): Camera {
-  if (frame < F.zoomStart) return FULL;
-  if (frame >= F.toStarted) return ZOOMED;
-  const t = interpolate(frame, [F.zoomStart, F.zoomEnd], [0, 1], {
+function eased(frame: number, from: number, to: number) {
+  return interpolate(frame, [from, to], [0, 1], {
     easing: ease,
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  return lerpCam(FULL, ZOOM_INTO, t);
+}
+
+/** Right edge of the blue fill, in page px. The export starts about a quarter full. */
+function fillEdge(frame: number) {
+  return BAR_TRACK.x + progressWidth(frame);
+}
+
+function barCam(frame: number): Camera {
+  const edge = fillEdge(frame);
+  const x = Math.min(600, Math.max(190, edge - BAR.w * 0.62));
+  return { x, y: BAR.y, w: BAR.w, h: BAR.h };
+}
+
+export function cameraAt(frame: number): Camera {
+  if (frame < F.zoomStart) return CREATE_CAM;
+  if (frame < F.toStarted) return lerpCam(CREATE_CAM, ZOOM_BTN, eased(frame, F.zoomStart, F.zoomEnd));
+  if (frame < F.barPanEnd) return barCam(frame);
+  if (frame < F.toTopic) return lerpCam(barCam(F.barPanEnd), TABS_CAM, eased(frame, F.barPanEnd, F.toTopic));
+  if (frame < F.formEnd) return lerpCam(TABS_CAM, FORM_CAM, eased(frame, F.toTopic, F.formEnd));
+  if (frame < F.toTopics) return FORM_CAM;
+  return TOPICS_CAM;
 }
 
 export function toScreen(stageX: number, stageY: number, cam: Camera) {
@@ -128,27 +164,24 @@ export function toScreen(stageX: number, stageY: number, cam: Camera) {
 
 /** Cursor in stage pixels (pageX, pageY − scroll). */
 const cursorPath = makePath([
-  { f: 0, x: 430, y: 360 },
-  { f: F.scrollKafka, x: 430, y: 360 },
-  { f: F.atKafka, x: 400, y: 1246 - SCROLL.kafka },
-  { f: F.scrollPlans, x: 400, y: 1246 - SCROLL.kafka },
-  { f: F.atPlans, x: 460, y: 1520 - SCROLL.plans },
-  { f: F.scrollCreate, x: 460, y: 1520 - SCROLL.plans },
-  { f: F.hoverDetails, x: 612, y: 2466 - SCROLL.create },
-  { f: F.leaveDetails, x: 612, y: 2466 - SCROLL.create },
+  { f: 0, x: 430, y: 280 },
+  { f: F.scrollKafka, x: 430, y: 280 },
+  { f: F.atKafka, x: 400, y: 1247 - SCROLL.kafka },
+  { f: F.scrollPlans, x: 400, y: 1247 - SCROLL.kafka },
+  { f: F.atPlans, x: 460, y: 1524 - SCROLL.plans },
+  { f: F.scrollCost, x: 460, y: 1524 - SCROLL.plans },
+  { f: F.hoverDetails, x: 612, y: 2466 - SCROLL.cost },
+  { f: F.leaveDetails, x: 612, y: 2466 - SCROLL.cost },
   { f: F.atButton, x: 370, y: BUTTON_STAGE_Y },
   { f: F.toStarted, x: 370, y: BUTTON_STAGE_Y },
-  { f: F.toStarted + 10, x: 520, y: 360 },
-  { f: F.toTopic, x: 520, y: 360 },
-  { f: F.clickTopic - 12, x: 651, y: 866 - SCROLL.topic },
-  { f: F.toConnect, x: 651, y: 866 - SCROLL.topic },
-  { f: F.clickContinue - 12, x: 652, y: 1051 - SCROLL.connect },
-  { f: F.toNext, x: 652, y: 1051 - SCROLL.connect },
-  { f: F.clickTab - 12, x: 562, y: 205 - SCROLL.next },
-  { f: F.toTopics, x: 562, y: 205 - SCROLL.next },
-  { f: F.scrollTopics, x: 640, y: 480 },
-  { f: F.topicsEnd, x: 680, y: 1000 - SCROLL.topics },
-  { f: DURATION, x: 680, y: 1000 - SCROLL.topics },
+  { f: F.toStarted + 8, x: 340, y: 198 },
+  { f: F.barPanEnd, x: 720, y: 198 },
+  { f: F.toTopic, x: 480, y: 250 },
+  { f: F.atTab, x: 562, y: 208 },
+  { f: F.toTopics, x: 562, y: 208 },
+  { f: F.scrollTopics, x: 640, y: 420 },
+  { f: F.topicsEnd, x: 620, y: 900 - SCROLL.topics },
+  { f: DURATION, x: 620, y: 900 - SCROLL.topics },
 ]);
 
 export function cursorAt(frame: number) {
@@ -157,7 +190,7 @@ export function cursorAt(frame: number) {
   return toScreen(p.x, p.y, cam);
 }
 
-export const CLICKS = [F.clickCreate, F.clickTopic, F.clickContinue, F.clickTab] as const;
+export const CLICKS = [F.clickCreate, F.clickTab] as const;
 
 /** 0 hidden, 1 fully open. Pops while the cursor hovers "cluster details". */
 export function tooltipAmount(frame: number) {
@@ -174,22 +207,20 @@ export function tooltipAmount(frame: number) {
   return Math.min(inn, out);
 }
 
-/** Provisioning bar width in page px. The export starts about a quarter full. */
+/** Provisioning bar width in page px. */
 export function progressWidth(frame: number) {
-  const t = interpolate(frame, [F.toStarted + 8, F.progressEnd], [0, 1], {
+  const t = interpolate(frame, [F.toStarted + 10, F.barPanEnd - 12], [0, 1], {
     easing: ease,
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  return 120 + (500 - 120) * t;
+  return 120 + (BAR_TRACK.full - 120) * t;
 }
 
 export const PAGES: Record<ScreenId, { src: string; width: number; height: number }> = {
   create: { src: "kafka-create@2x.png", width: 1440, height: 2892 },
   started: { src: "kafka-started@2x.png", width: 1255, height: 1915 },
   topic: { src: "kafka-topic@2x.png", width: 1255, height: 2115 },
-  connect: { src: "kafka-connect@2x.png", width: 1255, height: 2244 },
-  next: { src: "kafka-next@2x.png", width: 1255, height: 1895 },
   topics: { src: "kafka-topics@2x.png", width: 1440, height: 1267 },
 };
 
@@ -197,11 +228,3 @@ export const CHROME_SRC = "kafka-create@2x.png";
 export const CHROME_SIZE = { width: 1440, height: 2892 };
 export const TOOLTIP = { src: "kafka-tooltip.png", x: 500, y: 2286, width: 240, height: 210 };
 export const PROGRESS = { x: 241, y: 171, height: 8, color: "#0069FF" };
-
-/** Bottom of the cluster header + tab row. Stays pinned on every Overview step. */
-export const OVERVIEW_PIN: Partial<Record<ScreenId, number>> = {
-  started: 240,
-  topic: 234,
-  connect: 234,
-  next: 234,
-};

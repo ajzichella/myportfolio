@@ -7,7 +7,6 @@ import {
   DURATION,
   F,
   NAV,
-  OVERVIEW_PIN,
   PAGES,
   PROGRESS,
   SIDE,
@@ -38,16 +37,7 @@ function Chrome() {
 
   return (
     <>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: SIDE,
-          height: 1400,
-          overflow: "hidden",
-        }}
-      >
+      <div style={{ position: "absolute", left: 0, top: 0, width: SIDE, height: 1400, overflow: "hidden" }}>
         {img(0)}
       </div>
       <div
@@ -66,28 +56,17 @@ function Chrome() {
   );
 }
 
-/** Cluster name, provisioning bar, and Overview tabs stay put. Only the step body scrolls. */
-function OverviewPage({ screen, frame, scroll }: { screen: ScreenId; frame: number; scroll: number }) {
+/** Create and Topics scroll under the pinned nav. The cluster shots are framed by the camera alone. */
+function Page({ screen, frame, scroll }: { screen: ScreenId; frame: number; scroll: number }) {
   const page = PAGES[screen];
-  const pin = OVERVIEW_PIN[screen] ?? 0;
-  const img = () => (
-    <Img
-      src={staticFile(page.src)}
-      style={{
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: page.width,
-        height: page.height,
-        maxWidth: "none",
-      }}
-    />
-  );
+  const pinned = screen === "create" || screen === "topics";
+  const top = pinned ? NAV : 0;
+  const offset = pinned ? NAV + scroll : scroll;
 
   return (
-    <>
-      <div style={{ position: "absolute", top: 0, left: 0, width: page.width, height: pin, overflow: "hidden" }}>
-        {img()}
+    <div style={{ position: "absolute", top, left: 0, width: 1440, height: 3200, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, top: -offset, width: page.width, height: page.height }}>
+        <Img src={staticFile(page.src)} style={{ width: page.width, height: page.height, maxWidth: "none" }} />
         {screen === "started" && (
           <div
             style={{
@@ -101,27 +80,36 @@ function OverviewPage({ screen, frame, scroll }: { screen: ScreenId; frame: numb
             }}
           />
         )}
+        {screen === "create" && tooltipAmount(frame) > 0.01 && (
+          <Img
+            src={staticFile(TOOLTIP.src)}
+            style={{
+              position: "absolute",
+              left: TOOLTIP.x,
+              top: TOOLTIP.y,
+              width: TOOLTIP.width,
+              height: TOOLTIP.height,
+              maxWidth: "none",
+              opacity: tooltipAmount(frame),
+              transform: `scale(${0.92 + tooltipAmount(frame) * 0.08})`,
+              transformOrigin: "50% 96%",
+            }}
+          />
+        )}
       </div>
-      <div style={{ position: "absolute", top: pin, left: 0, width: 1440, height: 2200, overflow: "hidden" }}>
-        <div style={{ position: "absolute", left: 0, top: -(pin + scroll), width: page.width, height: page.height }}>
-          {img()}
-        </div>
-      </div>
-    </>
+    </div>
   );
 }
 
-/** Create a Kafka cluster, then topic, connection details, and Topics & Users. */
+/** Create a Kafka cluster, watch it provision, open the topic step, then the users table. */
 export function KafkaLoop() {
   const frame = useCurrentFrame();
   const screen = screenAt(frame);
-  const page = PAGES[screen];
   const scroll = scrollOf(screen, frame);
   const cam = cameraAt(frame);
   const scale = 1280 / cam.w;
   const cursor = cursorAt(frame);
   const pressed = pressAmount(frame, CLICKS);
-  const tip = screen === "create" ? tooltipAmount(frame) : 0;
   const fade = interpolate(frame, [0, 8, F.fadeOutStart, DURATION - 1], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -143,43 +131,7 @@ export function KafkaLoop() {
               background: "#f1f1f1",
             }}
           >
-            {OVERVIEW_PIN[screen] != null ? (
-              <OverviewPage screen={screen} frame={frame} scroll={scroll} />
-            ) : (
-              <div
-                style={{
-                  position: "absolute",
-                  top: NAV,
-                  left: 0,
-                  width: 1440,
-                  height: 3000,
-                  overflow: "hidden",
-                }}
-              >
-                <div style={{ position: "absolute", left: 0, top: -(NAV + scroll), width: page.width, height: page.height }}>
-                  <Img
-                    src={staticFile(page.src)}
-                    style={{ width: page.width, height: page.height, maxWidth: "none" }}
-                  />
-                  {tip > 0.01 && (
-                    <Img
-                      src={staticFile(TOOLTIP.src)}
-                      style={{
-                        position: "absolute",
-                        left: TOOLTIP.x,
-                        top: TOOLTIP.y,
-                        width: TOOLTIP.width,
-                        height: TOOLTIP.height,
-                        maxWidth: "none",
-                        opacity: tip,
-                        transform: `scale(${0.92 + tip * 0.08})`,
-                        transformOrigin: "50% 96%",
-                      }}
-                    />
-                  )}
-                </div>
-              </div>
-            )}
+            <Page screen={screen} frame={frame} scroll={scroll} />
             <Chrome />
           </div>
         </div>
