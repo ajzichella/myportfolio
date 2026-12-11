@@ -46,8 +46,7 @@ function CheckoutChapterLabel({
           transition={{ duration: 0.7, ease: "easeOut" }}
         />
       )}
-      <div className="relative flex items-center gap-1.5 overflow-hidden rounded-md border border-[#00aeef]/40 bg-slate-900/80 px-2.5 py-1 text-xs font-medium text-[#a3e8f7] shadow-[0_8px_20px_rgba(2,6,23,0.35),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#7ee8ff] shadow-[0_0_8px_#00aeef]" />
+      <div className="relative flex items-center overflow-hidden rounded-md border border-[#00aeef]/40 bg-slate-900/80 px-2.5 py-1 text-xs font-medium text-[#a3e8f7] shadow-[0_8px_20px_rgba(2,6,23,0.35),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md">
         <span className="grid overflow-hidden [grid-template-areas:'label']">
           {reduceMotion ? (
             <span className="[grid-area:label]">{chapter}</span>
