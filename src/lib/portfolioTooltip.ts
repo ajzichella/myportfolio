@@ -8,7 +8,7 @@ export const csTooltipDo =
 
 /** DigitalOcean sticker on the home hero. */
 export const csTooltipDoHero =
-  `${portfolioTooltipPanelBase} bottom-[calc(100%+0.65rem)] left-1/2 z-[200] max-w-[min(18rem,calc(100vw-2rem))] sm:max-w-[22rem] -translate-x-1/2 group-hover/do-hero:opacity-100 group-focus-within/do-hero:opacity-100`;
+  `${portfolioTooltipPanelBase} portfolio-tooltip-panel--solid bottom-[calc(100%+0.65rem)] left-1/2 z-[200] max-w-[min(18rem,calc(100vw-2rem))] sm:max-w-[22rem] -translate-x-1/2 group-hover/do-hero:opacity-100 group-focus-within/do-hero:opacity-100`;
 
 /** AMD logo tooltip (Home case studies). */
 export const csTooltipAmd =
