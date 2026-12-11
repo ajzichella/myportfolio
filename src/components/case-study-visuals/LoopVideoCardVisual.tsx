@@ -28,7 +28,9 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
   const reduceMotion = useReducedMotion() ?? false;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [userPlaying, setUserPlaying] = useState(false);
+  const [chapter, setChapter] = useState<"B2B" | "B2C">("B2B");
   const shouldPlay = !reduceMotion || userPlaying;
+  const showChapter = slug === "enhanced-checkout";
 
   useEffect(() => {
     const video = videoRef.current;
@@ -53,6 +55,21 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
     return () => observer.disconnect();
   }, [shouldPlay]);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !showChapter) return;
+    // Lands with the slide in video/src/checkout/timeline.ts (frame 66 at 30fps).
+    const b2cAt = 2.2;
+    const sync = () => setChapter(video.currentTime >= b2cAt ? "B2C" : "B2B");
+    sync();
+    video.addEventListener("timeupdate", sync);
+    video.addEventListener("seeked", sync);
+    return () => {
+      video.removeEventListener("timeupdate", sync);
+      video.removeEventListener("seeked", sync);
+    };
+  }, [showChapter]);
+
   return (
     <div className={cn("case-study-card-visual relative h-full w-full overflow-hidden bg-white", className)}>
       <video
@@ -69,6 +86,14 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
         <source src={`${dir}-loop.mp4${v}`} type='video/mp4; codecs="avc1.640020"' />
         <source src={`${dir}-loop.webm${v}`} type='video/webm; codecs="vp9"' />
       </video>
+      {showChapter && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-md bg-white/95 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#031B4E] shadow-[0_2px_10px_rgba(3,27,78,0.18)] lg:left-3 lg:top-3 lg:px-2.5 lg:text-[11px]"
+        >
+          {chapter}
+        </div>
+      )}
       {reduceMotion && (
         <button
           type="button"

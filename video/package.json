@@ -19,7 +19,7 @@
     "render:all-ddos-protection": "npm run render:ddos-protection && npm run render:ddos-protection:webm && npm run still:ddos-protection && npm run versions",
     "render:enhanced-checkout": "remotion render src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
     "render:enhanced-checkout:webm": "remotion render src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-loop.webm --codec=vp9 --crf=34",
-    "still:enhanced-checkout": "remotion still src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-poster.jpg --frame=150 --image-format=jpeg --jpeg-quality=85",
+    "still:enhanced-checkout": "remotion still src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-poster.jpg --frame=16 --image-format=jpeg --jpeg-quality=85",
     "render:all-enhanced-checkout": "npm run render:enhanced-checkout && npm run render:enhanced-checkout:webm && npm run still:enhanced-checkout && npm run versions",
     "render:kafka": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
     "render:kafka:webm": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.webm --codec=vp9 --crf=34",

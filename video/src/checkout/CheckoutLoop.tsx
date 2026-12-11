@@ -148,7 +148,7 @@ export function CheckoutLoop() {
     <AbsoluteFill style={{ background: "#ffffff", overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, opacity: fade }}>
         <div style={{ position: "absolute", inset: 0, transform: `translate3d(${b2bX}px, 0, 0)` }}>
-          <div style={{ position: "absolute", inset: 0, transform: "scale(1.06)", transformOrigin: "58% 22%" }}>
+          <div style={{ position: "absolute", inset: 0, transform: "scale(1.08)", transformOrigin: "58% 22%" }}>
             <PageShot id="b2b" cam={B2B} />
           </div>
         </div>
