@@ -1,10 +1,36 @@
 import type { ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import GradientText from "./GradientText";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
 import { HeroMatrixPill } from "./HeroMatrixPill";
 import { csTooltipDoHero } from "../lib/portfolioTooltip";
+
+const SIMPLE_LETTERS = [
+  { ch: "s", drop: false },
+  { ch: "i", drop: true },
+  { ch: "m", drop: false },
+  { ch: "p", drop: false },
+  { ch: "l", drop: false },
+  { ch: "e", drop: true },
+] as const;
+
+function HeroSimpleWord() {
+  return (
+    <span className="hero-simple" tabIndex={0}>
+      <span className="sr-only">simple</span>
+      <span className="hero-simple__word" aria-hidden>
+        {SIMPLE_LETTERS.map((letter) => (
+          <span
+            key={letter.ch}
+            className={letter.drop ? "hero-simple__slot hero-simple__slot--drop" : "hero-simple__slot"}
+          >
+            <span className="hero-simple__glyph">{letter.ch}</span>
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
 
 type HeroStatementProps = {
   className?: string;
@@ -29,13 +55,7 @@ export function HeroStatement({
         <span className="font-normal">who turns ambiguous,</span>
         <HeroMatrixPill />
         <span className="font-normal">problems into</span>
-        <GradientText
-          wholeWordHover
-          solidAtRest="#00d4ff"
-          className="hero-statement-gradient text-[1em] font-semibold leading-[inherit] tracking-normal"
-        >
-          simple
-        </GradientText>
+        <HeroSimpleWord />
         <span className="font-normal">and</span>
         <span className="hero-accent hero-accent--secure" tabIndex={0}>
           <Lock
