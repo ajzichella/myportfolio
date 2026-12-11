@@ -137,10 +137,15 @@ a {
 }
 
 .hero-simple__slot > .hero-simple__glyph {
-  overflow: hidden;
   min-width: 0;
   display: inline-block;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
   transition: opacity 0.2s ease;
+}
+
+.hero-simple__slot--drop > .hero-simple__glyph {
+  overflow: hidden;
 }
 
 .hero-simple:hover .hero-simple__slot--drop,
