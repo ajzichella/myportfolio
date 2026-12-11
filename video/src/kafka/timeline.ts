@@ -27,28 +27,28 @@ export const F = {
   zoomEnd: 314,
   toStarted: 314,
   progressEnd: 378,
-  toTopic: 394,
-  clickTopic: 442,
-  toConnect: 458,
-  clickContinue: 510,
-  toNext: 526,
-  clickTab: 574,
-  toTopics: 590,
-  scrollTopics: 606,
-  topicsEnd: 662,
-  fadeOutStart: 678,
+  toTopic: 418,
+  clickTopic: 466,
+  toConnect: 482,
+  clickContinue: 534,
+  toNext: 550,
+  clickTab: 598,
+  toTopics: 614,
+  scrollTopics: 630,
+  topicsEnd: 686,
+  fadeOutStart: 702,
 } as const;
 
-export const DURATION = 710;
+export const DURATION = 734;
 
 const SCROLL = {
   kafka: 680,
   plans: 1140,
   create: 1780,
   started: 0,
-  topic: 130,
-  connect: 290,
-  next: 88,
+  topic: 100,
+  connect: 318,
+  next: 16,
   topics: 460,
 } as const;
 
@@ -197,3 +197,11 @@ export const CHROME_SRC = "kafka-create@2x.png";
 export const CHROME_SIZE = { width: 1440, height: 2892 };
 export const TOOLTIP = { src: "kafka-tooltip.png", x: 500, y: 2286, width: 240, height: 210 };
 export const PROGRESS = { x: 241, y: 171, height: 8, color: "#0069FF" };
+
+/** Bottom of the cluster header + tab row. Stays pinned on every Overview step. */
+export const OVERVIEW_PIN: Partial<Record<ScreenId, number>> = {
+  started: 240,
+  topic: 234,
+  connect: 234,
+  next: 234,
+};
