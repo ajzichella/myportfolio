@@ -105,16 +105,14 @@ function HeroWord({
   reduceMotion: boolean;
   children: ReactNode;
 }) {
-  const [settled, setSettled] = useState(reduceMotion);
-  if (settled) {
-    return <span className={`inline-block ${className}`}>{children}</span>;
+  if (reduceMotion) {
+    return <span className={className}>{children}</span>;
   }
   return (
     <motion.span
-      className={`inline-block ${className}`}
+      className={`inline-block will-change-[transform,filter,opacity] ${className}`}
       initial={WORD_FROM}
       animate={WORD_KEYFRAMES}
-      onAnimationComplete={() => setSettled(true)}
       transition={{
         duration: 0.3,
         times: [0, 0.5, 1],
@@ -198,8 +196,8 @@ export function HeroStatement({
 
       <motion.p
         className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-base text-slate-500 sm:text-lg"
-        initial={reduceMotion ? false : { opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { filter: "blur(10px)", opacity: 0, y: -20 }}
+        animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
         transition={
           reduceMotion ? { duration: 0 } : { duration: 0.35, delay: 0.15, ease: "easeOut" }
         }

@@ -442,6 +442,7 @@ waitFor(() => window.DiceRoller)
     if (loginform) loginform.style.display = "none";
 
     dr.button_single_press();
+
     return waitFor(() => dr.DiceRoom && dr.DiceRoom.DiceBox).then(() => dr);
   })
   .then((dr) => {

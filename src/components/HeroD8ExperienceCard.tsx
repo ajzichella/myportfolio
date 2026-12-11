@@ -16,7 +16,7 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
 
   const iframeSrc = useMemo(() => {
     const base = import.meta.env.BASE_URL || "/";
-    const root = base === "./" || base === "." || base === "/" ? "/" : base.endsWith("/") ? base : `${base}/`;
+    const root = base.endsWith("/") ? base : `${base}/`;
     return `${root}major-dice/hero-d8-chip.html?result=8`;
   }, []);
 
@@ -29,12 +29,6 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       boot instanceof HTMLIFrameElement ? boot : slot.querySelector("iframe");
     if (!iframe) return;
     iframeRef.current.el = iframe;
-    const absoluteSrc = new URL(iframeSrc, window.location.origin).href;
-    if (iframe.id === HERO_D8_BOOT_ID && !iframe.src.includes("hero-d8-chip.html")) {
-      iframe.src = absoluteSrc;
-    }
-    const bootToken = `${Date.now()}-${Math.random()}`;
-    iframe.dataset.bootToken = bootToken;
 
     const place = () => {
       if (iframe.id !== HERO_D8_BOOT_ID) return;
@@ -79,35 +73,22 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       if (event.data?.type === "hero-d8-roll-complete") setRolling(false);
     };
     window.addEventListener("message", onMessage);
-    const hello = () => {
-      iframe.contentWindow?.postMessage({ type: "hero-d8-hello" }, "*");
-    };
-    hello();
+    iframe.contentWindow?.postMessage({ type: "hero-d8-hello" }, "*");
 
-    const onLoad = () => {
+    const unlock = () => {
       iframe.contentWindow?.postMessage({ type: "fate-unlock-audio" }, "*");
-      hello();
     };
-    iframe.addEventListener("load", onLoad);
+    iframe.addEventListener("load", unlock);
 
     return () => {
       window.removeEventListener("message", onMessage);
-      iframe.removeEventListener("load", onLoad);
+      iframe.removeEventListener("load", unlock);
       observer.disconnect();
       window.removeEventListener("scroll", place, true);
       window.removeEventListener("resize", place);
-      if (iframe.id !== HERO_D8_BOOT_ID) return;
-      /* Strict Mode runs this cleanup immediately after mount. Blanking src
-         here aborts the die document (net::ERR_ABORTED) before it can paint.
-         Wait a task, and only unload if this card is actually gone. */
-      window.setTimeout(() => {
-        if (iframe.dataset.bootToken !== bootToken) return;
-        if (slot.isConnected) return;
-        iframe.style.visibility = "hidden";
-        iframe.src = "about:blank";
-      }, 0);
+      if (iframe.id === HERO_D8_BOOT_ID) iframe.style.visibility = "hidden";
     };
-  }, [iframeSrc]);
+  }, []);
 
   const roll = useCallback(() => {
     if (rolling || !ready || prefersReducedMotion) return;

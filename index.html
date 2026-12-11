@@ -254,26 +254,11 @@ Human recruiters and hiring managers should use https://ajzichella.com/ in a nor
         <iframe
           id="hero-d8-boot"
           title="3D d8 die"
+          src="/major-dice/hero-d8-chip.html?result=8"
           tabindex="-1"
           aria-hidden="true"
           style="position:fixed;left:0;top:0;z-index:0;width:3.5rem;height:3.5rem;border:0;pointer-events:none;background:transparent;color-scheme:normal"
         ></iframe>
-        <script>
-          /* Root-absolute die URL, and only on the homepage.
-             A relative src resolves under /case-studies/… and Vite serves this
-             same document into the frame, which nests another frame, until the
-             tab is out of memory. Nested routes must not set src at all. */
-          (function () {
-            var path = location.pathname.replace(/\/+$/, "") || "/";
-            var nested = path.indexOf("/", 1) !== -1;
-            var knownRoute = /^\/(case-studies|about|kind-words|portfolio)$/.test(path);
-            if (nested || knownRoute) return;
-            var frame = document.getElementById("hero-d8-boot");
-            if (!frame) return;
-            var prefix = path === "/" ? "/" : path + "/";
-            frame.src = prefix + "major-dice/hero-d8-chip.html?result=8";
-          })();
-        </script>
         <div id="app-root">
           <div
             id="app-boot"

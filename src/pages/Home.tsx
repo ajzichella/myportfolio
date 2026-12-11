@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import {
@@ -23,31 +23,6 @@ import { FixedBlobBackdrop, SOFT_FIXED_BLOB_PRESET } from "../components/BlobBac
 import { PawDotPattern } from "../components/PawDotPattern";
 import { DigitalOceanHeaderWordmark } from "../components/DigitalOceanHeaderWordmark";
 import { getFeaturedCaseStudies } from "../data/caseStudies";
-
-/** Blur entrance that drops the filter once it finishes. A leftover `blur(0px)` keeps a filter layer, and Chromium then paints box-shadows as dark slabs. */
-function BlurIn({
-  className,
-  delay = 0,
-  children,
-}: {
-  className?: string;
-  delay?: number;
-  children: ReactNode;
-}) {
-  const [settled, setSettled] = useState(false);
-  if (settled) return <div className={className}>{children}</div>;
-  return (
-    <motion.div
-      className={className}
-      initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
-      animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-      onAnimationComplete={() => setSettled(true)}
-      transition={{ duration: 0.35, delay, ease: "easeOut" }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 import { csTooltipAmd, csTooltipAshley, csTooltipDo } from "../lib/portfolioTooltip";
 import { homeKindWordsPostits, homeKindWordsTestimonials } from "../data/kindWords";
 import {
@@ -160,7 +135,12 @@ export function Home() {
           <div className="w-full max-w-[1200px] mx-auto flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-12">
             <div className="flex flex-col items-start flex-1 min-w-0 relative">
               <div className="absolute inset-0 -z-10 rounded-lg blur-2xl" style={{ background: 'radial-gradient(ellipse 100% 80% at 50% 50%, rgba(0,0,0,0.6) 0%, transparent 70%)', pointerEvents: 'none' }} aria-hidden />
-          <BlurIn className="overflow-visible">
+          <motion.div
+            className="overflow-visible"
+            initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
+            animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+          >
             <GradientText
               colors={[...brandCyanGradient]}
               direction="diagonal"
@@ -171,12 +151,17 @@ export function Home() {
             >
               AJ Zichella
             </GradientText>
-          </BlurIn>
+          </motion.div>
           <HeroStatement
             className="mt-5"
             digitalOceanTooltip={digitalOceanHeroTooltipCopy}
           />
-          <BlurIn className="mt-10" delay={0.2}>
+          <motion.div
+            className="mt-10"
+            initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
+            animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, delay: 0.2, ease: "easeOut" }}
+          >
             <a
               href="https://www.linkedin.com/in/angela-zichella/"
               target="_blank"
@@ -192,7 +177,7 @@ export function Home() {
                 </span>
               </span>
             </a>
-          </BlurIn>
+          </motion.div>
             </div>
             <div className="relative shrink-0 w-full max-w-[340px] overflow-visible lg:max-w-[360px] xl:max-w-[380px]">
               <HeroPortraitCards />
