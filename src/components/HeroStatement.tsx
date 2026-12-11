@@ -179,7 +179,8 @@ export function HeroStatement({
             secure
           </span>,
         )}
-        {word(13, "font-normal", "solutions.")}
+        {word(13, "font-normal", "scaling")}
+        {word(14, "font-normal", "solutions.")}
       </p>
       <motion.div
         aria-hidden
