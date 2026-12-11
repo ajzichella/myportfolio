@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Lock } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import GradientText from "./GradientText";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
 import { HeroMatrixPill } from "./HeroMatrixPill";
@@ -15,6 +15,8 @@ export function HeroStatement({
   className = "",
   digitalOceanTooltip,
 }: HeroStatementProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={`max-w-3xl ${className}`}
@@ -22,7 +24,7 @@ export function HeroStatement({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
     >
-      <p className="font-display flex flex-wrap items-baseline gap-x-1.5 gap-y-2 overflow-visible border-b border-slate-800 pb-4 text-lg font-semibold leading-normal text-slate-300 sm:text-xl md:text-[1.9375rem] lg:text-[2.125rem]">
+      <p className="font-display flex flex-wrap items-baseline gap-x-1.5 gap-y-2 overflow-visible pb-4 text-lg font-semibold leading-normal text-slate-300 sm:text-xl md:text-[1.9375rem] lg:text-[2.125rem]">
         <span className="font-semibold text-white">Product designer &amp; builder</span>
         <span className="font-normal">who turns ambiguous,</span>
         <HeroMatrixPill />
@@ -45,6 +47,17 @@ export function HeroStatement({
         </span>
         <span className="font-normal">solutions.</span>
       </p>
+      <motion.div
+        aria-hidden
+        className="h-px w-full origin-left bg-slate-800"
+        initial={reduceMotion ? false : { scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 0.9, delay: 0.2, ease: "easeInOut" }
+        }
+      />
 
       <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-base text-slate-500 sm:text-lg">
         <span>Prev</span>
