@@ -460,22 +460,24 @@ waitFor(() => window.DiceRoller)
     unlockAudio(box);
 
     window.removeEventListener("resize", dr.on_window_resize);
-    window.addEventListener("resize", () => {
+    dr.on_window_resize = () => {
       if (heroRollInFlight || box.rolling) return;
       fitViewport(box, room);
-    });
+    };
+    window.addEventListener("resize", dr.on_window_resize);
 
     window.addEventListener("message", (event) => {
       if (event.data?.type === "fate-unlock-audio") {
         unlockAudio(box);
+      }
+      if (event.data?.type === "hero-d8-hello") {
+        window.parent.postMessage({ type: "hero-d8-ready" }, "*");
       }
       if (event.data?.type === "hero-d8-roll") {
         const raw = parseInt(String(event.data.result ?? forcedResult), 10);
         triggerHeroRoll(room, String(raw));
       }
     });
-
-    window.parent.postMessage({ type: "hero-d8-ready" }, "*");
 
     if (room.selector_div) room.selector_div.style.display = "none";
 
@@ -504,14 +506,12 @@ waitFor(() => window.DiceRoller)
     const spectrumObserver = new MutationObserver(() => hideSpectrumUi());
     spectrumObserver.observe(document.body, { childList: true, subtree: true });
 
-    window.setTimeout(() => {
-      haltSelector(box, room);
-      hideFateUi(room);
-      hideSpectrumUi();
-      fitViewport(box, room);
-      unlockAudio(box);
-      triggerHeroRoll(room, forcedResult);
-    }, 400);
+    haltSelector(box, room);
+    hideFateUi(room);
+    hideSpectrumUi();
+    fitViewport(box, room);
+    unlockAudio(box);
+    window.parent.postMessage({ type: "hero-d8-ready" }, "*");
   })
   .catch((error) => {
     console.error(error);

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
@@ -72,6 +72,21 @@ export function HeroStatement({
   digitalOceanTooltip,
 }: HeroStatementProps) {
   const reduceMotion = useReducedMotion();
+  const [dieIn, setDieIn] = useState(false);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setDieIn(true);
+      return;
+    }
+    const start = () => setDieIn(true);
+    window.addEventListener("hero-d8-started", start);
+    const fallback = window.setTimeout(start, 900);
+    return () => {
+      window.removeEventListener("hero-d8-started", start);
+      window.clearTimeout(fallback);
+    };
+  }, [reduceMotion]);
 
   return (
     <motion.div
@@ -101,7 +116,7 @@ export function HeroStatement({
         aria-hidden
         className="h-px w-full origin-left bg-slate-800"
         initial={reduceMotion ? false : { scaleX: 0 }}
-        animate={{ scaleX: 1 }}
+        animate={reduceMotion || dieIn ? { scaleX: 1 } : { scaleX: 0 }}
         transition={
           reduceMotion
             ? { duration: 0 }

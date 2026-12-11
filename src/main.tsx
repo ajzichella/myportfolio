@@ -9,7 +9,7 @@ document.getElementById("agent-visible-hint")?.remove();
 document.getElementById("crawler-fallback")?.remove();
 document.getElementById("static-content")?.remove();
 
-ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
+ReactDOM.createRoot(document.getElementById("app-root") as HTMLElement).render(
   <React.StrictMode>
     <BrowserRouter basename={routerBasename()}>
       <App />

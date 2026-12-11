@@ -171,32 +171,33 @@ export function Home() {
             </a>
           </motion.div>
             </div>
-            <motion.div
-              className="relative shrink-0 w-full max-w-[340px] overflow-visible lg:max-w-[360px] xl:max-w-[380px]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
+            <div className="relative shrink-0 w-full max-w-[340px] overflow-visible lg:max-w-[360px] xl:max-w-[380px]">
               <HeroPortraitCards />
-              <GlareHover
-                width="100%"
-                height="auto"
-                background="transparent"
-                borderRadius="0.5rem"
-                borderColor="transparent"
-                glareColor="#ffffff"
-                glareOpacity={0.4}
-                glareSize={200}
-                maskImage={`${import.meta.env.BASE_URL}portpic.png`}
-                className="!cursor-default !border-0 block overflow-hidden rounded-lg"
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
               >
-                <img
-                  src={`${import.meta.env.BASE_URL}portpic.png`}
-                  alt="AJ Zichella"
-                  className="w-full h-auto object-cover shadow-[6px_6px_20px_rgba(0,0,0,0.5)]"
-                />
-              </GlareHover>
-            </motion.div>
+                <GlareHover
+                  width="100%"
+                  height="auto"
+                  background="transparent"
+                  borderRadius="0.5rem"
+                  borderColor="transparent"
+                  glareColor="#ffffff"
+                  glareOpacity={0.4}
+                  glareSize={200}
+                  maskImage={`${import.meta.env.BASE_URL}portpic.png`}
+                  className="!cursor-default !border-0 block overflow-hidden rounded-lg"
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}portpic.png`}
+                    alt="AJ Zichella"
+                    className="w-full h-auto object-cover shadow-[6px_6px_20px_rgba(0,0,0,0.5)]"
+                  />
+                </GlareHover>
+              </motion.div>
+            </div>
             {/* Scroll indicator on mobile - in flow below image, centered */}
             <motion.div
               className="flex flex-col items-center justify-center gap-1 mt-6 w-full self-center lg:hidden"

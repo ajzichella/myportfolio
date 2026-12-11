@@ -8,6 +8,19 @@
       html {
         background: #000;
       }
+      #root {
+        position: relative;
+        z-index: 1;
+      }
+      #app {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        background: #000;
+      }
+      #app-root {
+        min-height: 100vh;
+      }
       #app-boot {
         min-height: 100vh;
         display: flex;
@@ -92,6 +105,7 @@
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://code.jquery.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Fredoka:wght@600;700&family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap"
       rel="stylesheet"
@@ -236,12 +250,25 @@ Human recruiters and hiring managers should use https://ajzichella.com/ in a nor
       </p>
     </article>
     <div id="root">
-      <div
-        id="app-boot"
-        class="flex min-h-screen items-center justify-center bg-black px-6 text-sm text-slate-500"
-        aria-live="polite"
-      >
-        Loading…
+      <div id="app">
+        <iframe
+          id="hero-d8-boot"
+          title="3D d8 die"
+          src="major-dice/hero-d8-chip.html?result=8"
+          tabindex="-1"
+          aria-hidden="true"
+          style="position:fixed;left:0;top:0;z-index:0;width:3.5rem;height:3.5rem;border:0;pointer-events:none;background:transparent;color-scheme:normal"
+        ></iframe>
+        <div id="app-root">
+          <div
+            id="app-boot"
+            class="flex min-h-screen items-center justify-center bg-black px-6 text-sm text-slate-500"
+            aria-live="polite"
+            style="position:relative;z-index:1"
+          >
+            Loading…
+          </div>
+        </div>
       </div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
