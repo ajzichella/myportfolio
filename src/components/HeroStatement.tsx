@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
@@ -15,33 +15,27 @@ const SIMPLE_LETTERS = [
 ] as const;
 
 function HeroSimpleWord() {
-  const zone = useRef<DOMRect | null>(null);
   const [active, setActive] = useState(false);
-
-  useEffect(() => {
-    if (!active) return;
-    const onMove = (event: MouseEvent) => {
-      const box = zone.current;
-      if (!box) return;
-      const inside =
-        event.clientX >= box.left &&
-        event.clientX <= box.right &&
-        event.clientY >= box.top &&
-        event.clientY <= box.bottom;
-      if (!inside) setActive(false);
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, [active]);
+  const [zone, setZone] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
 
   return (
     <span
       className={active ? "hero-simple is-active" : "hero-simple"}
       tabIndex={0}
       onMouseEnter={(event) => {
-        if (!active) zone.current = event.currentTarget.getBoundingClientRect();
+        if (!active) {
+          const box = event.currentTarget.getBoundingClientRect();
+          setZone({
+            left: box.left,
+            top: box.top - 6,
+            width: box.width,
+            height: box.height + 12,
+          });
+        }
         setActive(true);
       }}
+      onFocus={() => setActive(true)}
+      onBlur={() => setActive(false)}
     >
       <span className="sr-only">simple</span>
       <span className="hero-simple__word" aria-hidden>
@@ -54,6 +48,16 @@ function HeroSimpleWord() {
           </span>
         ))}
       </span>
+      {active && zone && (
+        <span
+          className="hero-simple__catch"
+          style={{ left: zone.left, top: zone.top, width: zone.width, height: zone.height }}
+          onMouseLeave={() => {
+            setActive(false);
+            setZone(null);
+          }}
+        />
+      )}
     </span>
   );
 }

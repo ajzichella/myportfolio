@@ -130,6 +130,11 @@ a {
   align-items: baseline;
 }
 
+.hero-simple__catch {
+  position: fixed;
+  z-index: 4;
+}
+
 .hero-simple__slot {
   display: inline-grid;
   grid-template-columns: 1fr;
