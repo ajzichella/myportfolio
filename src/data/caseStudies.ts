@@ -18,7 +18,7 @@ export const CASE_STUDIES: Study[] = [
     company: "DigitalOcean | Cloud Computing & Hosting",
     title: "RBAC - Predefined Roles",
     description:
-      "Adding 3 new roles to simplify users' more granular access needs with more restrictive RBAC solutions.",
+      "Added 3 new roles to simplify users' more granular access needs with more restrictive RBAC solutions.",
     tags: ["IAM", "Access control"],
     metrics: [
       { value: "Simplified", label: "access management" },
