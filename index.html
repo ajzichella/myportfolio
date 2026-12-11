@@ -254,28 +254,11 @@ Human recruiters and hiring managers should use https://ajzichella.com/ in a nor
         <iframe
           id="hero-d8-boot"
           title="3D d8 die"
+          src="%BASE_URL%major-dice/hero-d8-chip.html?result=8"
           tabindex="-1"
           aria-hidden="true"
           style="position:fixed;left:0;top:0;z-index:0;width:3.5rem;height:3.5rem;border:0;pointer-events:none;background:transparent;color-scheme:normal"
         ></iframe>
-        <script>
-          (function () {
-            var frame = document.getElementById("hero-d8-boot");
-            var configured = "%BASE_URL%";
-            var root = "/";
-            if (configured.charAt(0) === "/" ) {
-              root = configured.endsWith("/") ? configured : configured + "/";
-            } else {
-              var script = document.querySelector("script[type='module'][src]");
-              var src = script ? script.getAttribute("src") || "" : "";
-              if (src.charAt(0) === "/") {
-                var assetsAt = src.indexOf("/assets/");
-                root = assetsAt > 0 ? src.slice(0, assetsAt + 1) : "/";
-              }
-            }
-            frame.src = root + "major-dice/hero-d8-chip.html?result=8";
-          })();
-        </script>
         <div id="app-root">
           <div
             id="app-boot"

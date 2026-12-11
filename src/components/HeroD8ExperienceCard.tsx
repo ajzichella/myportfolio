@@ -73,16 +73,20 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       if (event.data?.type === "hero-d8-roll-complete") setRolling(false);
     };
     window.addEventListener("message", onMessage);
-    iframe.contentWindow?.postMessage({ type: "hero-d8-hello" }, "*");
-
-    const unlock = () => {
-      iframe.contentWindow?.postMessage({ type: "fate-unlock-audio" }, "*");
+    const hello = () => {
+      iframe.contentWindow?.postMessage({ type: "hero-d8-hello" }, "*");
     };
-    iframe.addEventListener("load", unlock);
+    hello();
+
+    const onLoad = () => {
+      iframe.contentWindow?.postMessage({ type: "fate-unlock-audio" }, "*");
+      hello();
+    };
+    iframe.addEventListener("load", onLoad);
 
     return () => {
       window.removeEventListener("message", onMessage);
-      iframe.removeEventListener("load", unlock);
+      iframe.removeEventListener("load", onLoad);
       observer.disconnect();
       window.removeEventListener("scroll", place, true);
       window.removeEventListener("resize", place);
