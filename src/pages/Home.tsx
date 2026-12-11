@@ -64,6 +64,14 @@ const HOME_KIND_WORDS_HEARTS = [
   { left: "97%", top: "65%", size: 14, delay: 0.7, duration: 8, color: "rgba(0, 180, 216, 0.5)" },
 ] as const;
 
+const digitalOceanHeroTooltipCopy = (
+  <>
+    At DigitalOcean, a cloud computing platform for developers, I led design for
+    Identity &amp; Access Management (RBAC, SSO/OIDC, API tokens, etc.) as well as
+    other products at enterprise scale.
+  </>
+);
+
 const digitalOceanTooltipCopy = (
   <>
     DigitalOcean is a cloud service provider tailored towards all, from tech
@@ -143,7 +151,7 @@ export function Home() {
           </motion.div>
           <HeroStatement
             className="mt-5"
-            digitalOceanTooltip={digitalOceanTooltipCopy}
+            digitalOceanTooltip={digitalOceanHeroTooltipCopy}
           />
           <motion.div
             className="mt-10"
