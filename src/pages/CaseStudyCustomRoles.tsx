@@ -481,11 +481,18 @@ export function CaseStudyCustomRoles() {
         <motion.div
           {...fadeUp}
           transition={{ duration: 0.4, delay: 0.09 }}
-          className="grid w-full grid-cols-1 gap-2 px-0 py-6 sm:gap-3 md:grid-cols-2 md:gap-4 md:py-40 lg:gap-5"
+          className="grid w-full grid-cols-1 items-start gap-2 px-0 py-6 sm:gap-3 md:grid-cols-3 md:gap-4 md:py-40 lg:gap-5"
         >
           <LightboxImageButton
             src={`${base}CRassign.png`}
             alt="Create custom role: assign optional step with team member table, search, and summary sidebar with permission totals"
+            wrapperClassName="w-full"
+            className="h-auto max-h-[min(920px,88vh)] w-full rounded-lg object-contain"
+            onOpen={setImageLightbox}
+          />
+          <LightboxImageButton
+            src={`${base}custom_modal.png`}
+            alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
             wrapperClassName="w-full"
             className="h-auto max-h-[min(920px,88vh)] w-full rounded-lg object-contain"
             onOpen={setImageLightbox}
@@ -761,17 +768,10 @@ roles they may have already created to jump start the selection process if the u
                 assign or access cluster.
               </p>
             </div>
-            <figure className="grid min-w-0 w-full max-w-2xl grid-cols-1 items-start gap-4 md:max-w-3xl md:grid-cols-2 lg:ml-auto lg:max-w-4xl">
+            <figure className="min-w-0 w-full max-w-2xl md:max-w-3xl lg:ml-auto lg:max-w-4xl">
               <LightboxImageButton
                 src={`${base}CRtemplate.png`}
                 alt="Permissions step with Basic roles and Custom roles templates to pre-fill granular permission selections"
-                wrapperClassName="w-full rounded-lg focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-                className="w-full max-h-[min(660px,78vh)] rounded-lg object-contain object-top"
-                onOpen={setImageLightbox}
-              />
-              <LightboxImageButton
-                src={`${base}custom_modal.png`}
-                alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
                 wrapperClassName="w-full rounded-lg focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
                 className="w-full max-h-[min(660px,78vh)] rounded-lg object-contain object-top"
                 onOpen={setImageLightbox}
