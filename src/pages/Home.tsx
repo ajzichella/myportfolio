@@ -129,8 +129,8 @@ export function Home() {
               <div className="absolute inset-0 -z-10 rounded-lg blur-2xl" style={{ background: 'radial-gradient(ellipse 100% 80% at 50% 50%, rgba(0,0,0,0.6) 0%, transparent 70%)', pointerEvents: 'none' }} aria-hidden />
           <motion.div
             className="overflow-visible"
-            initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
-            animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
           >
             <GradientText
