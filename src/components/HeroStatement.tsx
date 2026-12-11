@@ -202,7 +202,7 @@ export function HeroStatement({
           reduceMotion ? { duration: 0 } : { duration: 0.35, delay: 0.15, ease: "easeOut" }
         }
       >
-        <span>Prev</span>
+        <span className="text-[14pt]">Prev</span>
         <span className="relative z-[100] inline-flex max-w-full items-center group/do-hero">
           <a
             href="https://www.digitalocean.com"
