@@ -7,7 +7,10 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { Minus, Plus, RotateCcw, X } from "lucide-react";
+import Minus from "lucide-react/icons/minus";
+import Plus from "lucide-react/icons/plus";
+import RotateCcw from "lucide-react/icons/rotate-ccw";
+import X from "lucide-react/icons/x";
 import { cn } from "../lib/utils";
 
 /** Zoom is a multiplier on top of the “fit to viewport” scale (1 = fitted). */

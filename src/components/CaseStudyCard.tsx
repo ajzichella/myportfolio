@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import ArrowRight from "lucide-react/icons/arrow-right";
 import { ImageLightbox } from "./ImageLightbox";
 import { LoopVideoCardVisual, type LoopVideoSlug } from "./case-study-visuals/LoopVideoCardVisual";
 import { cn } from "../lib/utils";

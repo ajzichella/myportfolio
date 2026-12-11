@@ -10,8 +10,8 @@ import {
   siCursor,
   siGithub,
   siLooker,
-  type SimpleIcon,
-} from "simple-icons";
+  type OrbitBrandIcon,
+} from "../../../lib/orbitBrandIcons";
 import { cn } from "../../../lib/utils";
 
 const assetBase = import.meta.env.BASE_URL;
@@ -54,7 +54,7 @@ function BrandOrbDisc({
   );
 }
 
-function SimpleIconOrb({ icon }: { icon: SimpleIcon }) {
+function SimpleIconOrb({ icon }: { icon: OrbitBrandIcon }) {
   return (
     <BrandOrbDisc title={icon.title}>
       <svg

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Lock } from "lucide-react";
+import Lock from "lucide-react/icons/lock";
 import { motion, useReducedMotion } from "motion/react";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
 import { HeroMatrixPill } from "./HeroMatrixPill";

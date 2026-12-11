@@ -1,15 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowRight,
-  Award,
-  Brain,
-  Briefcase,
-  GraduationCap,
-  Lightbulb,
-  UserRound,
-} from "lucide-react";
+import ArrowRight from "lucide-react/icons/arrow-right";
+import Award from "lucide-react/icons/award";
+import Brain from "lucide-react/icons/brain";
+import Briefcase from "lucide-react/icons/briefcase";
+import GraduationCap from "lucide-react/icons/graduation-cap";
+import Lightbulb from "lucide-react/icons/lightbulb";
+import UserRound from "lucide-react/icons/user-round";
 import { FixedBlobBackdrop, SOFT_FIXED_BLOB_PRESET } from "../components/BlobBackground";
 import GlareHover from "../components/GlareHover";
 import { LinkedInLogoSolid } from "../components/LinkedInLogoSolid";

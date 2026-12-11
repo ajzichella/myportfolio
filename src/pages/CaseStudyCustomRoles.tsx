@@ -1,7 +1,11 @@
 import React, { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, ChevronRight, Heart, List, X } from "lucide-react";
+import ArrowRight from "lucide-react/icons/arrow-right";
+import ChevronRight from "lucide-react/icons/chevron-right";
+import Heart from "lucide-react/icons/heart";
+import List from "lucide-react/icons/list";
+import X from "lucide-react/icons/x";
 import { FixedBlobBackdrop } from "../components/BlobBackground";
 import { Bubbles } from "../components/Bubbles";
 import BlurText from "../components/BlurText";

@@ -1,16 +1,32 @@
-import React, { useState, useEffect, useLayoutEffect } from "react";
+import React, { lazy, Suspense, useState, useEffect, useLayoutEffect } from "react";
 import { Routes, Route, NavLink, Navigate, useLocation } from "react-router-dom";
-import { Home, FolderKanban, Heart, User, Menu, X } from "lucide-react";
+import Home from "lucide-react/icons/home";
+import FolderKanban from "lucide-react/icons/folder-kanban";
+import Heart from "lucide-react/icons/heart";
+import User from "lucide-react/icons/user";
+import Menu from "lucide-react/icons/menu";
+import X from "lucide-react/icons/x";
 import { Footer } from "./components/Footer";
 import { Home as HomePage } from "./pages/Home";
-import { Portfolio as PortfolioPage } from "./pages/Portfolio";
-import { CaseStudyPredefinedRoles } from "./pages/CaseStudyPredefinedRoles";
-import { CaseStudyCustomRoles } from "./pages/CaseStudyCustomRoles";
-import { CaseStudyKafka } from "./pages/CaseStudyKafka";
-import { CaseStudyDDoSProtection } from "./pages/CaseStudyDDoSProtection";
-import { CaseStudyEnhancedCheckout } from "./pages/CaseStudyEnhancedCheckout";
-import { About as AboutPage } from "./pages/About";
-import { KindWordsBoard as KindWordsBoardPage } from "./pages/KindWordsBoard";
+
+const PortfolioPage = lazy(() => import("./pages/Portfolio").then((m) => ({ default: m.Portfolio })));
+const CaseStudyPredefinedRoles = lazy(() =>
+  import("./pages/CaseStudyPredefinedRoles").then((m) => ({ default: m.CaseStudyPredefinedRoles })),
+);
+const CaseStudyCustomRoles = lazy(() =>
+  import("./pages/CaseStudyCustomRoles").then((m) => ({ default: m.CaseStudyCustomRoles })),
+);
+const CaseStudyKafka = lazy(() => import("./pages/CaseStudyKafka").then((m) => ({ default: m.CaseStudyKafka })));
+const CaseStudyDDoSProtection = lazy(() =>
+  import("./pages/CaseStudyDDoSProtection").then((m) => ({ default: m.CaseStudyDDoSProtection })),
+);
+const CaseStudyEnhancedCheckout = lazy(() =>
+  import("./pages/CaseStudyEnhancedCheckout").then((m) => ({ default: m.CaseStudyEnhancedCheckout })),
+);
+const AboutPage = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
+const KindWordsBoardPage = lazy(() =>
+  import("./pages/KindWordsBoard").then((m) => ({ default: m.KindWordsBoard })),
+);
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `flex items-center gap-2 rounded-md px-4 py-6 lg:py-4 text-left hover:bg-slate-800 text-lg lg:text-sm ${
@@ -150,6 +166,7 @@ export function App() {
           id="main-scroll"
           className="min-w-0 flex-1 overflow-x-hidden pt-[max(env(safe-area-inset-top),5rem)] lg:pt-0"
         >
+          <Suspense fallback={<div className="min-h-screen bg-black" />}>
           <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/case-studies" element={<PortfolioPage />} />
@@ -178,6 +195,7 @@ export function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
+          </Suspense>
           <Footer />
         </main>
       </div>

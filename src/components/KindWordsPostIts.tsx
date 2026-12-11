@@ -1,4 +1,4 @@
-import { Heart } from "lucide-react";
+import Heart from "lucide-react/icons/heart";
 import { motion, useReducedMotion } from "motion/react";
 import type { CSSProperties } from "react";
 import {

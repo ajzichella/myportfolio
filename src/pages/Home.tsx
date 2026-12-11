@@ -1,16 +1,14 @@
 import { lazy, Suspense, useCallback, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import {
-  ChevronDown,
-  ArrowRight,
-  Award,
-  Code2,
-  Users,
-  Handshake,
-  Route,
-  TrendingUp,
-} from "lucide-react";
+import ChevronDown from "lucide-react/icons/chevron-down";
+import ArrowRight from "lucide-react/icons/arrow-right";
+import Award from "lucide-react/icons/award";
+import Code2 from "lucide-react/icons/code-2";
+import Users from "lucide-react/icons/users";
+import Handshake from "lucide-react/icons/handshake";
+import Route from "lucide-react/icons/route";
+import TrendingUp from "lucide-react/icons/trending-up";
 
 import GradientText from "../components/GradientText";
 import { brandCyanGradient } from "../lib/brandGradient";

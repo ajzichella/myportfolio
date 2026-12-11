@@ -1,7 +1,13 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, animate, inView, motion, useReducedMotion } from "motion/react";
-import { ChevronRight, Heart, List, Lock, LockOpen, PawPrint, X } from "lucide-react";
+import ChevronRight from "lucide-react/icons/chevron-right";
+import Heart from "lucide-react/icons/heart";
+import List from "lucide-react/icons/list";
+import Lock from "lucide-react/icons/lock";
+import LockOpen from "lucide-react/icons/lock-open";
+import PawPrint from "lucide-react/icons/paw-print";
+import X from "lucide-react/icons/x";
 import { FixedBlobBackdrop } from "../components/BlobBackground";
 import { Bubbles } from "../components/Bubbles";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
