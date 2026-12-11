@@ -67,6 +67,45 @@ type HeroStatementProps = {
   digitalOceanTooltip: ReactNode;
 };
 
+/** Same word entrance as production BlurText: blur in from above, 30ms apart. */
+const WORD_FROM = { filter: "blur(10px)", opacity: 0, y: -50 };
+const WORD_KEYFRAMES = {
+  filter: ["blur(10px)", "blur(5px)", "blur(0px)"],
+  opacity: [0, 0.5, 1],
+  y: [-50, 5, 0],
+};
+
+function HeroWord({
+  index,
+  className = "",
+  reduceMotion,
+  children,
+}: {
+  index: number;
+  className?: string;
+  reduceMotion: boolean;
+  children: ReactNode;
+}) {
+  if (reduceMotion) {
+    return <span className={className}>{children}</span>;
+  }
+  return (
+    <motion.span
+      className={`inline-block will-change-[transform,filter,opacity] ${className}`}
+      initial={WORD_FROM}
+      animate={WORD_KEYFRAMES}
+      transition={{
+        duration: 0.3,
+        times: [0, 0.5, 1],
+        delay: index * 0.03,
+        ease: (t: number) => t,
+      }}
+    >
+      {children}
+    </motion.span>
+  );
+}
+
 export function HeroStatement({
   className = "",
   digitalOceanTooltip,
@@ -88,29 +127,40 @@ export function HeroStatement({
     };
   }, [reduceMotion]);
 
+  const word = (index: number, className: string, children: ReactNode) => (
+    <HeroWord key={index} index={index} className={className} reduceMotion={Boolean(reduceMotion)}>
+      {children}
+    </HeroWord>
+  );
+
   return (
-    <motion.div
-      className={`max-w-3xl ${className}`}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
-    >
+    <div className={`max-w-3xl ${className}`}>
       <p className="font-display flex flex-wrap items-baseline gap-x-1.5 gap-y-2 overflow-visible pb-4 text-lg font-semibold leading-normal text-slate-300 sm:text-xl md:text-[1.9375rem] lg:text-[2.125rem]">
-        <span className="font-semibold text-white">Product designer &amp; builder</span>
-        <span className="font-normal">who turns ambiguous,</span>
-        <HeroMatrixPill />
-        <span className="font-normal">problems into</span>
-        <HeroSimpleWord />
-        <span className="font-normal">and</span>
-        <span className="hero-accent hero-accent--secure" tabIndex={0}>
-          <Lock
-            className="hero-accent-lock h-[0.85em] w-[0.85em] shrink-0"
-            strokeWidth={2.25}
-            aria-hidden
-          />
-          secure
-        </span>
-        <span className="font-normal">solutions.</span>
+        {word(0, "text-white", "Product")}
+        {word(1, "text-white", "designer")}
+        {word(2, "text-white", "&")}
+        {word(3, "text-white", "builder")}
+        {word(4, "font-normal", "who")}
+        {word(5, "font-normal", "turns")}
+        {word(6, "font-normal", "ambiguous,")}
+        {word(7, "", <HeroMatrixPill />)}
+        {word(8, "font-normal", "problems")}
+        {word(9, "font-normal", "into")}
+        {word(10, "", <HeroSimpleWord />)}
+        {word(11, "font-normal", "and")}
+        {word(
+          12,
+          "",
+          <span className="hero-accent hero-accent--secure" tabIndex={0}>
+            <Lock
+              className="hero-accent-lock h-[0.85em] w-[0.85em] shrink-0"
+              strokeWidth={2.25}
+              aria-hidden
+            />
+            secure
+          </span>,
+        )}
+        {word(13, "font-normal", "solutions.")}
       </p>
       <motion.div
         aria-hidden
@@ -124,7 +174,14 @@ export function HeroStatement({
         }
       />
 
-      <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-base text-slate-500 sm:text-lg">
+      <motion.p
+        className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 text-base text-slate-500 sm:text-lg"
+        initial={reduceMotion ? false : { filter: "blur(10px)", opacity: 0, y: -20 }}
+        animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+        transition={
+          reduceMotion ? { duration: 0 } : { duration: 0.35, delay: 0.15, ease: "easeOut" }
+        }
+      >
         <span>Prev</span>
         <span className="relative z-[100] inline-flex max-w-full items-center group/do-hero">
           <a
@@ -149,7 +206,7 @@ export function HeroStatement({
             {digitalOceanTooltip}
           </span>
         </span>
-      </p>
-    </motion.div>
+      </motion.p>
+    </div>
   );
 }
