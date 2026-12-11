@@ -183,11 +183,11 @@ export function About() {
               <p className="mx-auto mt-3 max-w-2xl text-lg text-[#999999] md:text-xl lg:mx-0">
                 I&apos;m an energetic, nerdy, cat-obsessed, joke-cracking{" "}
                 <span className="font-semibold text-white">
-                  senior product designer and design engineer
+                  senior/staff product designer and design engineer
                 </span>
-                . I craft end-to-end scalable design solutions for{" "}
+                . I craft scalable web app design solutions for{" "}
                 <span className="font-semibold text-white">
-                  developer platforms and retail
+                  developer and retail platforms
                 </span>
                 . I care about user needs, business goals, cross-functional
                 partnerships, and how those together create{" "}
