@@ -15,6 +15,8 @@ const LABELS: Record<LoopVideoSlug, string> = {
     "Animated walkthrough of changing a DigitalOcean team member's role: opening the row menu, choosing Change role, selecting Modifier, and the members table updating",
   "ddos-protection":
     "Animated walkthrough of DigitalOcean DDoS Protection: the plan and overview dashboard, a DDoS webhook alert arriving in an urgent Slack channel, then the DDoS log gaining a new Back online row and a Back online banner",
+  kafka:
+    "Animated walkthrough of creating a DigitalOcean Kafka cluster: scrolling the create form, creating a topic, redacted connection details, then the Topics and Users tab",
 };
 
 /** Remotion-rendered card loop (source in /video), served from public/case-studies/<slug>/. */

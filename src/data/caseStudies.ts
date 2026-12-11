@@ -53,11 +53,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Reliable", label: "data environment" },
     ],
     link: "/case-studies/kafka",
-    images: [`${base}kafka-permissions.png`, `${base}kafka-create-topic.png`],
-    imageAlts: [
-      "Kafka topic permissions modal with Admin, Produce, Consume, and Consume and Produce roles",
-      "Create Topic form with partition count, replication factor, and retention settings",
-    ],
+    cardVisual: "kafka",
   },
   {
     company: "STORIS | Retail ERP & eCommerce",

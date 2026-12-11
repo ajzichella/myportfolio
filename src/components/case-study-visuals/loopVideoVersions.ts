@@ -3,4 +3,5 @@ export const LOOP_VIDEO_VERSIONS = {
   "custom-roles": "7be776bd9d",
   "predefined-roles": "1c0220f2b7",
   "ddos-protection": "b7c0339687",
+  "kafka": "a339974672",
 } as const;

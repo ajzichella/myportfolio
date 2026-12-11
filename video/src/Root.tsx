@@ -3,6 +3,8 @@ import { CustomRolesLoop } from "./custom-roles/CustomRolesLoop";
 import * as customRoles from "./custom-roles/timeline";
 import { DDoSLoop } from "./ddos-protection/DDoSLoop";
 import * as ddos from "./ddos-protection/timeline";
+import { KafkaLoop } from "./kafka/KafkaLoop";
+import * as kafka from "./kafka/timeline";
 import { PredefinedRolesLoop } from "./predefined-roles/PredefinedRolesLoop";
 import * as predefinedRoles from "./predefined-roles/timeline";
 
@@ -32,6 +34,14 @@ export const RemotionRoot = () => {
         fps={ddos.FPS}
         width={ddos.VIEWPORT.width}
         height={ddos.VIEWPORT.height}
+      />
+      <Composition
+        id="KafkaLoop"
+        component={KafkaLoop}
+        durationInFrames={kafka.DURATION}
+        fps={kafka.FPS}
+        width={kafka.VIEWPORT.width}
+        height={kafka.VIEWPORT.height}
       />
     </>
   );
