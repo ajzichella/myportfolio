@@ -188,7 +188,7 @@ export function Home() {
                 glareOpacity={0.4}
                 glareSize={200}
                 maskImage={`${import.meta.env.BASE_URL}portpic.png`}
-                className="!border-0 block overflow-hidden rounded-lg"
+                className="!cursor-default !border-0 block overflow-hidden rounded-lg"
               >
                 <img
                   src={`${import.meta.env.BASE_URL}portpic.png`}

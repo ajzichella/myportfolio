@@ -90,7 +90,8 @@ a {
   margin: 0 0 0 -1rem;
 }
 
-.hero-portrait-card__die-frame {
+.hero-portrait-card__die-frame,
+.hero-portrait-card__die-hit {
   position: absolute;
   right: 0;
   top: 50%;
@@ -98,6 +99,10 @@ a {
   width: 3.5rem;
   height: 3.5rem;
   transform: translateY(-50%);
+}
+
+.hero-portrait-card__die-hit {
+  cursor: pointer;
 }
 
 /* Home hero — accent-colored words (no pill chrome) */
