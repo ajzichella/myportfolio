@@ -1,7 +1,8 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
 
 const HERO_D8_BOOT_ID = "hero-d8-boot";
+const HERO_D8_SRC = "/major-dice/hero-d8-chip.html?result=8";
 
 export function HeroD8ExperienceCard({ className = "" }: { className?: string }) {
   const prefersReducedMotion = useReducedMotion();
@@ -18,6 +19,23 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
     const base = import.meta.env.BASE_URL || "/";
     const root = base.endsWith("/") ? base : `${base}/`;
     return `${root}major-dice/hero-d8-chip.html?result=8`;
+  }, []);
+
+  // The dice engine is a same-thread WebGL app. Loading it from the first HTML
+  // byte keeps "Loading…" on screen and makes every shadow repaint late.
+  // Start it only after the homepage has painted, and drop it when leaving.
+  useEffect(() => {
+    const iframe = document.getElementById(HERO_D8_BOOT_ID);
+    if (!(iframe instanceof HTMLIFrameElement)) return;
+    const started = performance.now();
+    const timer = window.setTimeout(() => {
+      if (iframe.getAttribute("src") !== HERO_D8_SRC) iframe.src = HERO_D8_SRC;
+    }, 700);
+    return () => {
+      window.clearTimeout(timer);
+      if (performance.now() - started < 200) return;
+      iframe.src = "about:blank";
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -119,6 +137,20 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
           />
         )}
         <span className="hero-portrait-card__die-hit" />
+        {!ready && (
+          <svg className="hero-portrait-card__die-fallback" viewBox="0 0 64 64" aria-hidden>
+            <defs>
+              <linearGradient id="hero-d8-fallback" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#9aedff" />
+                <stop offset="1" stopColor="#0c5f9e" />
+              </linearGradient>
+            </defs>
+            <polygon points="32,3 60,22 50,58 14,58 4,22" fill="url(#hero-d8-fallback)" />
+            <text x="32" y="42" textAnchor="middle" fill="#f4fdff" fontSize="18" fontWeight="700">
+              8
+            </text>
+          </svg>
+        )}
       </span>
       <span className="hero-portrait-card__copy shrink-0 leading-snug">
         <span className="hero-portrait-card__copy-lines text-[11px] font-semibold leading-snug text-slate-200">

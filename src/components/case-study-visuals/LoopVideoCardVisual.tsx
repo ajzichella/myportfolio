@@ -103,6 +103,7 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && wantsPlay) {
+          if (video.preload === "none") video.preload = "auto";
           video.muted = true;
           void video.play().catch(() => {});
         } else {
@@ -143,11 +144,10 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
         poster={`${dir}-poster.jpg${v}`}
-        autoPlay={wantsPlay}
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden
       >
         <source src={`${dir}-loop.mp4${v}`} type='video/mp4; codecs="avc1.640020"' />
