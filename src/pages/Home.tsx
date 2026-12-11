@@ -68,7 +68,7 @@ const digitalOceanHeroTooltipCopy = (
   <>
     At DigitalOcean, a cloud computing platform for developers, I led design for
     Identity &amp; Access Management (RBAC, SSO/OIDC, API tokens, etc.) as well as
-    other products at enterprise scale.
+    other products at enterprise scale for millions of users.
   </>
 );
 
