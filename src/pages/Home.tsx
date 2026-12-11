@@ -75,14 +75,6 @@ const digitalOceanTooltipCopy = (
   </>
 );
 
-const digitalOceanHeroTooltipCopy = (
-  <>
-    At DigitalOcean, a cloud platform for developers, I led design for Identity
-    &amp; Access Management (RBAC, SSO/OIDC, API tokens, etc.) as well as other
-    products at platform enterprise scale.
-  </>
-);
-
 export function Home() {
   const sectionRef = useRef<HTMLElement>(null);
   const navigate = useNavigate();
@@ -154,7 +146,7 @@ export function Home() {
           </motion.div>
           <HeroStatement
             className="mt-5"
-            digitalOceanTooltip={digitalOceanHeroTooltipCopy}
+            digitalOceanTooltip={digitalOceanTooltipCopy}
           />
           <motion.div
             className="mt-10"
