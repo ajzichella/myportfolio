@@ -3,7 +3,7 @@ import { Button, Text } from "./ui";
 import { DO, F, LAYOUT } from "./timeline";
 
 const REQUIRED = [
-  { name: "VPC:assign", description: "Assign resources to VPCs", requiredBy: "projects: create" },
+  { name: "VPC:assign", description: "Assign resources to VPCs", requiredBy: "Droplet:create" },
   { name: "Regions:read", description: "View regions", requiredBy: "projects: create" },
   { name: "Regions:update", description: "Modify regions", requiredBy: "projects: update" },
 ];
