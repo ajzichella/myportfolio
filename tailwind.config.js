@@ -7,6 +7,8 @@ module.exports = {
   safelist: [
     "group-hover/do-cs:opacity-100",
     "group-focus-within/do-cs:opacity-100",
+    "group-hover/do-hero:opacity-100",
+    "group-focus-within/do-hero:opacity-100",
     "group-hover/amd-cs:opacity-100",
     "group-focus-within/amd-cs:opacity-100",
     "group-hover/ashley-cs:opacity-100",
@@ -46,6 +48,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["Figtree", "system-ui", "sans-serif"],
+        display: ['"Rethink Sans"', "Figtree", "system-ui", "sans-serif"],
         caveat: ["Caveat", "cursive"]
       },
       keyframes: {

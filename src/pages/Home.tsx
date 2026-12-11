@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 
 import GradientText from "../components/GradientText";
-import BlurText from "../components/BlurText";
+import { brandCyanGradient } from "../lib/brandGradient";
+import { HeroStatement } from "../components/HeroStatement";
 import GlareHover from "../components/GlareHover";
 import { CaseStudyCard } from "../components/CaseStudyCard";
 import { FateD4Icon } from "../components/FateD4Icon";
@@ -126,58 +127,26 @@ export function Home() {
             <div className="flex flex-col items-start flex-1 min-w-0 relative">
               <div className="absolute inset-0 -z-10 rounded-lg blur-2xl" style={{ background: 'radial-gradient(ellipse 100% 80% at 50% 50%, rgba(0,0,0,0.6) 0%, transparent 70%)', pointerEvents: 'none' }} aria-hidden />
           <motion.div
-            initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
-            animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+            className="overflow-visible"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
           >
             <GradientText
-              colors={["#7ee8ff", "#00aeef", "#006b8f"]}
+              colors={[...brandCyanGradient]}
               direction="diagonal"
               animationSpeed={3}
-              className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+              interactiveLetters
+              pauseOnHover
+              className="pb-1 text-[2.5rem] font-bold leading-[1.12] tracking-tight sm:text-[3.25rem] sm:leading-[1.1] md:text-[4.25rem] lg:text-[5rem] xl:text-[6.75rem]"
             >
               AJ Zichella
             </GradientText>
           </motion.div>
-          <BlurText
-            text="I'm a Senior Product Designer with an 8+ year specialty in web apps for developer and retail experiences who is dedicated to crafting simple, pleasant, and usable experiences for humans."
-            className="mt-4 max-w-2xl text-lg sm:text-xl md:text-[30px] text-[#999999] font-semibold leading-[1.6] gap-y-2"
-            delay={30}
-            animateBy="words"
-            direction="top"
-            stepDuration={0.15}
-            threshold={0}
-            animationFrom={undefined}
-            animationTo={undefined}
-            onAnimationComplete={undefined}
-            getWordClassName={(_: string, i: number) => {
-              if (i >= 2 && i <= 4) return 'text-white font-bold';
-              if (i >= 7 && i <= 8) return 'text-white';
-              return '';
-            }}
+          <HeroStatement
+            className="mt-5"
+            digitalOceanTooltip={digitalOceanTooltipCopy}
           />
-          <motion.div
-            className="mt-6 flex items-center gap-2"
-            initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
-            animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, delay: 0.15, ease: "easeOut" }}
-          >
-            <span
-              className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#39ff14] shadow-[0_0_8px_2px_#39ff14] animate-blink"
-              aria-hidden
-            />
-            <p className="text-base text-[#999999]">
-              Senior product designer at{" "}
-              <a
-                href="https://www.digitalocean.com"
-                target="_blank"
-                rel="noreferrer noopener"
-                className="font-medium text-[#00aeef] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-sm"
-              >
-                DigitalOcean
-              </a>
-            </p>
-          </motion.div>
           <motion.div
             className="mt-10"
             initial={{ filter: "blur(10px)", opacity: 0, y: -20 }}
@@ -201,31 +170,32 @@ export function Home() {
             </a>
           </motion.div>
             </div>
-            <motion.div
-              className="shrink-0 w-full max-w-[340px] lg:max-w-[360px] xl:max-w-[380px]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-            >
-              <GlareHover
-                width="100%"
-                height="auto"
-                background="transparent"
-                borderRadius="0.5rem"
-                borderColor="transparent"
-                glareColor="#ffffff"
-                glareOpacity={0.4}
-                glareSize={200}
-                maskImage={`${import.meta.env.BASE_URL}portpic.png`}
-                className="!border-0 block overflow-hidden rounded-lg"
+            <div className="relative shrink-0 w-full max-w-[340px] overflow-visible lg:max-w-[360px] xl:max-w-[380px]">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
               >
-                <img
-                  src={`${import.meta.env.BASE_URL}portpic.png`}
-                  alt="AJ Zichella"
-                  className="w-full h-auto object-cover shadow-[6px_6px_20px_rgba(0,0,0,0.5)]"
-                />
-              </GlareHover>
-            </motion.div>
+                <GlareHover
+                  width="100%"
+                  height="auto"
+                  background="transparent"
+                  borderRadius="0.5rem"
+                  borderColor="transparent"
+                  glareColor="#ffffff"
+                  glareOpacity={0.4}
+                  glareSize={200}
+                  maskImage={`${import.meta.env.BASE_URL}portpic.png`}
+                  className="!cursor-default !border-0 block overflow-hidden rounded-lg"
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}portpic.png`}
+                    alt="AJ Zichella"
+                    className="w-full h-auto object-cover shadow-[6px_6px_20px_rgba(0,0,0,0.5)]"
+                  />
+                </GlareHover>
+              </motion.div>
+            </div>
             {/* Scroll indicator on mobile - in flow below image, centered */}
             <motion.div
               className="flex flex-col items-center justify-center gap-1 mt-6 w-full self-center lg:hidden"
@@ -294,7 +264,7 @@ export function Home() {
             className="mb-4 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8"
           >
             <div className="min-w-0">
-              <h2 className="text-2xl font-bold text-white md:text-3xl">
+              <h2 className="font-display text-2xl font-bold text-white md:text-3xl">
                 Case Studies
               </h2>
             </div>
@@ -420,7 +390,7 @@ export function Home() {
             transition={{ duration: 0.4 }}
             className="mb-8"
           >
-            <h2 className="text-2xl font-bold text-white md:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-white md:text-3xl">
               Me in a nutshell
             </h2>
           </motion.div>
@@ -443,7 +413,7 @@ export function Home() {
                 </span>
                 <span className="text-lg font-semibold text-slate-300">years of experience</span>
               </div>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#999999] md:text-base">
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#999999] md:text-lg">
                 Spanning across <span className="text-slate-200">cloud infrastructure</span>,{" "} <span className="text-slate-200">IAM (Identity and Access Management)</span>,{" "}and <span className="text-slate-200"> retail eCommerce</span>.{" "}
                               I turn ambiguous, complex problems into measurable, usable, and delightful experiences for B2B and B2C users.
               </p>
@@ -461,7 +431,7 @@ export function Home() {
               <div className="pointer-events-none absolute -left-4 -bottom-4 h-36 w-36 rounded-full bg-emerald-500/12 blur-2xl" aria-hidden />
               <Users className="h-5 w-5 text-emerald-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Leadership that ships</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 Led a team of{" "}
                 <span className="font-medium text-emerald-300">8 designers</span>{" "}
                 through a tight launch, giving designers a sense of ownership of their product. Also mentored junior and mid-level designers, helping them grow their skills and confidence.
@@ -480,7 +450,7 @@ export function Home() {
               <div className="pointer-events-none absolute -right-4 -top-4 h-32 w-32 rounded-full bg-indigo-500/10 blur-2xl" aria-hidden />
               <Award className="h-5 w-5 text-indigo-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">IAM &amp; eCommerce specialist</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 Deep experience in IAM, platform-wide permissions, audit-friendly logs, and enhancing the eCommerce shopping experience from product discovery to checkout. Every design decision directly affects security and revenue.
               </p>
             </motion.div>
@@ -497,7 +467,7 @@ export function Home() {
               <div className="pointer-events-none absolute -left-4 -bottom-4 h-32 w-32 rounded-full bg-amber-500/10 blur-2xl" aria-hidden />
               <Code2 className="h-5 w-5 text-amber-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Product Design × Design Engineering</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 Senior product designer that leverages tools to build realistic prototypes in code to validate early,
                 reduce handoff friction, and increase shipping speed from PRD to GA.
               </p>
@@ -515,7 +485,7 @@ export function Home() {
               <div className="pointer-events-none absolute -right-4 -top-4 h-32 w-32 rounded-full bg-purple-500/10 blur-2xl" aria-hidden />
               <Route className="h-5 w-5 text-purple-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Own end-to-end experiences</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 I define strategic opportunities, simplify complex workflows, and lead design from concept
                 to delivery with product and engineering partners - balancing craft, speed, user empathy, and
                 business impact.
@@ -534,7 +504,7 @@ export function Home() {
               <div className="pointer-events-none absolute -left-4 -bottom-4 h-32 w-32 rounded-full bg-rose-500/10 blur-2xl" aria-hidden />
               <Handshake className="h-5 w-5 text-rose-400" aria-hidden />
               <p className="mt-3 text-base font-bold text-white">Collaboration at the center</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+              <p className="mt-2 text-base leading-relaxed text-[#999999]">
                 I partner closely with product, engineering, researchers, security, pdocs, and other stakeholders to strategize product requirements, insert user voices, run workshops,
                 share context early, and align on trade-offs and shifting requirements so design decisions stick while keeping teams focused and unblocked. Strong
                 collaboration turns fuzzy goals into shipped work the whole team can stand behind.
@@ -562,7 +532,7 @@ export function Home() {
           >
             <h2
               id="kind-words-heading"
-              className="text-2xl font-bold text-white md:text-3xl"
+              className="font-display text-2xl font-bold text-white md:text-3xl"
             >
               Kind words
             </h2>

@@ -9,6 +9,12 @@
   overflow: hidden;
 }
 
+/* Letter hover glow must paint outside the glyph bounds */
+.animated-gradient-text--letters,
+.animated-gradient-text--word-hover {
+  overflow: visible;
+}
+
 .animated-gradient-text.with-border {
   padding: 0.35rem 0.75rem;
 }
@@ -43,7 +49,172 @@
   display: inline-block;
   position: relative;
   z-index: 2;
+  font-family: "Rethink Sans", "Figtree", system-ui, sans-serif;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+}
+
+.text-content--letters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  overflow: visible;
+  /* Room for halo + descenders (y, p, g) with background-clip:text */
+  padding: 0.28em 0.15em 0.42em;
+  margin: -0.28em -0.15em -0.42em;
+  background: none;
+  color: inherit;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+.gradient-text-letter-space {
+  display: inline-block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.gradient-text-letter-word {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: baseline;
+}
+
+.gradient-text-letter {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  cursor: default;
+  font-family: inherit;
+  font-variation-settings: "wght" 650;
+  /* background-clip:text trims descenders without extra box space */
+  padding-bottom: 0.08em;
+  transition:
+    font-variation-settings 0.18s ease,
+    filter 0.18s ease;
+}
+
+.gradient-text-letter--hover {
+  z-index: 1;
+  color: transparent;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  background-image: none;
+  font-variation-settings: "wght" 800;
+}
+
+/* Blurred rainbow duplicate of the glyph — reads as a soft halo, not a stroke */
+.gradient-text-letter-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  background-image: linear-gradient(
+    90deg,
+    #ef4444,
+    #f97316,
+    #eab308,
+    #22c55e,
+    #3b82f6,
+    #8b5cf6,
+    #ef4444
+  );
+  background-size: 200% 100%;
+  animation: rainbow-shift 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(7px);
+  opacity: 0.72;
+  transform: scale(1.12);
+  transform-origin: 50% 55%;
+  z-index: 0;
+}
+
+.gradient-text-letter-face {
+  position: relative;
+  z-index: 1;
+  color: #e8fbff;
+  font: inherit;
+  font-variation-settings: inherit;
+}
+
+.text-content--word-hover {
+  display: inline-block;
+  overflow: visible;
+  padding: 0.12em 0.06em 0.22em;
+  margin: -0.12em -0.06em -0.22em;
+  background: none;
+  color: inherit;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+}
+
+.gradient-text-word {
+  position: relative;
+  display: inline-block;
+  cursor: default;
+  font-family: inherit;
+  font-variation-settings: "wght" 650;
+  transition: font-variation-settings 0.18s ease;
+}
+
+.gradient-text-word-at-rest {
+  display: inline-block;
+}
+
+.gradient-text-word-hover-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .animated-gradient-text--word-hover:hover .gradient-text-word {
+    font-variation-settings: "wght" 800;
+  }
+
+  .animated-gradient-text--word-hover:hover .gradient-text-word-at-rest {
+    opacity: 0;
+  }
+
+  .animated-gradient-text--word-hover:hover .gradient-text-word-hover-layer {
+    opacity: 1;
+  }
+}
+
+.gradient-text-word-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  color: transparent;
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  background-image: linear-gradient(
+    90deg,
+    #ef4444,
+    #f97316,
+    #eab308,
+    #22c55e,
+    #3b82f6,
+    #8b5cf6,
+    #ef4444
+  );
+  background-size: 200% 100%;
+  animation: rainbow-shift 3s linear infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(7px);
+  opacity: 0.72;
+  transform: scale(1.08);
+  transform-origin: 50% 55%;
+  z-index: 0;
 }

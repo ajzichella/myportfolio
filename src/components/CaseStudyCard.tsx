@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { ImageLightbox } from "./ImageLightbox";
+import { LoopVideoCardVisual, type LoopVideoSlug } from "./case-study-visuals/LoopVideoCardVisual";
 import { cn } from "../lib/utils";
 
 export interface Study {
@@ -23,6 +24,8 @@ export interface Study {
   sideOverlapSecondLeftExtraPx?: number;
   /** Side-overlap layout only: nudge the front (second) image down by this many px */
   sideOverlapSecondTopExtraPx?: number;
+  /** Right-column animated visual (replaces static `images` when set). */
+  cardVisual?: LoopVideoSlug;
 }
 
 interface CaseStudyCardProps {
@@ -47,7 +50,9 @@ export function CaseStudyCard({
 
   const images = study.images;
   const imageCount = images?.length ?? 0;
-  const hasImages = imageCount === 1 || imageCount === 2;
+  const hasAnimatedVisual = study.cardVisual != null;
+  const hasImages =
+    !hasAnimatedVisual && (imageCount === 1 || imageCount === 2);
   const altFor = (i: 0 | 1) =>
     study.imageAlts?.[i] ?? "Case study screenshot";
 
@@ -73,10 +78,10 @@ export function CaseStudyCard({
       )}
     >
       <div
-        className={`relative flex h-full gap-8 ${hasImages ? "flex-col lg:flex-row lg:items-stretch" : "flex-row"}`}
+        className={`relative flex h-full gap-8 ${hasImages || hasAnimatedVisual ? "flex-col lg:flex-row lg:items-stretch" : "flex-row"}`}
       >
         <div
-          className={`flex min-w-0 flex-1 flex-col gap-4 rounded-xl ${hasImages ? "w-full lg:w-1/2 lg:flex-none lg:min-h-0" : "w-full"}`}
+          className={`flex min-w-0 flex-1 flex-col gap-4 rounded-xl ${hasImages || hasAnimatedVisual ? "w-full lg:w-1/2 lg:flex-none lg:min-h-0" : "w-full"}`}
         >
           <div>
             <p className="text-sm font-medium text-accent-readable flex items-center gap-2">
@@ -102,7 +107,7 @@ export function CaseStudyCard({
               {study.title}
             </h3>
           </div>
-          <p className="text-sm leading-relaxed text-slate-300 break-words">
+          <p className="text-base leading-relaxed text-slate-300 break-words">
             {study.description}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -161,8 +166,13 @@ export function CaseStudyCard({
             </a>
           )}
         </div>
+        {study.cardVisual && (
+          <div className="order-first aspect-[64/41] w-full overflow-hidden rounded-lg lg:hidden">
+            <LoopVideoCardVisual slug={study.cardVisual} />
+          </div>
+        )}
         {/* Single hero image */}
-        {images && imageCount === 1 && (
+        {hasImages && images && imageCount === 1 && (
           <>
             <div
               className={`flex w-full justify-center order-first lg:hidden ${imageChromeSingle}`}
@@ -210,7 +220,7 @@ export function CaseStudyCard({
           </>
         )}
         {/* Two stacked images — side-overlap (RBAC / Kafka) */}
-        {images && imageCount === 2 && study.twoImageLayout !== "hero-phone" && (
+        {hasImages && images && imageCount === 2 && study.twoImageLayout !== "hero-phone" && (
           <>
             <div className="w-full lg:hidden order-first">
               <div className="flex items-start gap-2">
@@ -306,7 +316,7 @@ export function CaseStudyCard({
           </>
         )}
         {/* Two stacked images — hero-phone (wide desktop + narrow phone overlay) */}
-        {images && imageCount === 2 && study.twoImageLayout === "hero-phone" && (
+        {hasImages && images && imageCount === 2 && study.twoImageLayout === "hero-phone" && (
           <>
             <div className="w-full lg:hidden order-first">
               <div className="flex items-start justify-center gap-3">
@@ -394,8 +404,15 @@ export function CaseStudyCard({
             </div>
           </>
         )}
-        {!hasImages && <div className="hidden lg:block lg:w-1/2 lg:flex-none" aria-hidden />}
+        {!hasImages && !hasAnimatedVisual && (
+          <div className="hidden lg:block lg:w-1/2 lg:flex-none" aria-hidden />
+        )}
       </div>
+      {study.cardVisual && (
+        <div className="absolute inset-y-0 left-[calc(50%+1.5rem)] right-0 hidden lg:block">
+          <LoopVideoCardVisual slug={study.cardVisual} />
+        </div>
+      )}
       <ImageLightbox
         open={lightbox != null}
         onClose={() => setLightbox(null)}

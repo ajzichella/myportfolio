@@ -1,0 +1,42 @@
+{
+  "name": "portfolio-case-study-videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion compositions for case study card loops. Renders to ../public/case-studies/.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:custom-roles": "remotion render src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:custom-roles:webm": "remotion render src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-loop.webm --codec=vp9 --crf=34",
+    "still:custom-roles": "remotion still src/index.ts CustomRolesLoop ../public/case-studies/custom-roles/custom-roles-poster.jpg --frame=24 --image-format=jpeg --jpeg-quality=85",
+    "render:predefined-roles": "remotion render src/index.ts PredefinedRolesLoop ../public/case-studies/predefined-roles/predefined-roles-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:predefined-roles:webm": "remotion render src/index.ts PredefinedRolesLoop ../public/case-studies/predefined-roles/predefined-roles-loop.webm --codec=vp9 --crf=34",
+    "still:predefined-roles": "remotion still src/index.ts PredefinedRolesLoop ../public/case-studies/predefined-roles/predefined-roles-poster.jpg --frame=150 --image-format=jpeg --jpeg-quality=85",
+    "render:all-custom-roles": "npm run render:custom-roles && npm run render:custom-roles:webm && npm run still:custom-roles && npm run versions",
+    "render:all-predefined-roles": "npm run render:predefined-roles && npm run render:predefined-roles:webm && npm run still:predefined-roles && npm run versions",
+    "render:ddos-protection": "remotion render src/index.ts DDoSLoop ../public/case-studies/ddos-protection/ddos-protection-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:ddos-protection:webm": "remotion render src/index.ts DDoSLoop ../public/case-studies/ddos-protection/ddos-protection-loop.webm --codec=vp9 --crf=34",
+    "still:ddos-protection": "remotion still src/index.ts DDoSLoop ../public/case-studies/ddos-protection/ddos-protection-poster.jpg --frame=140 --image-format=jpeg --jpeg-quality=85",
+    "render:all-ddos-protection": "npm run render:ddos-protection && npm run render:ddos-protection:webm && npm run still:ddos-protection && npm run versions",
+    "render:enhanced-checkout": "remotion render src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:enhanced-checkout:webm": "remotion render src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-loop.webm --codec=vp9 --crf=34",
+    "still:enhanced-checkout": "remotion still src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-poster.jpg --frame=16 --image-format=jpeg --jpeg-quality=85",
+    "render:all-enhanced-checkout": "npm run render:enhanced-checkout && npm run render:enhanced-checkout:webm && npm run still:enhanced-checkout && npm run versions",
+    "render:kafka": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:kafka:webm": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.webm --codec=vp9 --crf=34",
+    "still:kafka": "remotion still src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-poster.jpg --frame=242 --image-format=jpeg --jpeg-quality=85",
+    "render:all-kafka": "npm run render:kafka && npm run render:kafka:webm && npm run still:kafka && npm run versions",
+    "render": "npm run render:all-custom-roles && npm run render:all-predefined-roles && npm run render:all-ddos-protection && npm run render:all-kafka && npm run render:all-enhanced-checkout",
+    "versions": "node scripts/write-versions.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "typescript": "^7.0.2"
+  }
+}

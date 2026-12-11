@@ -13,7 +13,7 @@
 }
 
 body {
-  @apply font-sans antialiased;
+  @apply font-sans antialiased text-base;
   font-family: "Figtree", system-ui, sans-serif;
 }
 
@@ -49,6 +49,198 @@ html::-webkit-scrollbar-corner,
 
 a {
   color: #00aeef;
+}
+
+/* Home hero — accent-colored words (no pill chrome) */
+.hero-accent {
+  font-weight: 600;
+  cursor: default;
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease;
+}
+
+/* "simple" stays blue, then the vowels drop out and the word tightens to "smpl". */
+.hero-simple {
+  display: inline-flex;
+  align-items: baseline;
+  color: #00d4ff;
+  font-weight: 650;
+  cursor: default;
+  vertical-align: baseline;
+  outline: none;
+}
+
+.hero-simple__word {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.hero-simple__catch {
+  position: fixed;
+  z-index: 4;
+}
+
+.hero-simple__slot {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  transition: grid-template-columns 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+.hero-simple__slot > .hero-simple__glyph {
+  min-width: 0;
+  display: inline-block;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+  transition: opacity 0.2s ease;
+}
+
+.hero-simple__slot--drop > .hero-simple__glyph {
+  overflow: hidden;
+}
+
+.hero-simple.is-active .hero-simple__slot--drop,
+.hero-simple:focus-visible .hero-simple__slot--drop {
+  grid-template-columns: 0fr;
+}
+
+.hero-simple.is-active .hero-simple__slot--drop .hero-simple__glyph,
+.hero-simple:focus-visible .hero-simple__slot--drop .hero-simple__glyph {
+  opacity: 0;
+}
+
+.hero-accent--secure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  color: #ff9f40;
+}
+
+.hero-accent--secure .hero-accent-lock {
+  flex-shrink: 0;
+  width: 0;
+  height: 0.85em;
+  overflow: hidden;
+  color: #fb923c;
+  opacity: 0;
+  margin-inline-end: 0;
+  transition:
+    width 0.22s ease,
+    opacity 0.18s ease,
+    margin-inline-end 0.22s ease;
+}
+
+.hero-accent--secure:hover,
+.hero-accent--secure:focus-visible {
+  color: #ffd699;
+  text-shadow: 0 0 12px rgb(255 159 64 / 0.38);
+}
+
+.hero-accent--secure:hover .hero-accent-lock,
+.hero-accent--secure:focus-visible .hero-accent-lock {
+  width: 0.85em;
+  opacity: 1;
+  margin-inline-end: 0.15em;
+  animation: hero-lock-wiggle 0.55s ease;
+}
+
+.hero-accent--matrix {
+  position: relative;
+  display: inline-block;
+  overflow: visible;
+  vertical-align: baseline;
+  color: #00ff8c;
+}
+
+.hero-accent--matrix:hover,
+.hero-accent--matrix:focus-visible {
+  text-shadow: 0 0 14px rgb(0 255 140 / 0.42);
+}
+
+.hero-accent-matrix__rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-evenly;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.38em;
+  line-height: 1.05;
+  color: #00ff66;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.hero-accent--matrix:hover .hero-accent-matrix__rain,
+.hero-accent--matrix:focus-visible .hero-accent-matrix__rain {
+  opacity: 0.62;
+}
+
+.hero-accent-matrix__col {
+  display: flex;
+  flex-direction: column;
+  white-space: pre;
+  animation: none;
+}
+
+.hero-accent--matrix:hover .hero-accent-matrix__col,
+.hero-accent--matrix:focus-visible .hero-accent-matrix__col {
+  animation: hero-matrix-fall linear infinite;
+}
+
+.hero-accent-matrix__label {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes hero-matrix-fall {
+  0% {
+    transform: translateY(-55%);
+  }
+  100% {
+    transform: translateY(55%);
+  }
+}
+
+@keyframes hero-lock-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-6deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-accent--matrix:hover .hero-accent-matrix__col,
+  .hero-accent--matrix:focus-visible .hero-accent-matrix__col {
+    animation: none;
+  }
+
+  .hero-accent--matrix:hover .hero-accent-matrix__rain,
+  .hero-accent--matrix:focus-visible .hero-accent-matrix__rain {
+    opacity: 0.3;
+  }
+
+  .hero-accent--secure .hero-accent-lock {
+    transition: none;
+  }
+
+  .hero-accent--secure:hover .hero-accent-lock,
+  .hero-accent--secure:focus-visible .hero-accent-lock {
+    animation: none;
+  }
+
+  .hero-simple__slot,
+  .hero-simple__glyph {
+    transition: none;
+    animation: none;
+  }
 }
 
 .rainbow-cta {

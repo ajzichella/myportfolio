@@ -1,7 +1,5 @@
 import type { Study } from "../components/CaseStudyCard";
 
-const base = import.meta.env.BASE_URL;
-
 export const CASE_STUDIES: Study[] = [
   {
     company: "DigitalOcean | Cloud Computing & Hosting",
@@ -14,15 +12,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Transparent", label: "granular permissions" },
     ],
     link: "/case-studies/custom-roles",
-    images: [
-      `${base}create%20CR_thumb.png`,
-      `${base}custom_modal.png`,
-    ],
-    imageAlts: [
-      "Create custom role flow with stepper, role details, granular permissions, and summary sidebar with permission totals",
-      "Change role modal with custom role search and role selection list in DigitalOcean team settings",
-    ],
-    sideOverlapSecondLeftExtraPx: 12,
+    cardVisual: "custom-roles",
   },
   {
     company: "DigitalOcean | Cloud Computing & Hosting",
@@ -35,13 +25,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Platform", label: "collaboration" },
     ],
     link: "/case-studies/predefined-roles",
-    images: [`${base}invite-team-members.png`, `${base}rbac-role-modal.png`],
-    imageAlts: [
-      "Invite team members screen showing member list and roles",
-      "Change role modal for assigning a predefined RBAC role",
-    ],
-    sideOverlapSecondLeftExtraPx: 12,
-    sideOverlapSecondTopExtraPx: 32,
+    cardVisual: "predefined-roles",
   },
   {
     company: "DigitalOcean | Cloud Computing & Hosting",
@@ -54,10 +38,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Informed", label: "users" },
     ],
     link: "/case-studies/ddos-protection",
-    images: [`${base}ddos1.png`],
-    imageAlts: [
-      "DDoS Protection networking dashboard with Back Online notification card showing shrimp illustration and recovery message",
-    ],
+    cardVisual: "ddos-protection",
   },
   {
     company: "DigitalOcean | Cloud Computing & Hosting",
@@ -70,11 +51,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Reliable", label: "data environment" },
     ],
     link: "/case-studies/kafka",
-    images: [`${base}kafka-permissions.png`, `${base}kafka-create-topic.png`],
-    imageAlts: [
-      "Kafka topic permissions modal with Admin, Produce, Consume, and Consume and Produce roles",
-      "Create Topic form with partition count, replication factor, and retention settings",
-    ],
+    cardVisual: "kafka",
   },
   {
     company: "STORIS | Retail ERP & eCommerce",
@@ -87,12 +64,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Increased", label: "conversions and revenue" },
     ],
     link: "/case-studies/enhanced-checkout",
-    images: [`${base}estoris2.png`, `${base}checkout_mobile.png`],
-    imageAlts: [
-      "STORIS admin Checkout Settings with delivery options and store pickup",
-      "STORIS mobile secure checkout: shipping information step",
-    ],
-    twoImageLayout: "hero-phone",
+    cardVisual: "enhanced-checkout",
   },
 ];
 

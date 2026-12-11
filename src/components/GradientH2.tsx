@@ -1,8 +1,9 @@
 import React from "react";
 import GradientText from "./GradientText";
+import { brandCyanGradient } from "../lib/brandGradient";
 
 const gradientH2Props = {
-  colors: ["#7ee8ff", "#00aeef", "#006b8f"],
+  colors: [...brandCyanGradient],
   direction: "diagonal" as const,
   animationSpeed: 3,
 };
