@@ -76,25 +76,33 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
   const v = `?v=${LOOP_VIDEO_VERSIONS[slug]}`;
   const reduceMotion = useReducedMotion() ?? false;
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [userPlaying, setUserPlaying] = useState(false);
+  const [intent, setIntent] = useState<"auto" | "play" | "pause">("auto");
   const [chapter, setChapter] = useState<CheckoutChapter>("B2B");
   const [pulse, setPulse] = useState(0);
   const chapterRef = useRef<CheckoutChapter>("B2B");
   const directionRef = useRef(1);
-  const shouldPlay = !reduceMotion || userPlaying;
+  const wantsPlay = intent === "play" || (intent === "auto" && !reduceMotion);
   const showChapter = slug === "enhanced-checkout";
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (wantsPlay) {
+      video?.pause();
+      setIntent("pause");
+      return;
+    }
+    setIntent("play");
+    if (!video) return;
+    video.muted = true;
+    void video.play().catch(() => {});
+  };
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (!shouldPlay) {
-      video.pause();
-      return;
-    }
-
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && wantsPlay) {
           video.muted = true;
           void video.play().catch(() => {});
         } else {
@@ -105,7 +113,7 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, [shouldPlay]);
+  }, [wantsPlay]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -130,17 +138,17 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
   }, [showChapter]);
 
   return (
-    <div className={cn("case-study-card-visual relative h-full w-full overflow-hidden bg-white", className)}>
+    <div className={cn("case-study-card-visual group relative h-full w-full overflow-hidden bg-white", className)}>
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
         poster={`${dir}-poster.jpg${v}`}
-        autoPlay={!reduceMotion}
+        autoPlay={wantsPlay}
         muted
         loop
         playsInline
         preload="auto"
-        aria-label={LABELS[slug]}
+        aria-hidden
       >
         <source src={`${dir}-loop.mp4${v}`} type='video/mp4; codecs="avc1.640020"' />
         <source src={`${dir}-loop.webm${v}`} type='video/webm; codecs="vp9"' />
@@ -153,16 +161,22 @@ export function LoopVideoCardVisual({ slug, className = "" }: { slug: LoopVideoS
           reduceMotion={reduceMotion}
         />
       )}
-      {reduceMotion && (
-        <button
-          type="button"
-          onClick={() => setUserPlaying((playing) => !playing)}
-          aria-label={userPlaying ? "Pause animation" : "Play animation"}
-          className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#031B4E]/80 text-white shadow-md transition hover:bg-[#031B4E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00aeef]"
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-pressed={wantsPlay}
+        aria-label={`${wantsPlay ? "Pause" : "Play"} animation. ${LABELS[slug]}`}
+        className="absolute inset-0 z-20 cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#00aeef]"
+      >
+        <span
+          className={cn(
+            "absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#031B4E]/80 text-white shadow-md transition hover:bg-[#031B4E]",
+            wantsPlay ? "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100" : "opacity-100",
+          )}
         >
-          {userPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </button>
-      )}
+          {wantsPlay ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4" aria-hidden />}
+        </span>
+      </button>
     </div>
   );
 }
