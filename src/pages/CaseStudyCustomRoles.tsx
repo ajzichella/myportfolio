@@ -6,7 +6,6 @@ import { FixedBlobBackdrop } from "../components/BlobBackground";
 import { Bubbles } from "../components/Bubbles";
 import BlurText from "../components/BlurText";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
-import { LoopVideoCardVisual } from "../components/case-study-visuals/LoopVideoCardVisual";
 import GradientText from "../components/GradientText";
 import { brandCyanGradient } from "../lib/brandGradient";
 import { ResultsSection } from "../components/ResultsSection";
@@ -436,18 +435,13 @@ export function CaseStudyCustomRoles() {
               <div className="absolute inset-0 rounded-[40%] bg-gradient-to-br from-[#00aeef]/35 via-violet-600/25 to-[#5227FF]/30 opacity-95" />
             </div>
             <Bubbles className="inset-y-[-10%] left-[-20%] right-[-4%] z-[1]" />
-            <div className="relative z-[2] w-full max-w-full">
-              <div className="aspect-[64/41] w-full overflow-hidden rounded-lg drop-shadow-xl">
-                <LoopVideoCardVisual slug="custom-roles" />
-              </div>
-              <LightboxImageButton
-                src={`${base}custom_modal.png`}
-                alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
-                wrapperClassName="absolute bottom-3 left-3 z-30 w-[26%] max-w-[148px] rounded-md drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
-                className="w-full rounded-md object-contain"
-                onOpen={setImageLightbox}
-              />
-            </div>
+            <LightboxImageButton
+              src={`${base}create%20CR_thumb.png`}
+              alt="Create custom role flow in DigitalOcean: stepper, role name and description, permissions, and summary sidebar with totals"
+              wrapperClassName="relative z-[2] flex h-auto min-h-0 w-full max-w-full items-center justify-center rounded-lg lg:h-full"
+              className="h-auto w-full max-h-[min(680px,82vh)] rounded-lg object-contain object-top drop-shadow-xl lg:h-full lg:max-h-full"
+              onOpen={setImageLightbox}
+            />
           </motion.div>
         </div>
 
