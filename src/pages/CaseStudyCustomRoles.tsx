@@ -411,7 +411,7 @@ export function CaseStudyCustomRoles() {
             <LightboxImageButton
               src={`${base}custom_modal.png`}
               alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
-              wrapperClassName="absolute bottom-4 left-4 z-30 w-[40%] max-w-[400px] rounded-md drop-shadow-[0_16px_36px_rgba(0,0,0,0.5)]"
+                wrapperClassName="absolute right-4 top-4 z-30 hidden w-[34%] max-w-[340px] rounded-md drop-shadow-[0_16px_36px_rgba(0,0,0,0.5)] lg:block"
               className="w-full rounded-md object-contain"
               onOpen={setImageLightbox}
             />
