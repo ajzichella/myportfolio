@@ -13,6 +13,8 @@ const LABELS: Record<LoopVideoSlug, string> = {
     "Animated walkthrough of creating a DigitalOcean custom role: naming it, selecting Projects create and update permissions while the summary updates, then clicking Continue",
   "predefined-roles":
     "Animated walkthrough of changing a DigitalOcean team member's role: opening the row menu, choosing Change role, selecting Modifier, and the members table updating",
+  "ddos-protection":
+    "Animated walkthrough of DigitalOcean DDoS Protection: the plan and overview dashboard, a DDoS webhook alert arriving in an urgent Slack channel, then the DDoS log gaining a new Back online row and a Back online banner",
 };
 
 /** Remotion-rendered card loop (source in /video), served from public/case-studies/<slug>/. */

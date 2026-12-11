@@ -40,10 +40,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Informed", label: "users" },
     ],
     link: "/case-studies/ddos-protection",
-    images: [`${base}ddos1.png`],
-    imageAlts: [
-      "DDoS Protection networking dashboard with Back Online notification card showing shrimp illustration and recovery message",
-    ],
+    cardVisual: "ddos-protection",
   },
   {
     company: "DigitalOcean | Cloud Computing & Hosting",

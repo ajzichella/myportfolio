@@ -1,6 +1,8 @@
 import { Composition } from "remotion";
 import { CustomRolesLoop } from "./custom-roles/CustomRolesLoop";
 import * as customRoles from "./custom-roles/timeline";
+import { DDoSLoop } from "./ddos-protection/DDoSLoop";
+import * as ddos from "./ddos-protection/timeline";
 import { PredefinedRolesLoop } from "./predefined-roles/PredefinedRolesLoop";
 import * as predefinedRoles from "./predefined-roles/timeline";
 
@@ -22,6 +24,14 @@ export const RemotionRoot = () => {
         fps={predefinedRoles.FPS}
         width={predefinedRoles.VIEWPORT.width}
         height={predefinedRoles.VIEWPORT.height}
+      />
+      <Composition
+        id="DDoSLoop"
+        component={DDoSLoop}
+        durationInFrames={ddos.DURATION}
+        fps={ddos.FPS}
+        width={ddos.VIEWPORT.width}
+        height={ddos.VIEWPORT.height}
       />
     </>
   );
