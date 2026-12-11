@@ -140,9 +140,7 @@ a {
   overflow: hidden;
   min-width: 0;
   display: inline-block;
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.18s ease;
+  transition: opacity 0.2s ease;
 }
 
 .hero-simple:hover .hero-simple__slot--drop,
@@ -152,30 +150,7 @@ a {
 
 .hero-simple:hover .hero-simple__slot--drop .hero-simple__glyph,
 .hero-simple:focus-visible .hero-simple__slot--drop .hero-simple__glyph {
-  transform: translateY(-0.42em) scale(0.55);
   opacity: 0;
-}
-
-.hero-simple:hover .hero-simple__slot:nth-child(6),
-.hero-simple:focus-visible .hero-simple__slot:nth-child(6) {
-  transition-delay: 0.08s;
-}
-
-.hero-simple:hover .hero-simple__slot:not(.hero-simple__slot--drop) .hero-simple__glyph,
-.hero-simple:focus-visible .hero-simple__slot:not(.hero-simple__slot--drop) .hero-simple__glyph {
-  animation: hero-simple-settle 0.42s ease;
-}
-
-@keyframes hero-simple-settle {
-  0% {
-    transform: translateY(0);
-  }
-  45% {
-    transform: translateY(-0.07em);
-  }
-  100% {
-    transform: translateY(0);
-  }
 }
 
 .hero-accent--secure {
