@@ -55,7 +55,7 @@ export function HeroStatement({
         transition={
           reduceMotion
             ? { duration: 0 }
-            : { duration: 0.9, delay: 0.2, ease: "easeInOut" }
+            : { duration: 0.38, delay: 0.08, ease: "easeOut" }
         }
       />
 
