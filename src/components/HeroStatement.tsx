@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Lock } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
@@ -15,8 +15,34 @@ const SIMPLE_LETTERS = [
 ] as const;
 
 function HeroSimpleWord() {
+  const zone = useRef<DOMRect | null>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    if (!active) return;
+    const onMove = (event: MouseEvent) => {
+      const box = zone.current;
+      if (!box) return;
+      const inside =
+        event.clientX >= box.left &&
+        event.clientX <= box.right &&
+        event.clientY >= box.top &&
+        event.clientY <= box.bottom;
+      if (!inside) setActive(false);
+    };
+    window.addEventListener("mousemove", onMove);
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [active]);
+
   return (
-    <span className="hero-simple" tabIndex={0}>
+    <span
+      className={active ? "hero-simple is-active" : "hero-simple"}
+      tabIndex={0}
+      onMouseEnter={(event) => {
+        if (!active) zone.current = event.currentTarget.getBoundingClientRect();
+        setActive(true);
+      }}
+    >
       <span className="sr-only">simple</span>
       <span className="hero-simple__word" aria-hidden>
         {SIMPLE_LETTERS.map((letter) => (

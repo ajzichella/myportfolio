@@ -148,12 +148,12 @@ a {
   overflow: hidden;
 }
 
-.hero-simple:hover .hero-simple__slot--drop,
+.hero-simple.is-active .hero-simple__slot--drop,
 .hero-simple:focus-visible .hero-simple__slot--drop {
   grid-template-columns: 0fr;
 }
 
-.hero-simple:hover .hero-simple__slot--drop .hero-simple__glyph,
+.hero-simple.is-active .hero-simple__slot--drop .hero-simple__glyph,
 .hero-simple:focus-visible .hero-simple__slot--drop .hero-simple__glyph {
   opacity: 0;
 }
