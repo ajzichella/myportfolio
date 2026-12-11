@@ -391,11 +391,7 @@ export function CaseStudyCustomRoles() {
           </p>
         </motion.header>
 
-        <motion.div
-          {...fadeUpGlass}
-          transition={{ duration: 0.4, delay: 0.06 }}
-          className="relative z-20 mt-12 overflow-visible"
-        >
+        <div className="relative z-20 mt-12 overflow-visible">
           <div
             className="pointer-events-none absolute -inset-x-6 -top-8 -bottom-4 z-0"
             aria-hidden
@@ -403,18 +399,18 @@ export function CaseStudyCustomRoles() {
             <div className="absolute inset-0 rounded-[40%] bg-[radial-gradient(ellipse_at_center,rgba(0,174,239,0.22),rgba(82,39,255,0.12)_42%,transparent_72%)]" />
           </div>
           <div className="relative z-[2] w-full">
-            <div className="aspect-[64/41] w-full overflow-hidden rounded-lg shadow-[0_18px_40px_rgba(0,0,0,0.35)]">
+            <div className="aspect-[64/41] w-full overflow-hidden rounded-lg shadow-[0_8px_18px_rgba(0,0,0,0.22)]">
               <LoopVideoCardVisual slug="custom-roles" />
             </div>
             <LightboxImageButton
               src={`${base}custom_modal.png`}
               alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
-                wrapperClassName="absolute -right-6 -top-10 z-30 hidden w-[34%] max-w-[340px] rounded-md drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)] lg:block"
+              wrapperClassName="absolute -right-6 -top-10 z-30 hidden w-[34%] max-w-[340px] rounded-md shadow-[0_10px_22px_rgba(0,0,0,0.28)] lg:block"
               className="w-full rounded-md object-contain"
               onOpen={setImageLightbox}
             />
           </div>
-        </motion.div>
+        </div>
 
         <motion.div
           {...fadeUpGlass}
