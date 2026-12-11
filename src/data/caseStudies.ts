@@ -1,7 +1,5 @@
 import type { Study } from "../components/CaseStudyCard";
 
-const base = import.meta.env.BASE_URL;
-
 export const CASE_STUDIES: Study[] = [
   {
     company: "DigitalOcean | Cloud Computing & Hosting",
@@ -66,12 +64,7 @@ export const CASE_STUDIES: Study[] = [
       { value: "Increased", label: "conversions and revenue" },
     ],
     link: "/case-studies/enhanced-checkout",
-    images: [`${base}estoris2.png`, `${base}checkout_mobile.png`],
-    imageAlts: [
-      "STORIS admin Checkout Settings with delivery options and store pickup",
-      "STORIS mobile secure checkout: shipping information step",
-    ],
-    twoImageLayout: "hero-phone",
+    cardVisual: "enhanced-checkout",
   },
 ];
 

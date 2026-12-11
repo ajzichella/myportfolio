@@ -1,4 +1,6 @@
 import { Composition } from "remotion";
+import { CheckoutLoop } from "./checkout/CheckoutLoop";
+import * as checkout from "./checkout/timeline";
 import { CustomRolesLoop } from "./custom-roles/CustomRolesLoop";
 import * as customRoles from "./custom-roles/timeline";
 import { DDoSLoop } from "./ddos-protection/DDoSLoop";
@@ -34,6 +36,14 @@ export const RemotionRoot = () => {
         fps={ddos.FPS}
         width={ddos.VIEWPORT.width}
         height={ddos.VIEWPORT.height}
+      />
+      <Composition
+        id="CheckoutLoop"
+        component={CheckoutLoop}
+        durationInFrames={checkout.DURATION}
+        fps={checkout.FPS}
+        width={checkout.VIEWPORT.width}
+        height={checkout.VIEWPORT.height}
       />
       <Composition
         id="KafkaLoop"

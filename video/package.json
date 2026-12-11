@@ -17,11 +17,15 @@
     "render:ddos-protection:webm": "remotion render src/index.ts DDoSLoop ../public/case-studies/ddos-protection/ddos-protection-loop.webm --codec=vp9 --crf=34",
     "still:ddos-protection": "remotion still src/index.ts DDoSLoop ../public/case-studies/ddos-protection/ddos-protection-poster.jpg --frame=140 --image-format=jpeg --jpeg-quality=85",
     "render:all-ddos-protection": "npm run render:ddos-protection && npm run render:ddos-protection:webm && npm run still:ddos-protection && npm run versions",
+    "render:enhanced-checkout": "remotion render src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:enhanced-checkout:webm": "remotion render src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-loop.webm --codec=vp9 --crf=34",
+    "still:enhanced-checkout": "remotion still src/index.ts CheckoutLoop ../public/case-studies/enhanced-checkout/enhanced-checkout-poster.jpg --frame=24 --image-format=jpeg --jpeg-quality=85",
+    "render:all-enhanced-checkout": "npm run render:enhanced-checkout && npm run render:enhanced-checkout:webm && npm run still:enhanced-checkout && npm run versions",
     "render:kafka": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
     "render:kafka:webm": "remotion render src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-loop.webm --codec=vp9 --crf=34",
     "still:kafka": "remotion still src/index.ts KafkaLoop ../public/case-studies/kafka/kafka-poster.jpg --frame=242 --image-format=jpeg --jpeg-quality=85",
     "render:all-kafka": "npm run render:kafka && npm run render:kafka:webm && npm run still:kafka && npm run versions",
-    "render": "npm run render:all-custom-roles && npm run render:all-predefined-roles && npm run render:all-ddos-protection && npm run render:all-kafka",
+    "render": "npm run render:all-custom-roles && npm run render:all-predefined-roles && npm run render:all-ddos-protection && npm run render:all-kafka && npm run render:all-enhanced-checkout",
     "versions": "node scripts/write-versions.mjs"
   },
   "dependencies": {

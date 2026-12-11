@@ -17,6 +17,8 @@ const LABELS: Record<LoopVideoSlug, string> = {
     "Animated walkthrough of DigitalOcean DDoS Protection: the plan and overview dashboard, a DDoS webhook alert arriving in an urgent Slack channel, then the DDoS log gaining a new Back online row and a Back online banner",
   kafka:
     "Animated walkthrough of creating a DigitalOcean Kafka cluster: a closer view of the create form, the provisioning bar filling, the Overview tab's create-topic step, then the Topics and Users table",
+  "enhanced-checkout":
+    "Animated walkthrough of the STORIS checkout redesign: retailer checkout settings, then a shopper's shipping, payment, and place-order steps, and the same flow on mobile",
 };
 
 /** Remotion-rendered card loop (source in /video), served from public/case-studies/<slug>/. */

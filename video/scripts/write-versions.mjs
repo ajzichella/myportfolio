@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const slugs = ["custom-roles", "predefined-roles", "ddos-protection", "kafka"];
+const slugs = ["custom-roles", "predefined-roles", "ddos-protection", "kafka", "enhanced-checkout"];
 const out = join(root, "src/components/case-study-visuals/loopVideoVersions.ts");
 
 const versions = {};
