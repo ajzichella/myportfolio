@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Lock } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { DigitalOceanHeaderWordmark } from "./DigitalOceanHeaderWordmark";
@@ -18,6 +19,25 @@ function HeroSimpleWord() {
   const [active, setActive] = useState(false);
   const [zone, setZone] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
 
+  const clear = () => {
+    setActive(false);
+    setZone(null);
+  };
+
+  useEffect(() => {
+    if (!zone) return;
+    const onMove = (event: PointerEvent) => {
+      const inside =
+        event.clientX >= zone.left &&
+        event.clientX <= zone.left + zone.width &&
+        event.clientY >= zone.top &&
+        event.clientY <= zone.top + zone.height;
+      if (!inside) clear();
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [zone]);
+
   return (
     <span
       className={active ? "hero-simple is-active" : "hero-simple"}
@@ -35,7 +55,7 @@ function HeroSimpleWord() {
         setActive(true);
       }}
       onFocus={() => setActive(true)}
-      onBlur={() => setActive(false)}
+      onBlur={clear}
     >
       <span className="sr-only">simple</span>
       <span className="hero-simple__word" aria-hidden>
@@ -48,16 +68,15 @@ function HeroSimpleWord() {
           </span>
         ))}
       </span>
-      {active && zone && (
-        <span
-          className="hero-simple__catch"
-          style={{ left: zone.left, top: zone.top, width: zone.width, height: zone.height }}
-          onMouseLeave={() => {
-            setActive(false);
-            setZone(null);
-          }}
-        />
-      )}
+      {zone &&
+        createPortal(
+          <span
+            className="hero-simple__catch"
+            style={{ left: zone.left, top: zone.top, width: zone.width, height: zone.height }}
+            onMouseLeave={clear}
+          />,
+          document.body,
+        )}
     </span>
   );
 }
