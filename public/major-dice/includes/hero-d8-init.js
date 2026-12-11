@@ -441,9 +441,20 @@ waitFor(() => window.DiceRoller)
     const loginform = document.getElementById("loginform");
     if (loginform) loginform.style.display = "none";
 
-    dr.button_single_press();
-
-    return waitFor(() => dr.DiceRoom && dr.DiceRoom.DiceBox).then(() => dr);
+    let lastTry = 0;
+    return waitFor(() => {
+      if (dr.DiceRoom?.DiceBox) return true;
+      const now = Date.now();
+      if (now - lastTry < 400) return false;
+      lastTry = now;
+      try {
+        dr.button_single_press();
+      } catch (error) {
+        console.error(error);
+        dr.DiceRoom = null;
+      }
+      return Boolean(dr.DiceRoom?.DiceBox);
+    }, 8000).then(() => dr);
   })
   .then((dr) => {
     applyFateDieLook(dr);

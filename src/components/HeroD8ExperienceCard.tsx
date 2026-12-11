@@ -29,6 +29,9 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       boot instanceof HTMLIFrameElement ? boot : slot.querySelector("iframe");
     if (!iframe) return;
     iframeRef.current.el = iframe;
+    if (iframe.id === HERO_D8_BOOT_ID && !iframe.src.includes("hero-d8-chip.html")) {
+      iframe.src = new URL(iframeSrc, window.location.origin).href;
+    }
 
     const place = () => {
       if (iframe.id !== HERO_D8_BOOT_ID) return;
@@ -90,9 +93,12 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
       observer.disconnect();
       window.removeEventListener("scroll", place, true);
       window.removeEventListener("resize", place);
-      if (iframe.id === HERO_D8_BOOT_ID) iframe.style.visibility = "hidden";
+      if (iframe.id === HERO_D8_BOOT_ID) {
+        iframe.style.visibility = "hidden";
+        iframe.src = "about:blank";
+      }
     };
-  }, []);
+  }, [iframeSrc]);
 
   const roll = useCallback(() => {
     if (rolling || !ready || prefersReducedMotion) return;
