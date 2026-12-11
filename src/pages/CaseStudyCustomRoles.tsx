@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowRight, ChevronRight, Heart, List, X } from "lucide-react";
 import { FixedBlobBackdrop } from "../components/BlobBackground";
-import { Bubbles } from "../components/Bubbles";
 import BlurText from "../components/BlurText";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
 import { LoopVideoCardVisual } from "../components/case-study-visuals/LoopVideoCardVisual";
@@ -398,14 +397,13 @@ export function CaseStudyCustomRoles() {
           className="relative z-20 mt-12 overflow-visible"
         >
           <div
-            className="pointer-events-none absolute -inset-x-4 -inset-y-8 z-0 blur-2xl md:-inset-x-8"
+            className="pointer-events-none absolute -inset-x-6 -top-8 -bottom-4 z-0"
             aria-hidden
           >
-            <div className="absolute inset-0 rounded-[40%] bg-gradient-to-br from-[#00aeef]/35 via-violet-600/25 to-[#5227FF]/30 opacity-95" />
+            <div className="absolute inset-0 rounded-[40%] bg-[radial-gradient(ellipse_at_center,rgba(0,174,239,0.22),rgba(82,39,255,0.12)_42%,transparent_72%)]" />
           </div>
-          <Bubbles className="inset-y-[-8%] inset-x-[-4%] z-[1]" />
           <div className="relative z-[2] w-full">
-            <div className="aspect-[64/41] w-full overflow-hidden rounded-lg drop-shadow-xl">
+            <div className="aspect-[64/41] w-full overflow-hidden rounded-lg shadow-[0_18px_40px_rgba(0,0,0,0.35)]">
               <LoopVideoCardVisual slug="custom-roles" />
             </div>
             <LightboxImageButton

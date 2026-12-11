@@ -16,7 +16,7 @@ export function HeroD8ExperienceCard({ className = "" }: { className?: string })
 
   const iframeSrc = useMemo(() => {
     const base = import.meta.env.BASE_URL || "/";
-    const root = base.endsWith("/") ? base : `${base}/`;
+    const root = base === "./" || base === "." || base === "/" ? "/" : base.endsWith("/") ? base : `${base}/`;
     return `${root}major-dice/hero-d8-chip.html?result=8`;
   }, []);
 
