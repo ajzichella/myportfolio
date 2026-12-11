@@ -18,7 +18,7 @@ const LABELS: Record<LoopVideoSlug, string> = {
   kafka:
     "Animated walkthrough of creating a DigitalOcean Kafka cluster: a closer view of the create form, the provisioning bar filling, the Overview tab's create-topic step, then the Topics and Users table",
   "enhanced-checkout":
-    "Animated walkthrough of the STORIS checkout redesign: retailer checkout settings, then a shopper's shipping, payment, and place-order steps, and the same flow on mobile",
+    "Animated walkthrough of the STORIS checkout redesign: retailer checkout settings fill the frame, then a shopper's shipping, payment, and place-order steps play on desktop with the same steps on a floating phone",
 };
 
 /** Remotion-rendered card loop (source in /video), served from public/case-studies/<slug>/. */
