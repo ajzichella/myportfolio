@@ -67,35 +67,104 @@ type HeroStatementProps = {
   digitalOceanTooltip: ReactNode;
 };
 
+/** Same word-by-word blur as production `BlurText` (30ms stagger, top, 0.15s steps). */
+const WORD_DELAY_MS = 30;
+const STEP_DURATION = 0.15;
+
+function BlurWord({
+  index,
+  className = "",
+  children,
+}: {
+  index: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  const reduceMotion = useReducedMotion();
+  const from = { filter: "blur(10px)", opacity: 0, y: -50 };
+  const to = [
+    { filter: "blur(5px)", opacity: 0.5, y: 5 },
+    { filter: "blur(0px)", opacity: 1, y: 0 },
+  ];
+
+  return (
+    <motion.span
+      className={`inline-block will-change-[transform,filter,opacity] ${className}`}
+      initial={reduceMotion ? false : from}
+      animate={{
+        filter: [from.filter, ...to.map((step) => step.filter)],
+        opacity: [from.opacity, ...to.map((step) => step.opacity)],
+        y: [from.y, ...to.map((step) => step.y)],
+      }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : {
+              duration: STEP_DURATION * to.length,
+              times: [0, 0.5, 1],
+              delay: (index * WORD_DELAY_MS) / 1000,
+              ease: (t: number) => t,
+            }
+      }
+    >
+      {children}
+    </motion.span>
+  );
+}
+
 export function HeroStatement({
   className = "",
   digitalOceanTooltip,
 }: HeroStatementProps) {
   const reduceMotion = useReducedMotion();
+  const lead = ["Product", "designer", "&", "builder"];
+  const middle = ["who", "turns", "ambiguous,"];
+  const tail = ["problems", "into"];
 
   return (
-    <motion.div
-      className={`max-w-3xl ${className}`}
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.08, ease: "easeOut" }}
-    >
+    <div className={`max-w-3xl ${className}`}>
       <p className="font-display flex flex-wrap items-baseline gap-x-1.5 gap-y-2 overflow-visible pb-4 text-lg font-semibold leading-normal text-slate-300 sm:text-xl md:text-[1.9375rem] lg:text-[2.125rem]">
-        <span className="font-semibold text-white">Product designer &amp; builder</span>
-        <span className="font-normal">who turns ambiguous,</span>
-        <HeroMatrixPill />
-        <span className="font-normal">problems into</span>
-        <HeroSimpleWord />
-        <span className="font-normal">and</span>
-        <span className="hero-accent hero-accent--secure" tabIndex={0}>
-          <Lock
-            className="hero-accent-lock h-[0.85em] w-[0.85em] shrink-0"
-            strokeWidth={2.25}
-            aria-hidden
-          />
-          secure
-        </span>
-        <span className="font-normal">solutions.</span>
+        {lead.map((word, index) => (
+          <BlurWord key={word} index={index} className="font-semibold text-white">
+            {word}
+          </BlurWord>
+        ))}
+        {middle.map((word, index) => (
+          <BlurWord key={word} index={lead.length + index} className="font-normal">
+            {word}
+          </BlurWord>
+        ))}
+        <BlurWord index={lead.length + middle.length}>
+          <HeroMatrixPill />
+        </BlurWord>
+        {tail.map((word, index) => (
+          <BlurWord
+            key={word}
+            index={lead.length + middle.length + 1 + index}
+            className="font-normal"
+          >
+            {word}
+          </BlurWord>
+        ))}
+        <BlurWord index={lead.length + middle.length + 1 + tail.length}>
+          <HeroSimpleWord />
+        </BlurWord>
+        <BlurWord index={lead.length + middle.length + tail.length + 2} className="font-normal">
+          and
+        </BlurWord>
+        <BlurWord index={lead.length + middle.length + tail.length + 3}>
+          <span className="hero-accent hero-accent--secure" tabIndex={0}>
+            <Lock
+              className="hero-accent-lock h-[0.85em] w-[0.85em] shrink-0"
+              strokeWidth={2.25}
+              aria-hidden
+            />
+            secure
+          </span>
+        </BlurWord>
+        <BlurWord index={lead.length + middle.length + tail.length + 4} className="font-normal">
+          solutions.
+        </BlurWord>
       </p>
       <motion.div
         aria-hidden
@@ -135,6 +204,6 @@ export function HeroStatement({
           </span>
         </span>
       </p>
-    </motion.div>
+    </div>
   );
 }
