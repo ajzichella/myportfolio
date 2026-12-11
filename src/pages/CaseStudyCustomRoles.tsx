@@ -395,7 +395,7 @@ export function CaseStudyCustomRoles() {
         <motion.div
           {...fadeUpGlass}
           transition={{ duration: 0.4, delay: 0.06 }}
-          className="relative z-0 mt-12 overflow-visible"
+          className="relative z-20 mt-12 overflow-visible"
         >
           <div
             className="pointer-events-none absolute -inset-x-4 -inset-y-8 z-0 blur-2xl md:-inset-x-8"
@@ -411,7 +411,7 @@ export function CaseStudyCustomRoles() {
             <LightboxImageButton
               src={`${base}custom_modal.png`}
               alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
-                wrapperClassName="absolute right-4 top-4 z-30 hidden w-[34%] max-w-[340px] rounded-md drop-shadow-[0_16px_36px_rgba(0,0,0,0.5)] lg:block"
+                wrapperClassName="absolute -right-6 -top-10 z-30 hidden w-[34%] max-w-[340px] rounded-md drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)] lg:block"
               className="w-full rounded-md object-contain"
               onOpen={setImageLightbox}
             />
