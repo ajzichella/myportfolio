@@ -392,64 +392,63 @@ export function CaseStudyCustomRoles() {
           </p>
         </motion.header>
 
-        <div className="relative z-0 mt-12 grid min-h-0 gap-6 overflow-visible lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-stretch lg:gap-8">
-          <motion.div
-            {...fadeUpGlass}
-            transition={{ duration: 0.4, delay: 0.06 }}
-            className="relative z-[2] grid content-start gap-6"
+        <motion.div
+          {...fadeUpGlass}
+          transition={{ duration: 0.4, delay: 0.06 }}
+          className="relative z-0 mt-12 overflow-visible"
+        >
+          <div
+            className="pointer-events-none absolute -inset-x-4 -inset-y-8 z-0 blur-2xl md:-inset-x-8"
+            aria-hidden
           >
-            <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
-              <p className={labelClass}>Problem</p>
-              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
-                Users need more granular access than predefined roles alone.
-                The risk is repeating what they dislike elsewhere: dense
-                permission lists, unclear dependencies, and combinations that set
-                them up to fail.
-              </p>
+            <div className="absolute inset-0 rounded-[40%] bg-gradient-to-br from-[#00aeef]/35 via-violet-600/25 to-[#5227FF]/30 opacity-95" />
+          </div>
+          <Bubbles className="inset-y-[-8%] inset-x-[-4%] z-[1]" />
+          <div className="relative z-[2] w-full">
+            <div className="aspect-[64/41] w-full overflow-hidden rounded-lg drop-shadow-xl">
+              <LoopVideoCardVisual slug="custom-roles" />
             </div>
-            <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
-              <p className={labelClass}>Solution</p>
-              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
-                Provide a simple experience where users can create custom roles with
-                the permissions they desire and easily assign those roles to their
-                team members.
-              </p>
-            </div>
-            <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
-              <p className={labelClass}>Goals</p>
-              <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
-                Keep access secure with no surprises (least privilege), prevent
-                failures by not allowing role definitions that would break in use, and
-                keep creation simple to meet needs of enterprise security-focused users.
-              </p>
-            </div>
-          </motion.div>
-          <motion.div
-            {...fadeUpGlass}
-            transition={{ duration: 0.4, delay: 0.08 }}
-            className="relative flex min-h-0 min-w-0 items-center justify-center overflow-visible lg:h-full"
-          >
-            <div
-              className="pointer-events-none absolute left-[-3%] right-[-12%] top-[-7%] bottom-[-7%] z-0 origin-[56%_38%] scale-[1.02] translate-x-[5%] -translate-y-[3%] blur-2xl lg:left-[-2%] lg:right-[-13%] lg:top-[-9%] lg:bottom-[-9%] lg:translate-x-[6%] lg:-translate-y-[4%]"
-              aria-hidden
-            >
-              <div className="absolute inset-0 rounded-[40%] bg-gradient-to-br from-[#00aeef]/35 via-violet-600/25 to-[#5227FF]/30 opacity-95" />
-            </div>
-            <Bubbles className="inset-y-[-10%] left-[-20%] right-[-4%] z-[1]" />
-            <div className="relative z-[2] w-full max-w-full">
-              <div className="aspect-[64/41] w-full overflow-hidden rounded-lg drop-shadow-xl">
-                <LoopVideoCardVisual slug="custom-roles" />
-              </div>
-              <LightboxImageButton
-                src={`${base}custom_modal.png`}
-                alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
-                wrapperClassName="absolute bottom-3 left-3 z-30 w-[26%] max-w-[148px] rounded-md drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)]"
-                className="w-full rounded-md object-contain"
-                onOpen={setImageLightbox}
-              />
-            </div>
-          </motion.div>
-        </div>
+            <LightboxImageButton
+              src={`${base}custom_modal.png`}
+              alt="Change role modal with Custom role selected, search, and a list of existing custom roles"
+              wrapperClassName="absolute bottom-4 left-4 z-30 w-[40%] max-w-[400px] rounded-md drop-shadow-[0_16px_36px_rgba(0,0,0,0.5)]"
+              className="w-full rounded-md object-contain"
+              onOpen={setImageLightbox}
+            />
+          </div>
+        </motion.div>
+
+        <motion.div
+          {...fadeUpGlass}
+          transition={{ duration: 0.4, delay: 0.08 }}
+          className="relative z-[2] mt-8 grid gap-4 md:mt-10 md:grid-cols-3"
+        >
+          <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
+            <p className={labelClass}>Problem</p>
+            <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
+              Users need more granular access than predefined roles alone.
+              The risk is repeating what they dislike elsewhere: dense
+              permission lists, unclear dependencies, and combinations that set
+              them up to fail.
+            </p>
+          </div>
+          <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
+            <p className={labelClass}>Solution</p>
+            <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
+              Provide a simple experience where users can create custom roles with
+              the permissions they desire and easily assign those roles to their
+              team members.
+            </p>
+          </div>
+          <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
+            <p className={labelClass}>Goals</p>
+            <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
+              Keep access secure with no surprises (least privilege), prevent
+              failures by not allowing role definitions that would break in use, and
+              keep creation simple to meet needs of enterprise security-focused users.
+            </p>
+          </div>
+        </motion.div>
 
         <ResultsSection
           headingId="cr-results-heading"
