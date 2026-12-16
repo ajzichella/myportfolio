@@ -879,36 +879,32 @@ roles they may have already created to jump start the selection process if the u
                 While creating a custom role, the person creating it can assign it
                 to a team member immediately to reduce mental workload and steps.
               </p>
-              <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
-                Outside of the custom role creation experience, users reassign
-                roles in team settings with the change role modal, which supports
-                both basic roles and custom roles.
-              </p>
-              <div
-                className="mt-6 max-w-xl rounded-xl border border-slate-600/45 bg-slate-900/35 p-4 ring-1 ring-inset ring-white/[0.05] md:p-5"
-                aria-labelledby="cr-change-role-modal-heading"
-              >
-                <p
-                  id="cr-change-role-modal-heading"
-                  className="text-sm font-semibold text-white"
-                >
-                  Custom role selection in team settings
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#999999]">
-                  Choose Custom role, search the team&apos;s library, and pick a role
-                  with member count and description visible before confirming the
-                  change.
-                </p>
-                <figure className="mt-4">
-                  <LightboxImageButton
-                    src={`${base}custom_modal.png`}
-                    alt="Change role modal with Custom role selected: search custom roles and a paginated list of team custom roles with descriptions"
-                    wrapperClassName="w-full rounded-md focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
-                    className="mx-auto w-full max-w-[min(100%,20rem)] rounded-md border border-slate-700/50 bg-white object-contain shadow-lg"
-                    onOpen={setImageLightbox}
+              <details className="group mt-5 max-w-xl rounded-xl border border-slate-600/45 bg-slate-900/35 ring-1 ring-inset ring-white/[0.05]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-white marker:content-none [&::-webkit-details-marker]:hidden">
+                  <span>Assignment after creation</span>
+                  <ChevronRight
+                    className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 group-open:rotate-90"
+                    aria-hidden
                   />
-                </figure>
-              </div>
+                </summary>
+                <div className="border-t border-slate-600/40 px-4 pb-4 pt-3">
+                  <p className="text-sm leading-relaxed text-[#999999]">
+                    Outside the creation flow, team owners reassign roles from
+                    settings. The change role modal supports basic and custom roles:
+                    search the library and confirm with member count and description
+                    visible.
+                  </p>
+                  <figure className="mt-3">
+                    <LightboxImageButton
+                      src={`${base}custom_modal.png`}
+                      alt="Change role modal with Custom role selected: search custom roles and a paginated list of team custom roles with descriptions"
+                      wrapperClassName="inline-block rounded-md focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                      className="w-auto max-w-[11rem] rounded-md border border-slate-700/50 bg-white object-contain shadow-md"
+                      onOpen={setImageLightbox}
+                    />
+                  </figure>
+                </div>
+              </details>
             </div>
           </motion.section>
 
