@@ -889,10 +889,9 @@ roles they may have already created to jump start the selection process if the u
                 </summary>
                 <div className="border-t border-slate-600/40 px-4 pb-4 pt-3">
                   <p className="text-sm leading-relaxed text-[#999999]">
-                    Outside the creation flow, team owners reassign roles from
-                    settings. The change role modal supports basic and custom roles:
-                    search the library and confirm with member count and description
-                    visible.
+                    Outside of the custom role creation experience, users reassign
+                    roles in team settings with the change role modal, which supports
+                    both basic roles and custom roles.
                   </p>
                   <figure className="mt-3">
                     <LightboxImageButton
