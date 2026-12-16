@@ -479,7 +479,7 @@ export function CaseStudyCustomRoles() {
 
       <section
         className="relative z-10 mt-1 w-full min-w-0 py-0 md:mt-2"
-        aria-label="Custom role assignment flow and post-create role access overview"
+        aria-label="Custom role creation flow and post-create role access overview"
       >
         <motion.div
           {...fadeUp}
@@ -487,8 +487,8 @@ export function CaseStudyCustomRoles() {
           className="grid w-full grid-cols-1 gap-2 px-0 py-6 sm:gap-3 md:grid-cols-2 md:gap-4 md:py-40 lg:gap-5"
         >
           <LightboxImageButton
-            src={`${base}CRassign.png`}
-            alt="Create custom role: assign optional step with team member table, search, and summary sidebar with permission totals"
+            src={`${base}create%20CR_thumb.png`}
+            alt="Create custom role flow in DigitalOcean: stepper, role name and description, permissions, and summary sidebar with totals"
             wrapperClassName="w-full"
             className="h-auto max-h-[min(920px,88vh)] w-full rounded-lg object-contain"
             onOpen={setImageLightbox}
