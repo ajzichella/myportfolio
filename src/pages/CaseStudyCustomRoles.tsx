@@ -884,6 +884,31 @@ roles they may have already created to jump start the selection process if the u
                 roles in team settings with the change role modal, which supports
                 both basic roles and custom roles.
               </p>
+              <div
+                className="mt-6 max-w-xl rounded-xl border border-slate-600/45 bg-slate-900/35 p-4 ring-1 ring-inset ring-white/[0.05] md:p-5"
+                aria-labelledby="cr-change-role-modal-heading"
+              >
+                <p
+                  id="cr-change-role-modal-heading"
+                  className="text-sm font-semibold text-white"
+                >
+                  Custom role selection in team settings
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#999999]">
+                  Choose Custom role, search the team&apos;s library, and pick a role
+                  with member count and description visible before confirming the
+                  change.
+                </p>
+                <figure className="mt-4">
+                  <LightboxImageButton
+                    src={`${base}custom_modal.png`}
+                    alt="Change role modal with Custom role selected: search custom roles and a paginated list of team custom roles with descriptions"
+                    wrapperClassName="w-full rounded-md focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
+                    className="mx-auto w-full max-w-[min(100%,20rem)] rounded-md border border-slate-700/50 bg-white object-contain shadow-lg"
+                    onOpen={setImageLightbox}
+                  />
+                </figure>
+              </div>
             </div>
           </motion.section>
 
