@@ -14,6 +14,10 @@ import GradientText from "../components/GradientText";
 import { ResultsSection } from "../components/ResultsSection";
 import { PEER_FEEDBACK_HEARTS } from "../data/peerFeedbackHearts";
 import { PAW_PATH_D } from "../lib/pawPath";
+import {
+  experienceSubsectionTitle,
+  researchSubsectionTitle,
+} from "./caseStudyTypography";
 
 const base = import.meta.env.BASE_URL;
 
@@ -602,7 +606,7 @@ export function CaseStudyPredefinedRoles() {
           <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-start">
             <div className="space-y-8">
               <div>
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className={researchSubsectionTitle}>
                 Gathering and organizing feedback
               </h3>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -614,7 +618,7 @@ export function CaseStudyPredefinedRoles() {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className={researchSubsectionTitle}>
                   User interviews
                 </h3>
                 <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -628,7 +632,7 @@ export function CaseStudyPredefinedRoles() {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className={researchSubsectionTitle}>
                 Research findings
               </h3>
               <ul className="mt-4 grid gap-y-3 marker:text-[#00aeef] text-base leading-relaxed text-[#999999] md:text-lg">
@@ -669,7 +673,7 @@ export function CaseStudyPredefinedRoles() {
           </h2>
           <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:items-start">
             <div className="min-w-0">
-              <h3 className="text-lg font-semibold text-white">UX roadmap</h3>
+              <h3 className={researchSubsectionTitle}>UX roadmap</h3>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
                 Research pointed to one north star: granular RBAC that still feels
                 DO simple. I framed the roadmap in 3 distinct parts by need and effort:
@@ -693,7 +697,7 @@ export function CaseStudyPredefinedRoles() {
             <div className="min-w-0">
               <h3
                 id="rbac-docs-heading"
-                className="text-lg font-semibold text-white"
+                className={researchSubsectionTitle}
               >
                 Documentation &amp; system rules
               </h3>
@@ -812,7 +816,7 @@ export function CaseStudyPredefinedRoles() {
                 <div className="min-w-0">
                   <h3
                     id="rbac-invite-role-heading"
-                    className="text-lg font-semibold text-white"
+                    className={experienceSubsectionTitle}
                   >
                     Invite team members with a role
                   </h3>
@@ -854,7 +858,7 @@ export function CaseStudyPredefinedRoles() {
                 <div className="min-w-0">
                   <h3
                     id="rbac-assign-role-heading"
-                    className="text-lg font-semibold text-white"
+                    className={experienceSubsectionTitle}
                   >
                     Assign predefined roles
                   </h3>
@@ -875,7 +879,7 @@ export function CaseStudyPredefinedRoles() {
                 <div className="min-w-0">
                   <h3
                     id="rbac-role-comms-heading"
-                    className="text-lg font-semibold text-white"
+                    className={experienceSubsectionTitle}
                   >
                     Role communication
                   </h3>
@@ -927,7 +931,7 @@ export function CaseStudyPredefinedRoles() {
           className="case-study-card case-study-card--no-left-accent mt-16 flex flex-col items-start gap-6 rounded-xl p-6 md:flex-row md:items-center md:justify-between md:p-8"
         >
           <div>
-            <h2 className="text-lg font-semibold text-white md:text-xl">
+            <h2 className={researchSubsectionTitle}>
               See it on DigitalOcean
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#999999] md:text-base">

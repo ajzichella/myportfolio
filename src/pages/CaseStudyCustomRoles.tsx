@@ -15,6 +15,10 @@ import { ResultsSection } from "../components/ResultsSection";
 import { PAW_PATH_D } from "../lib/pawPath";
 import { kindWordsTestimonials } from "../data/kindWords";
 import { PEER_FEEDBACK_HEARTS } from "../data/peerFeedbackHearts";
+import {
+  experienceSubsectionTitle,
+  researchSubsectionTitle,
+} from "./caseStudyTypography";
 
 const base = import.meta.env.BASE_URL;
 
@@ -42,12 +46,6 @@ const linkClass =
 
 const sectionTitle =
   "text-xl font-bold tracking-tight text-white md:text-2xl";
-
-/** 24px heads under Experience & communication */
-const experienceSubsectionTitle = "text-2xl font-semibold tracking-tight text-white";
-
-/** 20px at md+; matches the “See it on DigitalOcean” card title */
-const researchSubsectionTitle = "text-lg font-semibold text-white md:text-xl";
 
 const labelClass = "text-xs font-semibold uppercase tracking-wide text-accent-readable";
 
@@ -941,7 +939,7 @@ roles they may have already created to jump start the selection process if the u
           className="case-study-card case-study-card--no-left-accent mt-16 flex flex-col items-start gap-6 rounded-xl p-6 md:flex-row md:items-center md:justify-between md:p-8"
         >
           <div>
-            <h2 className="text-lg font-semibold text-white md:text-xl">
+            <h2 className={researchSubsectionTitle}>
               See it on DigitalOcean
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#999999] md:text-base">

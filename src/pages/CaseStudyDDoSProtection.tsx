@@ -18,6 +18,7 @@ import { PEER_FEEDBACK_HEARTS } from "../data/peerFeedbackHearts";
 import { PAW_PATH_D } from "../lib/pawPath";
 import { csTooltipDoInline } from "../lib/portfolioTooltip";
 import { cn } from "../lib/utils";
+import { researchSubsectionTitle } from "./caseStudyTypography";
 
 const base = import.meta.env.BASE_URL;
 const bobCarouselSlides = [
@@ -826,7 +827,7 @@ export function CaseStudyDDoSProtection() {
             </div>
           </dl>
           <div className="mt-8 border-t border-slate-600/50 pt-8">
-            <h3 className="text-lg font-semibold text-white">
+            <h3 className={researchSubsectionTitle}>
               Cross-Functional Collaboration &amp; Alignment
             </h3>
             <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
@@ -860,7 +861,7 @@ export function CaseStudyDDoSProtection() {
           <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-start">
             <div className="space-y-8">
               <div>
-                <h3 className="text-lg font-semibold text-white">What is DDoS Protection?</h3>
+                <h3 className={researchSubsectionTitle}>What is DDoS Protection?</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   DDoS Protection safeguards resources, infrastructure, and networks from
                   distributed denial-of-service (DDoS) attacks. These attacks are a
@@ -869,7 +870,7 @@ export function CaseStudyDDoSProtection() {
                 </p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className={researchSubsectionTitle}>
                   Why do people need protection from DDoS Attacks?
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
@@ -886,7 +887,7 @@ export function CaseStudyDDoSProtection() {
             </div>
             <div className="space-y-8">
               <div>
-                <h3 className="text-lg font-semibold text-white">Competitive Analysis</h3>
+                <h3 className={researchSubsectionTitle}>Competitive Analysis</h3>
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
                   {[
                     {
@@ -937,7 +938,7 @@ export function CaseStudyDDoSProtection() {
               </div>
             </div>
             <div className="md:col-span-2">
-              <h3 className="text-lg font-semibold text-white">Research</h3>
+              <h3 className={researchSubsectionTitle}>Research</h3>
               <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                 To kick off DDoS Protection and start to understand its users, I reviewed
                 153 lines of user survey feedback regarding DDoS attacks and created 2
@@ -1523,7 +1524,7 @@ export function CaseStudyDDoSProtection() {
             </p>
           </div>
 
-          <h3 className="mt-10 text-lg font-semibold text-white">
+          <h3 className={`mt-10 ${researchSubsectionTitle}`}>
             Conversations with users
           </h3>
           <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
@@ -1557,7 +1558,7 @@ export function CaseStudyDDoSProtection() {
             </li>
           </ol>
 
-          <h3 className="mt-10 text-lg font-semibold text-white">Surveys</h3>
+          <h3 className={`mt-10 ${researchSubsectionTitle}`}>Surveys</h3>
           <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
             Several surveys were sent during the Beta. I crafted 2 segmented surveys to
             send users during their Beta time. The first survey I sent contained questions

@@ -12,6 +12,7 @@ import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox"
 import GradientText from "../components/GradientText";
 import { LaunchImpactPartyPopper } from "../components/ResultsSectionBadge";
 import { PEER_FEEDBACK_HEARTS } from "../data/peerFeedbackHearts";
+import { researchSubsectionTitle } from "./caseStudyTypography";
 
 const base = import.meta.env.BASE_URL;
 
@@ -452,7 +453,7 @@ export function CaseStudyKafka() {
           <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-start">
             <div className="space-y-8">
               <div>
-                <h3 className="text-lg font-semibold text-white">What is Kafka?</h3>
+                <h3 className={researchSubsectionTitle}>What is Kafka?</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   Apache Kafka is a distributed event triggers and streaming platform used
                   to handle large amounts of real-time data that is used by more than 80%
@@ -460,7 +461,7 @@ export function CaseStudyKafka() {
                 </p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Why use Managed Kafka?</h3>
+                <h3 className={researchSubsectionTitle}>Why use Managed Kafka?</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   Self-managed Kafka has a high operational overhead and comes with risks
                   including potential customer data loss if misconfigured. Using a managed
@@ -469,7 +470,7 @@ export function CaseStudyKafka() {
                 </p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Research approach</h3>
+                <h3 className={researchSubsectionTitle}>Research approach</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   As always, competitors are researched to evaluate how their managed Kafka
                   solutions are presented to their users and how the complexity is broken down.
@@ -491,7 +492,7 @@ export function CaseStudyKafka() {
             </div>
             <div className="space-y-8">
               <div>
-                <h3 className="text-lg font-semibold text-white">Research findings</h3>
+                <h3 className={researchSubsectionTitle}>Research findings</h3>
                 <ul className="mt-4 grid gap-y-3 text-base leading-relaxed text-[#999999] marker:text-[#00aeef] md:text-lg">
                   <li className="list-disc list-inside">
                     Average 4/5 rating knowledge of streaming technologies. Users are generally knowledgeable
@@ -508,7 +509,7 @@ export function CaseStudyKafka() {
                 </ul>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Beta feedback</h3>
+                <h3 className={researchSubsectionTitle}>Beta feedback</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   While the UI or experience wasn&apos;t brought up by Beta users (I consider
                   that a good thing), Beta users requested 2 graphs be added into Insights,

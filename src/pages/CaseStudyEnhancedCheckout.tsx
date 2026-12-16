@@ -10,6 +10,10 @@ import { Bubbles } from "../components/Bubbles";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
 import GradientText from "../components/GradientText";
 import { LaunchImpactPartyPopper } from "../components/ResultsSectionBadge";
+import {
+  experienceSubsectionTitle,
+  researchSubsectionTitle,
+} from "./caseStudyTypography";
 
 const base = import.meta.env.BASE_URL;
 
@@ -315,7 +319,7 @@ export function CaseStudyEnhancedCheckout() {
           className="case-study-card case-study-card--no-left-accent mt-10 flex flex-col items-start gap-6 rounded-xl p-6 md:flex-row md:items-center md:justify-between md:p-8"
         >
           <div>
-            <h2 className="text-lg font-semibold text-white md:text-xl">
+            <h2 className={researchSubsectionTitle}>
               View Desktop Prototype
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#999999] md:text-base">
@@ -426,14 +430,14 @@ export function CaseStudyEnhancedCheckout() {
           <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-start">
             <div className="space-y-8">
               <div>
-                <h3 className="text-lg font-semibold text-white">Baymard UX Audit</h3>
+                <h3 className={researchSubsectionTitle}>Baymard UX Audit</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   We had a Baymard UX Audit completed on one of our client&apos;s sites
                   and reviewed the data and recommendations provided back to us.
                 </p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Baymard Premium</h3>
+                <h3 className={researchSubsectionTitle}>Baymard Premium</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   I utilized the vast library of Baymard Premium to access 49,000+ of
                   eCommerce user research in order to make better design and UX decisions.
@@ -442,7 +446,7 @@ export function CaseStudyEnhancedCheckout() {
             </div>
             <div className="space-y-8">
               <div>
-                <h3 className="text-lg font-semibold text-white">Competitive Analysis</h3>
+                <h3 className={researchSubsectionTitle}>Competitive Analysis</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   Additionally, I completed Competitive Analysis by scrutinizing various
                   top checkouts of both eCommerce individual retailers (e.g. Best Buy,
@@ -452,7 +456,7 @@ export function CaseStudyEnhancedCheckout() {
                 </p>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-white">Usability</h3>
+                <h3 className={researchSubsectionTitle}>Usability</h3>
                 <p className="mt-3 text-base leading-relaxed text-[#999999] md:text-lg">
                   Many usability decisions were made based on Baymard&apos;s user research
                   in combination with the Competitive Analysis and overall personal
@@ -558,9 +562,9 @@ export function CaseStudyEnhancedCheckout() {
           className="mt-16"
           aria-label="Desktop high-fidelity mockups, B2B SaaS client-side"
         >
-          <h3 className="text-lg font-semibold text-white md:text-xl">
-            B2B SaaS client-side{" "}
-                      </h3>
+          <h3 className={experienceSubsectionTitle}>
+            B2B SaaS client-side
+          </h3>
           <div className="mt-6">
             <LightboxImageButton
               src={`${base}estoris_full.png`}
