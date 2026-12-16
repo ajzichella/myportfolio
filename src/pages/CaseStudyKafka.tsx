@@ -257,11 +257,23 @@ export function CaseStudyKafka() {
           </p>
         </motion.header>
 
-        <div className="relative z-0 mt-12 grid gap-6 overflow-visible lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-stretch">
+        <div className="relative z-0 mt-12 flex min-h-0 w-full min-w-0 flex-col gap-16 overflow-visible">
           <motion.div
             {...fadeUpGlass}
             transition={{ duration: 0.4, delay: 0.06 }}
-            className="relative z-[2] grid content-start gap-6"
+            className="relative z-[2] w-full min-w-0"
+          >
+            <div className="relative aspect-[64/41] w-full min-w-0 overflow-hidden rounded-xl bg-slate-950">
+              <LoopVideoCardVisual
+                slug="kafka"
+                className="absolute inset-0 h-full w-full rounded-none bg-slate-950"
+              />
+            </div>
+          </motion.div>
+          <motion.div
+            {...fadeUpGlass}
+            transition={{ duration: 0.4, delay: 0.08 }}
+            className="relative z-[2] grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5"
           >
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Problem</p>
@@ -290,26 +302,6 @@ export function CaseStudyKafka() {
                 breaks down Kafka&apos;s complex &ldquo;Topics&rdquo;.
               </p>
             </div>
-          </motion.div>
-          <motion.div
-            {...fadeUpGlass}
-            transition={{ duration: 0.4, delay: 0.08 }}
-            className="relative min-w-0 overflow-visible lg:h-full"
-          >
-            <div
-              className="pointer-events-none absolute left-[-3%] right-[-12%] top-[-7%] bottom-[-7%] z-0 origin-[56%_38%] scale-[1.02] translate-x-[5%] -translate-y-[3%] blur-2xl lg:left-[-2%] lg:right-[-13%] lg:top-[-9%] lg:bottom-[-9%] lg:translate-x-[6%] lg:-translate-y-[4%]"
-              aria-hidden
-            >
-              <div className="absolute inset-0 rounded-[40%] bg-gradient-to-br from-[#00aeef]/35 via-violet-600/25 to-[#5227FF]/30 opacity-95" />
-            </div>
-            <Bubbles className="inset-y-[-10%] left-[-20%] right-[-4%] z-[1]" />
-            <LightboxImageButton
-              src={`${base}kafka-overview.png`}
-              alt="Kafka cluster overview showing Topics and Users tables"
-              wrapperClassName="relative z-[2] h-full w-full rounded-lg"
-              className="h-full w-full rounded-lg object-cover object-top drop-shadow-xl"
-              onOpen={setImageLightbox}
-            />
           </motion.div>
         </div>
 
