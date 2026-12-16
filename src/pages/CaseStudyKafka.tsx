@@ -7,7 +7,7 @@ import Heart from "lucide-react/icons/heart";
 import List from "lucide-react/icons/list";
 import X from "lucide-react/icons/x";
 import { FixedBlobBackdrop } from "../components/BlobBackground";
-import { Bubbles } from "../components/Bubbles";
+import { LoopVideoCardVisual } from "../components/case-study-visuals/LoopVideoCardVisual";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
 import GradientText from "../components/GradientText";
 import { LaunchImpactPartyPopper } from "../components/ResultsSectionBadge";
