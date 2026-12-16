@@ -394,7 +394,7 @@ export function CaseStudyCustomRoles() {
           </p>
         </motion.header>
 
-        <div className="relative z-0 mt-12 flex min-h-0 w-full min-w-0 flex-col gap-6 overflow-visible">
+        <div className="relative z-0 mt-12 flex min-h-0 w-full min-w-0 flex-col gap-16 overflow-visible">
           <motion.div
             {...fadeUpGlass}
             transition={{ duration: 0.4, delay: 0.06 }}
