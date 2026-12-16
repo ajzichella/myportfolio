@@ -400,10 +400,11 @@ export function CaseStudyCustomRoles() {
             transition={{ duration: 0.4, delay: 0.06 }}
             className="relative z-[2] w-full min-w-0"
           >
-            <div className="w-full min-w-0 overflow-hidden rounded-xl border border-slate-600/50 bg-white ring-1 ring-inset ring-white/5">
-              <div className="relative aspect-[64/41] w-full min-w-0">
-                <LoopVideoCardVisual slug="custom-roles" className="absolute inset-0 h-full w-full rounded-none" />
-              </div>
+            <div className="relative aspect-[64/41] w-full min-w-0 overflow-hidden rounded-xl bg-slate-950">
+              <LoopVideoCardVisual
+                slug="custom-roles"
+                className="absolute inset-0 h-full w-full rounded-none bg-slate-950"
+              />
             </div>
           </motion.div>
           <motion.div
