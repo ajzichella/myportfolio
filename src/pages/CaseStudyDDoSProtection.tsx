@@ -9,7 +9,7 @@ import LockOpen from "lucide-react/icons/lock-open";
 import PawPrint from "lucide-react/icons/paw-print";
 import X from "lucide-react/icons/x";
 import { FixedBlobBackdrop } from "../components/BlobBackground";
-import { Bubbles } from "../components/Bubbles";
+import { LoopVideoCardVisual } from "../components/case-study-visuals/LoopVideoCardVisual";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
 import GradientText from "../components/GradientText";
 import BlurText from "../components/BlurText";
@@ -618,6 +618,15 @@ export function CaseStudyDDoSProtection() {
               DDoS Protection
             </GradientText>
           </h1>
+          <div className="mt-4 flex max-w-3xl items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 ring-1 ring-inset ring-amber-300/[0.08]">
+            <span className="mt-0.5 shrink-0 text-base leading-none" aria-hidden>
+              🤫
+            </span>
+            <p className="text-sm leading-relaxed text-amber-200/80">
+              <span className="font-semibold text-amber-300">Secret Menu Item</span> – Please
+              keep confidential
+            </p>
+          </div>
           <p className="mt-4 text-lg leading-relaxed text-[#999999]">
             Building an e2e simple &ldquo;set it and forget it&rdquo; experience for
             DigitalOcean users against DDoS Attacks so users are protected and informed
@@ -625,19 +634,24 @@ export function CaseStudyDDoSProtection() {
           </p>
         </motion.header>
 
-        <div className="relative z-0 mt-12 grid gap-6 overflow-visible lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-stretch">
+        <div className="relative z-0 mt-12 flex min-h-0 w-full min-w-0 flex-col gap-16 overflow-visible">
           <motion.div
             {...fadeUpGlass}
             transition={{ duration: 0.4, delay: 0.06 }}
-            className="relative z-[2] grid content-start gap-6"
+            className="relative z-[2] w-full min-w-0"
           >
-            <div className="flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 ring-1 ring-inset ring-amber-300/[0.08]">
-              <span className="mt-0.5 shrink-0 text-base leading-none" aria-hidden>🤫</span>
-              <p className="text-sm leading-relaxed text-amber-200/80">
-                <span className="font-semibold text-amber-300">Secret Menu Item</span>
-                {" "}– Please keep confidential
-              </p>
+            <div className="relative aspect-[64/41] w-full min-w-0 overflow-hidden rounded-xl bg-slate-950">
+              <LoopVideoCardVisual
+                slug="ddos-protection"
+                className="absolute inset-0 h-full w-full rounded-none bg-slate-950"
+              />
             </div>
+          </motion.div>
+          <motion.div
+            {...fadeUpGlass}
+            transition={{ duration: 0.4, delay: 0.08 }}
+            className="relative z-[2] grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5"
+          >
             <div className="case-study-card case-study-card--no-left-accent rounded-xl p-5">
               <p className={labelClass}>Problem</p>
               <p className="mt-3 text-sm leading-relaxed text-[#999999] md:text-base">
@@ -665,26 +679,6 @@ export function CaseStudyDDoSProtection() {
                 infrastructure&apos;s health.
               </p>
             </div>
-          </motion.div>
-          <motion.div
-            {...fadeUpGlass}
-            transition={{ duration: 0.4, delay: 0.08 }}
-            className="relative min-w-0 overflow-visible lg:h-full"
-          >
-            <div
-              className="pointer-events-none absolute left-[-3%] right-[-12%] top-[-7%] bottom-[-7%] z-0 origin-[56%_38%] scale-[1.02] translate-x-[5%] -translate-y-[3%] blur-2xl lg:left-[-2%] lg:right-[-13%] lg:top-[-9%] lg:bottom-[-9%] lg:translate-x-[6%] lg:-translate-y-[4%]"
-              aria-hidden
-            >
-              <div className="absolute inset-0 rounded-[40%] bg-gradient-to-br from-[#00aeef]/35 via-violet-600/25 to-[#5227FF]/30 opacity-95" />
-            </div>
-            <Bubbles className="inset-y-[-10%] left-[-20%] right-[-4%] z-[1]" />
-            <LightboxImageButton
-              src={`${base}ddos1.png`}
-              alt="DDoS Protection networking dashboard with Back Online notification card showing shrimp illustration and recovery message"
-              wrapperClassName="relative z-[2] h-full w-full rounded-lg"
-              className="h-full w-full rounded-lg object-contain object-top drop-shadow-xl"
-              onOpen={setImageLightbox}
-            />
           </motion.div>
         </div>
 
