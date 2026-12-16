@@ -43,8 +43,11 @@ const linkClass =
 const sectionTitle =
   "text-xl font-bold tracking-tight text-white md:text-2xl";
 
-/** 24px subsection heads (Research, Experience blocks, etc.) */
-const subsectionTitle = "text-2xl font-semibold tracking-tight text-white";
+/** 24px heads under Experience & communication */
+const experienceSubsectionTitle = "text-2xl font-semibold tracking-tight text-white";
+
+/** 20px at md+; matches the “See it on DigitalOcean” card title */
+const researchSubsectionTitle = "text-lg font-semibold text-white md:text-xl";
 
 const labelClass = "text-xs font-semibold uppercase tracking-wide text-accent-readable";
 
@@ -557,7 +560,7 @@ export function CaseStudyCustomRoles() {
           <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-start">
             <div className="space-y-8">
               <div>
-                <h3 className={subsectionTitle}>
+                <h3 className={researchSubsectionTitle}>
                   What people told us
                 </h3>
                 <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -572,7 +575,7 @@ export function CaseStudyCustomRoles() {
               </div>
 
               <div>
-                <h3 className={subsectionTitle}>
+                <h3 className={researchSubsectionTitle}>
                   Usability focus
                 </h3>
                 <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -588,7 +591,7 @@ export function CaseStudyCustomRoles() {
             <div>
               <h3
                 id="cr-research-findings-heading"
-                className={subsectionTitle}
+                className={researchSubsectionTitle}
               >
                 Research findings
               </h3>
@@ -740,7 +743,7 @@ export function CaseStudyCustomRoles() {
             className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.45fr)] lg:items-start"
           >
             <div className="min-w-0">
-              <h3 id="cr-create-flow-heading" className={subsectionTitle}>
+              <h3 id="cr-create-flow-heading" className={experienceSubsectionTitle}>
                 Creating a custom role
               </h3>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -794,7 +797,7 @@ roles they may have already created to jump start the selection process if the u
               </figure>
             </div>
             <div className="relative z-0 min-w-0">
-              <h3 id="cr-required-permissions-heading" className={subsectionTitle}>
+              <h3 id="cr-required-permissions-heading" className={experienceSubsectionTitle}>
                 Required permissions
               </h3>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -815,7 +818,7 @@ roles they may have already created to jump start the selection process if the u
             className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.45fr)] lg:items-start"
           >
             <div className="relative z-0 min-w-0">
-              <h3 id="cr-related-permissions-heading" className={subsectionTitle}>
+              <h3 id="cr-related-permissions-heading" className={experienceSubsectionTitle}>
                 Related permissions
               </h3>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -863,7 +866,7 @@ roles they may have already created to jump start the selection process if the u
               </figcaption>
             </figure>
             <div className="relative z-0 min-w-0">
-              <h3 id="cr-assign-during-heading" className={subsectionTitle}>
+              <h3 id="cr-assign-during-heading" className={experienceSubsectionTitle}>
                 Assign during creation
               </h3>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
@@ -907,7 +910,7 @@ roles they may have already created to jump start the selection process if the u
             className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.45fr)] lg:items-start"
           >
             <div className="relative z-0 min-w-0">
-              <h3 id="cr-overview-after-create-heading" className={subsectionTitle}>
+              <h3 id="cr-overview-after-create-heading" className={experienceSubsectionTitle}>
                 Overview after creation
               </h3>
               <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#999999] md:text-lg">
