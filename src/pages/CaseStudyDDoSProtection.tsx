@@ -618,7 +618,7 @@ export function CaseStudyDDoSProtection() {
               DDoS Protection
             </GradientText>
           </h1>
-          <div className="mt-4 flex max-w-3xl items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 ring-1 ring-inset ring-amber-300/[0.08]">
+          <div className="mt-4 flex w-fit max-w-full items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 ring-1 ring-inset ring-amber-300/[0.08]">
             <span className="mt-0.5 shrink-0 text-base leading-none" aria-hidden>
               🤫
             </span>
