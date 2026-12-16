@@ -398,8 +398,8 @@ export function CaseStudyKafka() {
             onOpen={setImageLightbox}
           />
           <LightboxImageButton
-            src={`${base}kafka-tables.png`}
-            alt="Post-creation view showing both Topics and Users tables"
+            src={`${base}kafka-overview.png`}
+            alt="Kafka cluster overview showing Topics and Users tables"
             wrapperClassName="w-full"
             className="h-auto max-h-[min(920px,88vh)] w-full rounded-lg object-contain"
             onOpen={setImageLightbox}
