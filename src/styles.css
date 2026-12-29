@@ -438,6 +438,95 @@ a {
   }
 }
 
+/* Case study emphasis — warm Chester panel (not .case-study-card glass). */
+.case-study-emphasis__shell {
+  border-radius: 1rem;
+  border: 2px solid rgb(255 159 64 / 0.62);
+  background: linear-gradient(
+    118deg,
+    rgb(127 29 29 / 0.55) 0%,
+    rgb(67 20 7 / 0.92) 22%,
+    rgb(3 7 18) 52%,
+    rgb(2 6 23) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgb(255 214 153 / 0.14),
+    0 0 44px -10px rgb(255 159 64 / 0.55),
+    0 0 72px -28px rgb(234 88 12 / 0.45),
+    0 0 48px -30px rgb(0 174 239 / 0.2),
+    inset 0 1px 0 rgb(255 214 153 / 0.22),
+    inset 0 -1px 0 rgb(0 0 0 / 0.45);
+}
+
+.case-study-emphasis__ember-sweep {
+  background:
+    radial-gradient(
+      ellipse 85% 120% at 8% 42%,
+      rgb(255 159 64 / 0.38) 0%,
+      rgb(234 88 12 / 0.12) 42%,
+      transparent 68%
+    ),
+  repeating-linear-gradient(
+    -12deg,
+    rgb(255 255 255 / 0.03) 0 1px,
+    transparent 1px 14px
+  );
+  opacity: 0.9;
+}
+
+.case-study-emphasis__cat-glow {
+  background: radial-gradient(
+    circle,
+    rgb(255 159 64 / 0.55) 0%,
+    rgb(251 146 60 / 0.22) 42%,
+    transparent 72%
+  );
+  filter: blur(6px);
+}
+
+.case-study-emphasis__cat-hero {
+  filter: drop-shadow(0 0 14px rgb(255 159 64 / 0.65))
+    drop-shadow(0 6px 16px rgb(0 0 0 / 0.55));
+}
+
+.case-study-emphasis__cat-track {
+  position: relative;
+  z-index: 2;
+  height: 2rem;
+  overflow: hidden;
+  border-top: 1px dashed rgb(255 159 64 / 0.35);
+  background: linear-gradient(
+    180deg,
+    rgb(255 159 64 / 0.08) 0%,
+    rgb(15 23 42 / 0.35) 100%
+  );
+}
+
+@keyframes case-study-emphasis-cat-walk {
+  from {
+    left: -1.75rem;
+  }
+  to {
+    left: calc(100% - 1.75rem);
+  }
+}
+
+.case-study-emphasis__cat-walker {
+  position: absolute;
+  bottom: 0.2rem;
+  left: -1.75rem;
+  opacity: 0.92;
+  animation: case-study-emphasis-cat-walk 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-emphasis__cat-walker {
+    animation: none;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes card-blob-float {
   0%, 100% { transform: translate(-50%, -50%) scale(1); }
   25% { transform: translate(calc(-50% + 25px), calc(-50% - 20px)) scale(1.1); }

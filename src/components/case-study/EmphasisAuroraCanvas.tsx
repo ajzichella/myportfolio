@@ -28,13 +28,19 @@ void main() {
   float blend = 0.5 + 0.5 * w1;
   float glow = 0.55 + 0.45 * w2;
 
-  vec3 cyan = vec3(0.0, 0.68, 0.94);
-  vec3 violet = vec3(0.25, 0.08, 0.72);
-  vec3 deep = vec3(0.02, 0.05, 0.12);
-  vec3 col = mix(deep, mix(cyan, violet, blend), 0.35 + 0.25 * glow);
+  vec3 ember = vec3(0.95, 0.38, 0.04);
+  vec3 chester = vec3(1.0, 0.62, 0.25);
+  vec3 peach = vec3(1.0, 0.84, 0.6);
+  vec3 cyan = vec3(0.0, 0.72, 0.94);
+  vec3 deep = vec3(0.04, 0.02, 0.01);
 
-  float vignette = 1.0 - 0.35 * length(p);
-  float alpha = (0.22 + 0.12 * glow) * clamp(vignette, 0.4, 1.0);
+  float warmBias = smoothstep(0.15, 0.92, 1.0 - uv.x);
+  vec3 warm = mix(ember, mix(chester, peach, blend), 0.55 + 0.45 * glow);
+  vec3 coolAccent = cyan * (0.12 + 0.1 * (1.0 - warmBias));
+  vec3 col = mix(deep, warm + coolAccent, 0.42 + 0.38 * warmBias);
+
+  float vignette = 1.0 - 0.28 * length(p);
+  float alpha = (0.18 + 0.22 * warmBias + 0.1 * glow) * clamp(vignette, 0.35, 1.0);
   gl_FragColor = vec4(col, alpha);
 }
 `;
