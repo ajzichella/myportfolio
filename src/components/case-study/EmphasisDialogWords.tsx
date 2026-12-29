@@ -19,11 +19,13 @@ function dialogTextFromChildren(children: ReactNode): string {
 export function EmphasisDialogWords({
   children,
   className,
+  variant = "default",
   onRevealStart,
   onRevealComplete,
 }: {
   children: ReactNode;
   className?: string;
+  variant?: "default" | "rpg";
   onRevealStart?: () => void;
   onRevealComplete?: () => void;
 }) {
@@ -50,6 +52,8 @@ export function EmphasisDialogWords({
 
   if (!text) return null;
 
+  const rpg = variant === "rpg";
+
   return (
     <div ref={hostRef}>
       <BlurText
@@ -57,11 +61,15 @@ export function EmphasisDialogWords({
         className={className}
         animateBy="words"
         direction="bottom"
-        delay={55}
-        stepDuration={0.14}
+        delay={rpg ? 48 : 55}
+        stepDuration={rpg ? 0.1 : 0.14}
         threshold={0.2}
-        animationFrom={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-        animationTo={[{ opacity: 1, y: 0, filter: "blur(0px)" }]}
+        animationFrom={
+          rpg ? { opacity: 0, y: 5 } : { opacity: 0, y: 8, filter: "blur(4px)" }
+        }
+        animationTo={
+          rpg ? [{ opacity: 1, y: 0 }] : [{ opacity: 1, y: 0, filter: "blur(0px)" }]
+        }
         onAnimationComplete={onRevealComplete}
       />
     </div>

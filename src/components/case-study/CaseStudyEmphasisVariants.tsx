@@ -37,18 +37,16 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
         if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
       }}
     >
-      <div className="emphasis-chester-pop__ambient pointer-events-none absolute inset-0" aria-hidden />
-      <div
-        className="emphasis-chester-pop__dialog"
-        role="group"
-        aria-label={eyebrow}
-      >
-        <div className="emphasis-chester-pop__nameplate">
-          <p className="emphasis-chester-pop__eyebrow">{eyebrow}</p>
+      <div className="emphasis-chester-pop__strip" role="group" aria-label={eyebrow}>
+        <div className="emphasis-chester-pop__horizon" aria-hidden>
+          <span className="emphasis-chester-pop__cloud emphasis-chester-pop__cloud--a" />
+          <span className="emphasis-chester-pop__cloud emphasis-chester-pop__cloud--b" />
         </div>
-        <div className="emphasis-chester-pop__frame">
-          <div className="emphasis-chester-pop__portrait" aria-label="Chester">
-            <div className="emphasis-chester-pop__cat-anchor">
+        <div className="emphasis-chester-pop__grass" aria-hidden />
+        <div className="emphasis-chester-pop__row">
+          <div className="emphasis-chester-pop__speaker">
+            <p className="emphasis-chester-pop__name-tag">{eyebrow}</p>
+            <div className="emphasis-chester-pop__portrait-ring" aria-label="Chester">
               <motion.img
                 src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
                 alt=""
@@ -67,9 +65,10 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
               />
             </div>
           </div>
-          <div className="emphasis-chester-pop__dialog-body">
+          <div className="emphasis-chester-pop__text-panel">
             <EmphasisDialogWords
               className="emphasis-chester-pop__quote"
+              variant="rpg"
               onRevealStart={handleRevealStart}
               onRevealComplete={handleRevealComplete}
             >
@@ -79,7 +78,7 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
               className={`emphasis-chester-pop__advance${textRevealing ? " emphasis-chester-pop__advance--hidden" : ""}`}
               aria-hidden
             >
-              *
+              ▼
             </span>
           </div>
         </div>
