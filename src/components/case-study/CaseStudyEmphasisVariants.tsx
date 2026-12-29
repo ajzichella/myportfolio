@@ -37,38 +37,31 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
         if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
       }}
     >
-      <div className="emphasis-chester-pop__strip" role="group" aria-label={eyebrow}>
-        <div className="emphasis-chester-pop__horizon" aria-hidden>
-          <span className="emphasis-chester-pop__cloud emphasis-chester-pop__cloud--a" />
-          <span className="emphasis-chester-pop__cloud emphasis-chester-pop__cloud--b" />
-        </div>
-        <div className="emphasis-chester-pop__grass" aria-hidden />
-        <div className="emphasis-chester-pop__row">
-          <div className="emphasis-chester-pop__speaker">
-            <p className="emphasis-chester-pop__name-tag">{eyebrow}</p>
-            <div className="emphasis-chester-pop__portrait-ring" aria-label="Chester">
-              <motion.img
-                src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
-                alt=""
-                width={99}
-                height={109}
-                decoding="async"
-                aria-hidden
-                className="emphasis-chester-pop__cat"
-                animate={
-                  isPopping
-                    ? { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] }
-                    : { scaleX: 1, scaleY: 1 }
-                }
-                transition={isPopping ? popTransition : { duration: 0.15 }}
-                style={{ transformOrigin: "50% 88%" }}
-              />
-            </div>
+      <div className="emphasis-chester-pop__layout">
+        <motion.img
+          src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
+          alt=""
+          width={99}
+          height={109}
+          decoding="async"
+          aria-hidden
+          className="emphasis-chester-pop__cat"
+          aria-label="Chester"
+          animate={
+            isPopping
+              ? { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] }
+              : { scaleX: 1, scaleY: 1 }
+          }
+          transition={isPopping ? popTransition : { duration: 0.15 }}
+          style={{ transformOrigin: "50% 88%" }}
+        />
+        <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
+          <div className="emphasis-chester-pop__nameplate">
+            <p className="emphasis-chester-pop__eyebrow">{eyebrow}</p>
           </div>
-          <div className="emphasis-chester-pop__text-panel">
+          <div className="emphasis-chester-pop__dialog-body">
             <EmphasisDialogWords
               className="emphasis-chester-pop__quote"
-              variant="rpg"
               onRevealStart={handleRevealStart}
               onRevealComplete={handleRevealComplete}
             >
