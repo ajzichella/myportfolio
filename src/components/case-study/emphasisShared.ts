@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 export const EMPHASIS_CAT_SRC = `${import.meta.env.BASE_URL}ddos-orange-cat-trot.gif`;
 export const CHESTER_POP_SRC = `${import.meta.env.BASE_URL}chester-pop.gif`;
+export const CHESTER_POP_STILL_SRC = `${import.meta.env.BASE_URL}chester-pop-still.png`;
 
 export const emphasisFadeUp = {
   initial: { opacity: 0, y: 20 },

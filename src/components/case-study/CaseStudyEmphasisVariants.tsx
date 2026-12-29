@@ -1,43 +1,63 @@
+import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { chesterOrange } from "../../lib/brandGradient";
 import type { EmphasisVariantBodyProps } from "./emphasisShared";
-import { CHESTER_POP_SRC, EMPHASIS_CAT_SRC } from "./emphasisShared";
+import {
+  CHESTER_POP_SRC,
+  CHESTER_POP_STILL_SRC,
+  EMPHASIS_CAT_SRC,
+} from "./emphasisShared";
 import { EmphasisDialogWords } from "./EmphasisDialogWords";
 
 const CHESTER_POP_CYCLE_SEC = 0.34;
 
 export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBodyProps) {
   const reduceMotion = useReducedMotion();
+  const [textRevealing, setTextRevealing] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
-  const popTransition = reduceMotion
-    ? undefined
-    : {
-        duration: CHESTER_POP_CYCLE_SEC,
-        repeat: Infinity,
-        ease: "steps(2)" as const,
-      };
+  const isPopping = !reduceMotion && (textRevealing || hovered);
+
+  const popTransition = {
+    duration: CHESTER_POP_CYCLE_SEC,
+    repeat: Infinity,
+    ease: "steps(2)" as const,
+  };
+
+  const handleRevealStart = useCallback(() => setTextRevealing(true), []);
+  const handleRevealComplete = useCallback(() => setTextRevealing(false), []);
 
   return (
-    <div className="emphasis-chester-pop relative">
+    <div
+      className="emphasis-chester-pop relative"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setHovered(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
+      }}
+    >
       <div className="emphasis-chester-pop__halftone pointer-events-none absolute inset-0 rounded-2xl" aria-hidden />
       <div className="emphasis-chester-pop__layout">
         <section className="emphasis-chester-pop__cat-stage" aria-label="Chester">
-          <motion.img
-            src={CHESTER_POP_SRC}
-            alt=""
-            width={99}
-            height={109}
-            decoding="async"
-            aria-hidden
-            className="emphasis-chester-pop__cat"
+          <motion.div
+            className="emphasis-chester-pop__cat-slot"
             animate={
-              reduceMotion
-                ? undefined
-                : { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] }
+              isPopping ? { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] } : { scaleX: 1, scaleY: 1 }
             }
-            transition={popTransition}
+            transition={isPopping ? popTransition : { duration: 0.15 }}
             style={{ transformOrigin: "50% 82%" }}
-          />
+          >
+            <img
+              src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
+              alt=""
+              width={99}
+              height={109}
+              decoding="async"
+              aria-hidden
+              className="emphasis-chester-pop__cat"
+            />
+          </motion.div>
         </section>
 
         <div className="emphasis-chester-pop__speech">
@@ -45,16 +65,23 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
           <span className="emphasis-chester-pop__neck emphasis-chester-pop__neck--lip" aria-hidden />
           <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
             <div className="emphasis-chester-pop__nameplate">
-              <span className="emphasis-chester-pop__nameplate-tab" aria-hidden />
               <p className="emphasis-chester-pop__eyebrow">{eyebrow}</p>
             </div>
             <div className="emphasis-chester-pop__dialog-body">
-              <EmphasisDialogWords className="emphasis-chester-pop__quote">
+              <EmphasisDialogWords
+                className="emphasis-chester-pop__quote"
+                onRevealStart={handleRevealStart}
+                onRevealComplete={handleRevealComplete}
+              >
                 {children}
               </EmphasisDialogWords>
+              <span
+                className={`emphasis-chester-pop__advance${textRevealing ? " emphasis-chester-pop__advance--hidden" : ""}`}
+                aria-hidden
+              >
+                ▼
+              </span>
             </div>
-            <span className="emphasis-chester-pop__corner emphasis-chester-pop__corner--tl" aria-hidden />
-            <span className="emphasis-chester-pop__corner emphasis-chester-pop__corner--br" aria-hidden />
           </div>
         </div>
       </div>

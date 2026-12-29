@@ -1,4 +1,4 @@
-import { isValidElement, type ReactNode } from "react";
+import { isValidElement, useEffect, useRef, type ReactNode } from "react";
 import BlurText from "../BlurText";
 
 function dialogTextFromChildren(children: ReactNode): string {
@@ -19,24 +19,51 @@ function dialogTextFromChildren(children: ReactNode): string {
 export function EmphasisDialogWords({
   children,
   className,
+  onRevealStart,
+  onRevealComplete,
 }: {
   children: ReactNode;
   className?: string;
+  onRevealStart?: () => void;
+  onRevealComplete?: () => void;
 }) {
   const text = dialogTextFromChildren(children);
+  const startedRef = useRef(false);
+  const hostRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!onRevealStart || !hostRef.current) return;
+    const node = hostRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !startedRef.current) {
+          startedRef.current = true;
+          onRevealStart();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [onRevealStart, text]);
+
   if (!text) return null;
 
   return (
-    <BlurText
-      text={text}
-      className={className}
-      animateBy="words"
-      direction="bottom"
-      delay={55}
-      stepDuration={0.14}
-      threshold={0.2}
-      animationFrom={{ opacity: 0, y: 8, filter: "blur(4px)" }}
-      animationTo={[{ opacity: 1, y: 0, filter: "blur(0px)" }]}
-    />
+    <div ref={hostRef}>
+      <BlurText
+        text={text}
+        className={className}
+        animateBy="words"
+        direction="bottom"
+        delay={55}
+        stepDuration={0.14}
+        threshold={0.2}
+        animationFrom={{ opacity: 0, y: 8, filter: "blur(4px)" }}
+        animationTo={[{ opacity: 1, y: 0, filter: "blur(0px)" }]}
+        onAnimationComplete={onRevealComplete}
+      />
+    </div>
   );
 }
