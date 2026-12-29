@@ -11,10 +11,7 @@ import BlurText from "../components/BlurText";
 import { LoopVideoCardVisual } from "../components/case-study-visuals/LoopVideoCardVisual";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
 import GradientText from "../components/GradientText";
-import {
-  CASE_STUDY_EMPHASIS_VARIANTS,
-  CaseStudyEmphasis,
-} from "../components/case-study/CaseStudyEmphasis";
+import { CaseStudyEmphasis } from "../components/case-study/CaseStudyEmphasis";
 import { ResultsSection } from "../components/ResultsSection";
 import { PEER_FEEDBACK_HEARTS } from "../data/peerFeedbackHearts";
 import { PAW_PATH_D } from "../lib/pawPath";
@@ -657,24 +654,10 @@ export function CaseStudyPredefinedRoles() {
           </div>
         </motion.section>
 
-        <div className="mt-16 space-y-12" aria-label="Emphasis block style previews">
-          <p className="text-sm leading-relaxed text-slate-500">
-            Four emphasis styles to choose from — scroll and pick a favorite (cat ×2, no cat ×2).
-          </p>
-          {CASE_STUDY_EMPHASIS_VARIANTS.map((entry, i) => (
-            <CaseStudyEmphasis
-              key={entry.id}
-              variant={entry.id}
-              eyebrow="Roadmap advocacy"
-              previewLabel={`Variant ${i + 1}: ${entry.label}${entry.withCat ? " · orange cat" : ""}`}
-              className={i === 0 ? undefined : "mt-0"}
-            >
-              I fought to keep predefined roles on the RBAC roadmap—making the case to
-              stakeholders that shipping this slice first would prove value before custom roles
-              and conditions.
-            </CaseStudyEmphasis>
-          ))}
-        </div>
+        <CaseStudyEmphasis eyebrow="Roadmap advocacy" className="mt-16">
+          I fought to keep predefined roles on the RBAC roadmap—making the case to stakeholders
+          that shipping this slice first would prove value before custom roles and conditions.
+        </CaseStudyEmphasis>
 
         <motion.section
           {...fadeUp}

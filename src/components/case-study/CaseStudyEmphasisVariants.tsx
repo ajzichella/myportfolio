@@ -1,7 +1,71 @@
 import { motion, useReducedMotion } from "motion/react";
 import { chesterOrange } from "../../lib/brandGradient";
 import type { EmphasisVariantBodyProps } from "./emphasisShared";
-import { EMPHASIS_CAT_SRC } from "./emphasisShared";
+import { CHESTER_POP_SRC, EMPHASIS_CAT_SRC } from "./emphasisShared";
+
+const CHESTER_POP_CYCLE_SEC = 0.34;
+
+export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBodyProps) {
+  const reduceMotion = useReducedMotion();
+
+  const popSync = reduceMotion
+    ? undefined
+    : {
+        scale: [0.94, 1.04, 0.94] as [number, number, number],
+        originX: 0,
+        originY: 0.55,
+      };
+
+  const popTransition = reduceMotion
+    ? undefined
+    : {
+        duration: CHESTER_POP_CYCLE_SEC,
+        repeat: Infinity,
+        ease: "steps(2)" as const,
+      };
+
+  return (
+    <div className="emphasis-chester-pop relative">
+      <div className="emphasis-chester-pop__halftone pointer-events-none absolute inset-0 rounded-2xl" aria-hidden />
+      <div className="emphasis-chester-pop__layout">
+        <section className="emphasis-chester-pop__cat-stage" aria-label="Chester">
+          <motion.img
+            src={CHESTER_POP_SRC}
+            alt=""
+            width={99}
+            height={109}
+            decoding="async"
+            aria-hidden
+            className="emphasis-chester-pop__cat"
+            animate={
+              reduceMotion
+                ? undefined
+                : { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] }
+            }
+            transition={popTransition}
+            style={{ transformOrigin: "50% 82%" }}
+          />
+        </section>
+
+        <motion.div
+          className="emphasis-chester-pop__speech"
+          animate={popSync}
+          transition={popTransition}
+          style={{ transformOrigin: "0% 54%" }}
+        >
+          <span className="emphasis-chester-pop__neck" aria-hidden />
+          <span className="emphasis-chester-pop__neck emphasis-chester-pop__neck--lip" aria-hidden />
+          <div className="emphasis-chester-pop__note">
+            <span className="emphasis-chester-pop__tape" aria-hidden />
+            <p className="emphasis-chester-pop__eyebrow">{eyebrow}</p>
+            <p className="emphasis-chester-pop__quote">{children}</p>
+            <p className="emphasis-chester-pop__signoff">— AJ</p>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
 
 export function EmphasisComicBubble({ eyebrow, children }: EmphasisVariantBodyProps) {
   const reduceMotion = useReducedMotion();

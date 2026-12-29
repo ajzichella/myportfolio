@@ -7,13 +7,13 @@ import {
 } from "./emphasisShared";
 import {
   EmphasisCatPillar,
+  EmphasisChesterPopNote,
   EmphasisComicBubble,
   EmphasisSkewPlacard,
   EmphasisStickyNote,
 } from "./CaseStudyEmphasisVariants";
 
 export type { CaseStudyEmphasisVariant } from "./emphasisShared";
-export { CASE_STUDY_EMPHASIS_VARIANTS } from "./emphasisShared";
 
 export type CaseStudyEmphasisProps = {
   variant?: CaseStudyEmphasisVariant;
@@ -35,6 +35,8 @@ function EmphasisVariantSwitch({
   children: React.ReactNode;
 }) {
   switch (variant) {
+    case "chester-pop-note":
+      return <EmphasisChesterPopNote eyebrow={eyebrow}>{children}</EmphasisChesterPopNote>;
     case "comic-bubble":
       return <EmphasisComicBubble eyebrow={eyebrow}>{children}</EmphasisComicBubble>;
     case "cat-pillar":
@@ -47,7 +49,7 @@ function EmphasisVariantSwitch({
 }
 
 export function CaseStudyEmphasis({
-  variant = "comic-bubble",
+  variant = "chester-pop-note",
   eyebrow,
   children,
   className,
