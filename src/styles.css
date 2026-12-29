@@ -683,169 +683,110 @@ a {
   }
 }
 
-/* 5 — Chester pop mouth + sticky note speech (combo 1 + 4) */
+/* 5 — Chester in-box (Deltarune-style battle dialog) */
 .emphasis-chester-pop {
-  padding: 0.75rem 0.25rem 1rem;
+  position: relative;
+  padding: 0.85rem 0.15rem 0.35rem;
 }
 
 .emphasis-chester-pop__ambient {
-  background:
-    radial-gradient(ellipse 72% 58% at 12% 38%, rgb(0 174 239 / 0.14), transparent 62%),
-    radial-gradient(ellipse 48% 42% at 92% 78%, rgb(251 146 60 / 0.1), transparent 68%),
-    repeating-linear-gradient(
-      180deg,
-      rgb(255 255 255 / 0.018) 0 1px,
-      transparent 1px 5px
-    );
-  mask-image: radial-gradient(ellipse 92% 82% at 45% 48%, black 20%, transparent 78%);
-}
-
-.emphasis-chester-pop__layout {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-}
-
-.emphasis-chester-pop__cat-stage {
-  position: relative;
-  z-index: 3;
-  flex-shrink: 0;
-}
-
-.emphasis-chester-pop__cat {
-  display: block;
-  width: 6.25rem;
-  height: auto;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.55));
-}
-
-.emphasis-chester-pop__speech {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  min-width: 0;
-  margin-left: -0.5rem;
-  padding: 0 1.1rem 1.35rem 0;
-}
-
-.emphasis-chester-pop__cat-slot {
-  position: relative;
-  width: 6.25rem;
-}
-
-.emphasis-chester-pop__neck {
-  position: absolute;
-  left: -1.25rem;
-  top: 58%;
-  z-index: 1;
-  width: 1.45rem;
-  height: 1.15rem;
-  transform: translateY(-50%);
-  background: linear-gradient(180deg, #fff7ed 0%, #fdba74 100%);
-  clip-path: polygon(100% 18%, 0 50%, 100% 82%);
-  border-right: 1px solid rgb(154 52 18 / 0.2);
-}
-
-.emphasis-chester-pop__neck--lip {
-  left: -1.55rem;
-  width: 0.55rem;
-  height: 0.55rem;
-  clip-path: none;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 40% 35%, #fff 0%, #fecaca 55%, #fb923c 100%);
-  box-shadow: 0 0 0 2px #1c1917;
+  background: radial-gradient(
+    ellipse 88% 70% at 50% 45%,
+    rgb(255 255 255 / 0.04),
+    transparent 70%
+  );
 }
 
 .emphasis-chester-pop__dialog {
   position: relative;
   z-index: 1;
-  padding: 0;
-  border: 3px solid #1c1917;
-  background: transparent;
-  box-shadow: 0 16px 34px -14px rgb(0 0 0 / 0.7);
-  image-rendering: pixelated;
-}
-
-.emphasis-chester-pop__dialog::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border: 3px solid #0c4a6e;
-  background: linear-gradient(145deg, #0ea5e9 0%, #0369a1 48%, #1d4ed8 100%);
-  transform: translate(13px, 17px) rotate(1.15deg);
-  box-shadow: 2px 3px 0 rgb(12 74 110 / 0.55);
-  pointer-events: none;
+  overflow: visible;
+  border: 4px solid #000;
+  background: #fff;
+  box-shadow:
+    5px 5px 0 rgb(0 0 0 / 0.45),
+    0 18px 36px -16px rgb(0 0 0 / 0.75);
 }
 
 .emphasis-chester-pop__nameplate {
   position: relative;
-  margin: -1px -1px 0;
-  padding: 0.42rem 0.85rem 0.48rem;
-  border-bottom: 3px solid #1c1917;
-  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
-}
-
-.emphasis-chester-pop__nameplate::before,
-.emphasis-chester-pop__nameplate::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  width: 0;
-  height: 0;
-  border-style: solid;
-}
-
-.emphasis-chester-pop__nameplate::before {
-  left: 0;
-  border-width: 0.45rem 0.45rem 0 0;
-  border-color: #1c1917 transparent transparent transparent;
-}
-
-.emphasis-chester-pop__nameplate::after {
-  left: 0.42rem;
-  border-width: 0.35rem 0.35rem 0 0;
-  border-color: #ea580c transparent transparent transparent;
+  z-index: 2;
+  padding: 0.5rem 1rem 0.52rem 7.25rem;
+  border-bottom: 4px solid #000;
+  background: #fbbf24;
 }
 
 .emphasis-chester-pop__eyebrow {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #fff7ed;
-  text-shadow:
-    0 1px 0 #9a3412,
-    0 0 8px rgb(255 255 255 / 0.25);
+  color: #000;
+}
+
+.emphasis-chester-pop__frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  min-height: 7.25rem;
+  overflow: visible;
+  background: #fff;
+}
+
+.emphasis-chester-pop__portrait {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 6.35rem;
+  border-right: 4px solid #000;
+  background: linear-gradient(180deg, #e7e5e4 0%, #d6d3d1 100%);
+  overflow: visible;
+}
+
+.emphasis-chester-pop__cat-anchor {
+  position: absolute;
+  left: 50%;
+  bottom: -0.15rem;
+  z-index: 6;
+  width: 5.35rem;
+  transform: translate(-50%, -38%);
+}
+
+.emphasis-chester-pop__cat {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.35));
 }
 
 .emphasis-chester-pop__dialog-body {
   position: relative;
-  padding: 0.95rem 1.05rem 1.35rem;
-  background: linear-gradient(165deg, #fff7ed 0%, #ffedd5 50%, #fed7aa 100%);
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1.05rem 1.45rem;
+  background: #fff;
 }
 
 .emphasis-chester-pop__quote {
   display: block;
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.98rem;
   line-height: 1.55;
   font-weight: 700;
-  color: #431407;
+  color: #0a0a0a;
 }
 
 .emphasis-chester-pop__advance {
   position: absolute;
-  right: 0.65rem;
-  bottom: 0.4rem;
-  font-size: 0.65rem;
+  right: 0.75rem;
+  bottom: 0.45rem;
+  font-size: 1.15rem;
   line-height: 1;
-  color: #ea580c;
-  animation: emphasis-chester-pop-blink 0.9s steps(1, end) infinite;
+  font-weight: 800;
+  color: #000;
+  animation: emphasis-chester-pop-blink 0.85s steps(1, end) infinite;
 }
 
 .emphasis-chester-pop__advance--hidden {
@@ -860,65 +801,45 @@ a {
   }
   50%,
   100% {
-    opacity: 0.15;
+    opacity: 0.12;
   }
 }
 
 @media (min-width: 640px) {
-  .emphasis-chester-pop__cat-slot {
-    width: 6.75rem;
+  .emphasis-chester-pop__portrait {
+    flex-basis: 6.75rem;
   }
 
-  .emphasis-chester-pop__cat {
-    width: 6.75rem;
+  .emphasis-chester-pop__cat-anchor {
+    width: 5.65rem;
   }
 
   .emphasis-chester-pop__quote {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
+  }
+
+  .emphasis-chester-pop__nameplate {
+    padding-left: 7.65rem;
   }
 }
 
 @media (max-width: 639px) {
-  .emphasis-chester-pop__layout {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
+  .emphasis-chester-pop__nameplate {
+    padding-left: 6.65rem;
   }
 
-  .emphasis-chester-pop__cat-stage {
-    display: flex;
-    justify-content: center;
+  .emphasis-chester-pop__portrait {
+    flex-basis: 5.65rem;
   }
 
-  .emphasis-chester-pop__speech {
-    margin-left: 0;
-    margin-top: 0.15rem;
-    padding: 0 0.85rem 1.1rem 0;
-  }
-
-  .emphasis-chester-pop__dialog::before {
-    transform: translate(9px, 12px) rotate(0.85deg);
-  }
-
-  .emphasis-chester-pop__neck {
-    left: 50%;
-    top: -0.9rem;
-    width: 1.1rem;
-    height: 0.85rem;
-    transform: translateX(-50%);
-    clip-path: polygon(22% 100%, 78% 100%, 50% 0);
-  }
-
-  .emphasis-chester-pop__neck--lip {
-    left: 50%;
-    top: -1.15rem;
-    transform: translateX(-50%);
+  .emphasis-chester-pop__cat-anchor {
+    width: 4.85rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .emphasis-chester-pop__cat-slot {
-    transform: none !important;
+  .emphasis-chester-pop__cat-anchor {
+    transform: translate(-50%, -38%) !important;
   }
 
   .emphasis-chester-pop__advance {
