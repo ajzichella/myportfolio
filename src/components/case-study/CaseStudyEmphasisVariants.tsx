@@ -2,19 +2,12 @@ import { motion, useReducedMotion } from "motion/react";
 import { chesterOrange } from "../../lib/brandGradient";
 import type { EmphasisVariantBodyProps } from "./emphasisShared";
 import { CHESTER_POP_SRC, EMPHASIS_CAT_SRC } from "./emphasisShared";
+import { EmphasisDialogWords } from "./EmphasisDialogWords";
 
 const CHESTER_POP_CYCLE_SEC = 0.34;
 
 export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBodyProps) {
   const reduceMotion = useReducedMotion();
-
-  const popSync = reduceMotion
-    ? undefined
-    : {
-        scale: [0.94, 1.04, 0.94] as [number, number, number],
-        originX: 0,
-        originY: 0.55,
-      };
 
   const popTransition = reduceMotion
     ? undefined
@@ -47,21 +40,23 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
           />
         </section>
 
-        <motion.div
-          className="emphasis-chester-pop__speech"
-          animate={popSync}
-          transition={popTransition}
-          style={{ transformOrigin: "0% 54%" }}
-        >
+        <div className="emphasis-chester-pop__speech">
           <span className="emphasis-chester-pop__neck" aria-hidden />
           <span className="emphasis-chester-pop__neck emphasis-chester-pop__neck--lip" aria-hidden />
-          <div className="emphasis-chester-pop__note">
-            <span className="emphasis-chester-pop__tape" aria-hidden />
-            <p className="emphasis-chester-pop__eyebrow">{eyebrow}</p>
-            <p className="emphasis-chester-pop__quote">{children}</p>
-            <p className="emphasis-chester-pop__signoff">— AJ</p>
+          <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
+            <div className="emphasis-chester-pop__nameplate">
+              <span className="emphasis-chester-pop__nameplate-tab" aria-hidden />
+              <p className="emphasis-chester-pop__eyebrow">{eyebrow}</p>
+            </div>
+            <div className="emphasis-chester-pop__dialog-body">
+              <EmphasisDialogWords className="emphasis-chester-pop__quote">
+                {children}
+              </EmphasisDialogWords>
+            </div>
+            <span className="emphasis-chester-pop__corner emphasis-chester-pop__corner--tl" aria-hidden />
+            <span className="emphasis-chester-pop__corner emphasis-chester-pop__corner--br" aria-hidden />
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   );
