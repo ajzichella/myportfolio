@@ -688,15 +688,16 @@ a {
   padding: 0.75rem 0.25rem 1rem;
 }
 
-.emphasis-chester-pop__halftone {
-  background-color: rgb(255 159 64 / 0.05);
-  background-image: radial-gradient(
-    circle at center,
-    rgb(251 146 60 / 0.5) 1.15px,
-    transparent 1.2px
-  );
-  background-size: 8px 8px;
-  mask-image: radial-gradient(ellipse 95% 85% at 22% 48%, black 15%, transparent 72%);
+.emphasis-chester-pop__ambient {
+  background:
+    radial-gradient(ellipse 72% 58% at 12% 38%, rgb(0 174 239 / 0.14), transparent 62%),
+    radial-gradient(ellipse 48% 42% at 92% 78%, rgb(251 146 60 / 0.1), transparent 68%),
+    repeating-linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.018) 0 1px,
+      transparent 1px 5px
+    );
+  mask-image: radial-gradient(ellipse 92% 82% at 45% 48%, black 20%, transparent 78%);
 }
 
 .emphasis-chester-pop__layout {
@@ -726,6 +727,7 @@ a {
   flex: 1;
   min-width: 0;
   margin-left: -0.5rem;
+  padding: 0 1.1rem 1.35rem 0;
 }
 
 .emphasis-chester-pop__cat-slot {
@@ -758,14 +760,24 @@ a {
 
 .emphasis-chester-pop__dialog {
   position: relative;
+  z-index: 1;
   padding: 0;
   border: 3px solid #1c1917;
   background: transparent;
-  box-shadow:
-    4px 4px 0 #ea580c,
-    4px 4px 0 5px #1c1917,
-    0 14px 32px -12px rgb(0 0 0 / 0.65);
+  box-shadow: 0 16px 34px -14px rgb(0 0 0 / 0.7);
   image-rendering: pixelated;
+}
+
+.emphasis-chester-pop__dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 3px solid #0c4a6e;
+  background: linear-gradient(145deg, #0ea5e9 0%, #0369a1 48%, #1d4ed8 100%);
+  transform: translate(13px, 17px) rotate(1.15deg);
+  box-shadow: 2px 3px 0 rgb(12 74 110 / 0.55);
+  pointer-events: none;
 }
 
 .emphasis-chester-pop__nameplate {
@@ -881,6 +893,11 @@ a {
   .emphasis-chester-pop__speech {
     margin-left: 0;
     margin-top: 0.15rem;
+    padding: 0 0.85rem 1.1rem 0;
+  }
+
+  .emphasis-chester-pop__dialog::before {
+    transform: translate(9px, 12px) rotate(0.85deg);
   }
 
   .emphasis-chester-pop__neck {

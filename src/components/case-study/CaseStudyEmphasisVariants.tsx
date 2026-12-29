@@ -37,7 +37,7 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
         if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
       }}
     >
-      <div className="emphasis-chester-pop__halftone pointer-events-none absolute inset-0 rounded-2xl" aria-hidden />
+      <div className="emphasis-chester-pop__ambient pointer-events-none absolute inset-0 rounded-2xl" aria-hidden />
       <div className="emphasis-chester-pop__layout">
         <section className="emphasis-chester-pop__cat-stage" aria-label="Chester">
           <motion.div
