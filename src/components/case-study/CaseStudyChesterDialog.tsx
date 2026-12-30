@@ -1,4 +1,4 @@
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "../../lib/utils";
 import { CHESTER_POP_SRC, CHESTER_POP_STILL_SRC } from "./emphasisShared";
@@ -43,13 +43,43 @@ export function CaseStudyChesterDialog({
     setReplayKey((key) => key + 1);
   }, []);
 
+  const pointerStartRef = useRef({ x: 0, y: 0 });
+  const suppressReplayClickRef = useRef(false);
+
+  const handleDialogPointerDown = useCallback((e: React.PointerEvent) => {
+    suppressReplayClickRef.current = false;
+    pointerStartRef.current = { x: e.clientX, y: e.clientY };
+  }, []);
+
+  const handleDialogPointerUp = useCallback((e: React.PointerEvent) => {
+    const dx = Math.abs(e.clientX - pointerStartRef.current.x);
+    const dy = Math.abs(e.clientY - pointerStartRef.current.y);
+    if (dx > 4 || dy > 4) {
+      suppressReplayClickRef.current = true;
+      return;
+    }
+    const selection = window.getSelection();
+    if (selection?.toString()) {
+      suppressReplayClickRef.current = true;
+    }
+  }, []);
+
+  const handleDialogClick = useCallback(() => {
+    if (suppressReplayClickRef.current) return;
+    const selection = window.getSelection();
+    if (selection?.toString()) return;
+    handleDialogReplay();
+  }, [handleDialogReplay]);
+
   return (
     <div className={cn("emphasis-chester-pop relative", className)}>
       <div
         className="emphasis-chester-pop__dialog"
         role="group"
         aria-label={eyebrow}
-        onClick={handleDialogReplay}
+        onPointerDown={handleDialogPointerDown}
+        onPointerUp={handleDialogPointerUp}
+        onClick={handleDialogClick}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

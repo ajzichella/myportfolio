@@ -446,7 +446,7 @@ a {
 
 .emphasis-chester-pop__dialog {
   margin-top: 0.9rem;
-  cursor: pointer;
+  cursor: default;
   --emphasis-cat-width: 5.85rem;
   --emphasis-inset-x: 0.85rem;
   --emphasis-body-pad-l: 0.55rem;
@@ -531,6 +531,8 @@ a {
   flex: 1;
   min-width: 0;
   padding: 0.55rem 0 1.2rem var(--emphasis-inset-x);
+  cursor: text;
+  user-select: text;
 }
 
 .emphasis-chester-pop__quote {
@@ -540,6 +542,12 @@ a {
   line-height: 1.6;
   font-weight: 600;
   color: #44281a;
+  cursor: text;
+  user-select: text;
+}
+
+.emphasis-chester-pop__quote span {
+  user-select: text;
 }
 
 .emphasis-chester-pop__advance {
