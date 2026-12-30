@@ -714,14 +714,14 @@ a {
   );
   z-index: 2;
   margin: 0;
-  padding: 0.34rem 0.72rem 0.28rem;
+  padding: 0.38rem 0.85rem 0.32rem;
   border-radius: 0;
   border: 2px solid #7c2d12;
   background: linear-gradient(180deg, #fdba74 0%, #f97316 42%, #ea580c 100%);
   font-family: "Rethink Sans", "Figtree", system-ui, sans-serif;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fff7ed;
   text-shadow:
@@ -818,8 +818,9 @@ a {
 
   .emphasis-chester-pop__tab {
     top: -1.22rem;
-    padding: 0.38rem 0.82rem 0.32rem;
-    font-size: 0.62rem;
+    padding: 0.42rem 0.95rem 0.36rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
   }
 
   .emphasis-chester-pop__cat {
