@@ -655,8 +655,9 @@ export function CaseStudyPredefinedRoles() {
         </motion.section>
 
         <CaseStudyEmphasis eyebrow="Roadmap advocacy" className="mt-16">
-          Predefined roles was not originally on the roadmap, I fought for it to be there. I
-          leveraged research to promote its value and make sure it had a spot in the launch.
+          Predefined roles was not originally intended to be on the roadmap, I fought for it to
+          be there. I leveraged research to promote its value and ensure it had a spot in the
+          initial launch without affecting the deadline too much.
         </CaseStudyEmphasis>
 
         <motion.section
