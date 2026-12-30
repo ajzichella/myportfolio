@@ -538,7 +538,7 @@ a {
 .emphasis-chester-pop__quote {
   display: block;
   margin: 0;
-  font-size: 0.94rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   font-weight: 600;
   color: #44281a;
@@ -597,10 +597,6 @@ a {
 
   .emphasis-chester-pop__cat {
     margin-top: -0.45rem;
-  }
-
-  .emphasis-chester-pop__quote {
-    font-size: 1.02rem;
   }
 
   .emphasis-chester-pop__dialog-body {
