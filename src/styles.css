@@ -718,7 +718,7 @@ a {
 }
 
 .emphasis-chester-pop__dialog-body {
-  padding: 0.35rem 0.85rem 0.95rem 0.55rem;
+  padding: 0.35rem 0.85rem 0 0.55rem;
 }
 
 .emphasis-chester-pop__inner {
@@ -729,10 +729,11 @@ a {
 
 .emphasis-chester-pop__cat {
   flex-shrink: 0;
+  align-self: flex-end;
   display: block;
   width: 4.85rem;
   height: auto;
-  margin-bottom: -0.05rem;
+  margin: 0;
   image-rendering: pixelated;
   filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.2));
 }
@@ -741,7 +742,7 @@ a {
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: 0.55rem 0 0.35rem;
+  padding: 0.55rem 0 0.95rem;
 }
 
 .emphasis-chester-pop__quote {
@@ -793,11 +794,11 @@ a {
   }
 
   .emphasis-chester-pop__dialog-body {
-    padding: 0.4rem 1rem 1rem 0.65rem;
+    padding: 0.4rem 1rem 0 0.65rem;
   }
 
   .emphasis-chester-pop__copy {
-    padding-top: 0.65rem;
+    padding: 0.65rem 0 1rem;
   }
 }
 
