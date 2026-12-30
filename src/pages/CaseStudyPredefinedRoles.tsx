@@ -11,6 +11,7 @@ import BlurText from "../components/BlurText";
 import { LoopVideoCardVisual } from "../components/case-study-visuals/LoopVideoCardVisual";
 import { ImageLightbox, LightboxImageButton } from "../components/ImageLightbox";
 import GradientText from "../components/GradientText";
+import { CaseStudyEmphasis } from "../components/case-study/CaseStudyEmphasis";
 import { ResultsSection } from "../components/ResultsSection";
 import { PEER_FEEDBACK_HEARTS } from "../data/peerFeedbackHearts";
 import { PAW_PATH_D } from "../lib/pawPath";
@@ -652,6 +653,12 @@ export function CaseStudyPredefinedRoles() {
             </div>
           </div>
         </motion.section>
+
+        <CaseStudyEmphasis eyebrow="Roadmap advocacy" className="mt-16">
+          Predefined roles was not originally intended to be on the roadmap, I fought for it to
+          be there. I leveraged research to promote its value and ensure it had a spot in the
+          initial launch without affecting the deadline too much.
+        </CaseStudyEmphasis>
 
         <motion.section
           {...fadeUp}

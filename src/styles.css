@@ -438,6 +438,217 @@ a {
   }
 }
 
+/* CaseStudyChesterDialog — Chester RPG callout (see CaseStudyChesterDialog.tsx). */
+.emphasis-chester-pop {
+  position: relative;
+  padding: 0 0 0.25rem;
+}
+
+.emphasis-chester-pop__dialog {
+  margin-top: 0.9rem;
+  cursor: default;
+  --emphasis-cat-width: 5.85rem;
+  --emphasis-inset-x: 0.85rem;
+  --emphasis-body-pad-l: 0.55rem;
+  --emphasis-inner-gap: 0.35rem;
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  border-radius: 0.35rem;
+  border: 1px solid rgb(234 88 12 / 0.22);
+  background: linear-gradient(180deg, #faf3eb 0%, #f5e8d8 100%);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.45) inset,
+    0 10px 28px -12px rgb(0 0 0 / 0.55);
+}
+
+.emphasis-chester-pop__tab {
+  position: absolute;
+  top: -1.1rem;
+  left: calc(
+    var(--emphasis-body-pad-l) + var(--emphasis-cat-width) + var(--emphasis-inner-gap) +
+      var(--emphasis-inset-x)
+  );
+  z-index: 2;
+  margin: 0;
+  padding: 0.38rem 0.85rem 0.32rem;
+  border-radius: 0;
+  border: 2px solid #7c2d12;
+  background: linear-gradient(180deg, #fdba74 0%, #f97316 42%, #ea580c 100%);
+  font-family: "Rethink Sans", "Figtree", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff7ed;
+  text-shadow:
+    0 1px 0 #9a3412,
+    0 2px 0 rgb(0 0 0 / 0.35);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    inset 0 -2px 0 rgb(154 52 18 / 0.55),
+    0 3px 0 #7c2d12,
+    0 6px 14px -4px rgb(0 0 0 / 0.45);
+}
+
+.emphasis-chester-pop__tab::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  background: rgb(255 255 255 / 0.28);
+  pointer-events: none;
+}
+
+.emphasis-chester-pop__dialog-body {
+  overflow: visible;
+  padding: 0.15rem var(--emphasis-inset-x) 0 var(--emphasis-body-pad-l);
+}
+
+.emphasis-chester-pop__inner {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--emphasis-inner-gap);
+}
+
+.emphasis-chester-pop__cat {
+  flex-shrink: 0;
+  align-self: flex-end;
+  display: block;
+  width: var(--emphasis-cat-width);
+  height: auto;
+  margin: -0.35rem 0 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.2));
+  pointer-events: auto;
+  cursor: default;
+}
+
+.emphasis-chester-pop__copy {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0 1.2rem var(--emphasis-inset-x);
+  cursor: text;
+  user-select: text;
+}
+
+.emphasis-chester-pop__quote {
+  display: block;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: #44281a;
+  cursor: text;
+  user-select: text;
+}
+
+.emphasis-chester-pop__copy--animating {
+  user-select: none;
+}
+
+.emphasis-chester-pop__copy--animating .emphasis-chester-pop__quote {
+  user-select: none;
+  cursor: default;
+}
+
+.emphasis-chester-pop__advance {
+  position: absolute;
+  right: 0;
+  bottom: 0.35rem;
+  font-size: 0.5rem;
+  line-height: 1;
+  color: #f97316;
+  animation: emphasis-chester-pop-blink 0.85s steps(1, end) infinite;
+}
+
+.emphasis-chester-pop__advance--hidden {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes emphasis-chester-pop-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@media (min-width: 640px) {
+  .emphasis-chester-pop__dialog {
+    --emphasis-cat-width: 7.1rem;
+    --emphasis-inset-x: 1rem;
+    --emphasis-body-pad-l: 0.65rem;
+  }
+
+  .emphasis-chester-pop__tab {
+    top: -1.22rem;
+    padding: 0.42rem 0.95rem 0.36rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+  }
+
+  .emphasis-chester-pop__cat {
+    margin-top: -0.45rem;
+  }
+
+  .emphasis-chester-pop__quote {
+    font-size: 1.02rem;
+  }
+
+  .emphasis-chester-pop__dialog-body {
+    padding-top: 0.2rem;
+  }
+
+  .emphasis-chester-pop__copy {
+    padding-top: 0.65rem;
+    padding-bottom: 1.28rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .emphasis-chester-pop__dialog {
+    --emphasis-cat-width: 5.35rem;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.35rem;
+    padding-top: 0.2rem;
+  }
+
+  .emphasis-chester-pop__tab {
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: flex-start;
+    margin: 0 0 0.4rem calc(
+      var(--emphasis-body-pad-l) + var(--emphasis-cat-width) + var(--emphasis-inner-gap) +
+        var(--emphasis-inset-x)
+    );
+    max-width: calc(
+      100% - var(--emphasis-body-pad-l) - var(--emphasis-cat-width) -
+        var(--emphasis-inner-gap) - (2 * var(--emphasis-inset-x))
+    );
+  }
+
+  .emphasis-chester-pop__copy {
+    padding-top: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emphasis-chester-pop__advance {
+    animation: none;
+    opacity: 1;
+  }
+}
+
 @keyframes card-blob-float {
   0%, 100% { transform: translate(-50%, -50%) scale(1); }
   25% { transform: translate(calc(-50% + 25px), calc(-50% - 20px)) scale(1.1); }
