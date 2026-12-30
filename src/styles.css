@@ -686,10 +686,11 @@ a {
 /* 5 — Sticky-note dialog + Chester (sketch layout, cleaned) */
 .emphasis-chester-pop {
   position: relative;
-  padding: 0.9rem 0 0.25rem;
+  padding: 0 0 0.25rem;
 }
 
 .emphasis-chester-pop__dialog {
+  margin-top: 0.9rem;
   --emphasis-cat-width: 5.85rem;
   --emphasis-inset-x: 0.85rem;
   --emphasis-body-pad-l: 0.55rem;
@@ -765,6 +766,8 @@ a {
   margin: -0.35rem 0 0;
   image-rendering: pixelated;
   filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.2));
+  pointer-events: auto;
+  cursor: default;
 }
 
 .emphasis-chester-pop__copy {

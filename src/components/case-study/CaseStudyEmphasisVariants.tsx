@@ -28,15 +28,7 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
   const handleRevealComplete = useCallback(() => setTextRevealing(false), []);
 
   return (
-    <div
-      className="emphasis-chester-pop relative"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setHovered(true)}
-      onBlurCapture={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
-      }}
-    >
+    <div className="emphasis-chester-pop relative">
       <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
         <p className="emphasis-chester-pop__tab">{eyebrow}</p>
         <div className="emphasis-chester-pop__dialog-body">
@@ -50,6 +42,8 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
               aria-hidden
               className="emphasis-chester-pop__cat"
               aria-label="Chester"
+              onMouseEnter={() => setHovered(true)}
+              onMouseLeave={() => setHovered(false)}
               animate={
                 isPopping
                   ? { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] }
