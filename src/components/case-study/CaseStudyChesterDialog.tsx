@@ -109,7 +109,12 @@ export function CaseStudyChesterDialog({
               transition={isPopping ? popTransition : { duration: 0.15 }}
               style={{ transformOrigin: "50% 88%" }}
             />
-            <div className="emphasis-chester-pop__copy">
+            <div
+              className={cn(
+                "emphasis-chester-pop__copy",
+                textRevealing && "emphasis-chester-pop__copy--animating",
+              )}
+            >
               <EmphasisDialogWords
                 className="emphasis-chester-pop__quote"
                 replay={replayKey}

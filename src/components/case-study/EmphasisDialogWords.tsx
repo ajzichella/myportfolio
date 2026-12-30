@@ -1,4 +1,5 @@
-import { isValidElement, useEffect, useRef, type ReactNode } from "react";
+import { isValidElement, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useReducedMotion } from "motion/react";
 import BlurText from "../BlurText";
 
 function dialogTextFromChildren(children: ReactNode): string {
@@ -32,8 +33,21 @@ export function EmphasisDialogWords({
   replay?: number;
 }) {
   const text = dialogTextFromChildren(children);
+  const reduceMotion = useReducedMotion();
+  const [revealed, setRevealed] = useState(false);
   const startedRef = useRef(false);
   const hostRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (replay > 0) {
+      setRevealed(false);
+    }
+  }, [replay]);
+
+  const handleRevealComplete = useCallback(() => {
+    setRevealed(true);
+    onRevealComplete?.();
+  }, [onRevealComplete]);
 
   useEffect(() => {
     if (!onRevealStart || !hostRef.current) return;
@@ -61,6 +75,14 @@ export function EmphasisDialogWords({
 
   const rpg = variant === "rpg";
 
+  if (reduceMotion || revealed) {
+    return (
+      <div ref={hostRef}>
+        <p className={className}>{text}</p>
+      </div>
+    );
+  }
+
   return (
     <div ref={hostRef}>
       <BlurText
@@ -78,7 +100,7 @@ export function EmphasisDialogWords({
         animationTo={
           rpg ? [{ opacity: 1, y: 0 }] : [{ opacity: 1, y: 0, filter: "blur(0px)" }]
         }
-        onAnimationComplete={onRevealComplete}
+        onAnimationComplete={handleRevealComplete}
       />
     </div>
   );

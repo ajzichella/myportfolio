@@ -546,8 +546,13 @@ a {
   user-select: text;
 }
 
-.emphasis-chester-pop__quote span {
-  user-select: text;
+.emphasis-chester-pop__copy--animating {
+  user-select: none;
+}
+
+.emphasis-chester-pop__copy--animating .emphasis-chester-pop__quote {
+  user-select: none;
+  cursor: default;
 }
 
 .emphasis-chester-pop__advance {
