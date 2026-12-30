@@ -14,8 +14,6 @@ export interface BlurTextProps {
   onAnimationComplete?: () => void;
   stepDuration?: number;
   getWordClassName?: (segment: string, index: number) => string;
-  /** Increment to replay the reveal while the block is on screen. */
-  replay?: number;
 }
 
 declare const BlurText: React.FC<BlurTextProps>;

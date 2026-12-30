@@ -24,19 +24,11 @@ const BlurText = ({
   easing = t => t,
   onAnimationComplete,
   stepDuration = 0.35,
-  getWordClassName,
-  replay = 0
+  getWordClassName
 }) => {
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
   const [inView, setInView] = useState(false);
   const ref = useRef(null);
-
-  useEffect(() => {
-    if (replay <= 0) return;
-    setInView(false);
-    const frame = requestAnimationFrame(() => setInView(true));
-    return () => cancelAnimationFrame(frame);
-  }, [replay]);
 
   useEffect(() => {
     if (!ref.current) return;

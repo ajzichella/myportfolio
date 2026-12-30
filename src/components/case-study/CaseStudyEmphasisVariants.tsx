@@ -30,8 +30,8 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
   const handleRevealComplete = useCallback(() => setTextRevealing(false), []);
 
   const handleDialogReplay = useCallback(() => {
+    setTextRevealing(false);
     setReplayKey((key) => key + 1);
-    setTextRevealing(true);
   }, []);
 
   return (

@@ -52,6 +52,11 @@ export function EmphasisDialogWords({
     return () => observer.disconnect();
   }, [onRevealStart, text]);
 
+  useEffect(() => {
+    if (replay <= 0) return;
+    onRevealStart?.();
+  }, [replay, onRevealStart]);
+
   if (!text) return null;
 
   const rpg = variant === "rpg";
@@ -59,8 +64,8 @@ export function EmphasisDialogWords({
   return (
     <div ref={hostRef}>
       <BlurText
+        key={replay}
         text={text}
-        replay={replay}
         className={className}
         animateBy="words"
         direction="bottom"
