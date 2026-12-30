@@ -686,30 +686,12 @@ a {
 /* 5 — Sticky-note dialog + Chester (sketch layout, cleaned) */
 .emphasis-chester-pop {
   position: relative;
-  padding: 0.65rem 0 0.25rem;
-}
-
-.emphasis-chester-pop__layout {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.35rem;
-}
-
-.emphasis-chester-pop__cat {
-  flex-shrink: 0;
-  display: block;
-  width: 5.25rem;
-  height: auto;
-  margin-bottom: 0;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.35));
+  padding: 0.9rem 0 0.25rem;
 }
 
 .emphasis-chester-pop__dialog {
   position: relative;
-  flex: 1;
-  min-width: 0;
-  margin-top: 0.55rem;
+  width: 100%;
   border-radius: 0.35rem;
   border: 1px solid rgb(234 88 12 / 0.22);
   background: linear-gradient(180deg, #faf3eb 0%, #f5e8d8 100%);
@@ -720,7 +702,7 @@ a {
 
 .emphasis-chester-pop__tab {
   position: absolute;
-  top: -0.62rem;
+  top: -0.95rem;
   left: 0.85rem;
   z-index: 2;
   margin: 0;
@@ -736,8 +718,30 @@ a {
 }
 
 .emphasis-chester-pop__dialog-body {
+  padding: 0.35rem 0.85rem 0.95rem 0.55rem;
+}
+
+.emphasis-chester-pop__inner {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.emphasis-chester-pop__cat {
+  flex-shrink: 0;
+  display: block;
+  width: 4.85rem;
+  height: auto;
+  margin-bottom: -0.05rem;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 0.2));
+}
+
+.emphasis-chester-pop__copy {
   position: relative;
-  padding: 1.05rem 1.05rem 1.15rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0 0.35rem;
 }
 
 .emphasis-chester-pop__quote {
@@ -751,8 +755,8 @@ a {
 
 .emphasis-chester-pop__advance {
   position: absolute;
-  right: 0.7rem;
-  bottom: 0.45rem;
+  right: 0.1rem;
+  bottom: 0;
   font-size: 0.5rem;
   line-height: 1;
   color: #f97316;
@@ -776,12 +780,12 @@ a {
 }
 
 @media (min-width: 640px) {
-  .emphasis-chester-pop__layout {
-    gap: 0.5rem;
+  .emphasis-chester-pop__tab {
+    top: -1.05rem;
   }
 
   .emphasis-chester-pop__cat {
-    width: 5.75rem;
+    width: 5.35rem;
   }
 
   .emphasis-chester-pop__quote {
@@ -789,13 +793,17 @@ a {
   }
 
   .emphasis-chester-pop__dialog-body {
-    padding: 1.1rem 1.15rem 1.2rem;
+    padding: 0.4rem 1rem 1rem 0.65rem;
+  }
+
+  .emphasis-chester-pop__copy {
+    padding-top: 0.65rem;
   }
 }
 
 @media (max-width: 639px) {
   .emphasis-chester-pop__cat {
-    width: 4.5rem;
+    width: 4.25rem;
   }
 }
 

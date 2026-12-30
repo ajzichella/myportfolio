@@ -37,40 +37,42 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
         if (!e.currentTarget.contains(e.relatedTarget)) setHovered(false);
       }}
     >
-      <div className="emphasis-chester-pop__layout">
-        <motion.img
-          src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
-          alt=""
-          width={99}
-          height={109}
-          decoding="async"
-          aria-hidden
-          className="emphasis-chester-pop__cat"
-          aria-label="Chester"
-          animate={
-            isPopping
-              ? { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] }
-              : { scaleX: 1, scaleY: 1 }
-          }
-          transition={isPopping ? popTransition : { duration: 0.15 }}
-          style={{ transformOrigin: "50% 88%" }}
-        />
-        <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
-          <p className="emphasis-chester-pop__tab">{eyebrow}</p>
-          <div className="emphasis-chester-pop__dialog-body">
-            <EmphasisDialogWords
-              className="emphasis-chester-pop__quote"
-              onRevealStart={handleRevealStart}
-              onRevealComplete={handleRevealComplete}
-            >
-              {children}
-            </EmphasisDialogWords>
-            <span
-              className={`emphasis-chester-pop__advance${textRevealing ? " emphasis-chester-pop__advance--hidden" : ""}`}
+      <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
+        <p className="emphasis-chester-pop__tab">{eyebrow}</p>
+        <div className="emphasis-chester-pop__dialog-body">
+          <div className="emphasis-chester-pop__inner">
+            <motion.img
+              src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
+              alt=""
+              width={99}
+              height={109}
+              decoding="async"
               aria-hidden
-            >
-              ▼
-            </span>
+              className="emphasis-chester-pop__cat"
+              aria-label="Chester"
+              animate={
+                isPopping
+                  ? { scaleY: [1, 1.08, 1], scaleX: [1, 0.97, 1] }
+                  : { scaleX: 1, scaleY: 1 }
+              }
+              transition={isPopping ? popTransition : { duration: 0.15 }}
+              style={{ transformOrigin: "50% 88%" }}
+            />
+            <div className="emphasis-chester-pop__copy">
+              <EmphasisDialogWords
+                className="emphasis-chester-pop__quote"
+                onRevealStart={handleRevealStart}
+                onRevealComplete={handleRevealComplete}
+              >
+                {children}
+              </EmphasisDialogWords>
+              <span
+                className={`emphasis-chester-pop__advance${textRevealing ? " emphasis-chester-pop__advance--hidden" : ""}`}
+                aria-hidden
+              >
+                ▼
+              </span>
+            </div>
           </div>
         </div>
       </div>
