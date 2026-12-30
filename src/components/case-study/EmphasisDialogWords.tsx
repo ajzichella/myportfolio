@@ -22,12 +22,14 @@ export function EmphasisDialogWords({
   variant = "default",
   onRevealStart,
   onRevealComplete,
+  replay = 0,
 }: {
   children: ReactNode;
   className?: string;
   variant?: "default" | "rpg";
   onRevealStart?: () => void;
   onRevealComplete?: () => void;
+  replay?: number;
 }) {
   const text = dialogTextFromChildren(children);
   const startedRef = useRef(false);
@@ -58,6 +60,7 @@ export function EmphasisDialogWords({
     <div ref={hostRef}>
       <BlurText
         text={text}
+        replay={replay}
         className={className}
         animateBy="words"
         direction="bottom"

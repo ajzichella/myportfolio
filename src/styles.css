@@ -691,6 +691,7 @@ a {
 
 .emphasis-chester-pop__dialog {
   margin-top: 0.9rem;
+  cursor: pointer;
   --emphasis-cat-width: 5.85rem;
   --emphasis-inset-x: 0.85rem;
   --emphasis-body-pad-l: 0.55rem;

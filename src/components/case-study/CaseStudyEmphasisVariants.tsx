@@ -24,12 +24,31 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
     ease: "steps(2)" as const,
   };
 
+  const [replayKey, setReplayKey] = useState(0);
+
   const handleRevealStart = useCallback(() => setTextRevealing(true), []);
   const handleRevealComplete = useCallback(() => setTextRevealing(false), []);
 
+  const handleDialogReplay = useCallback(() => {
+    setReplayKey((key) => key + 1);
+    setTextRevealing(true);
+  }, []);
+
   return (
     <div className="emphasis-chester-pop relative">
-      <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
+      <div
+        className="emphasis-chester-pop__dialog"
+        role="group"
+        aria-label={eyebrow}
+        onClick={handleDialogReplay}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleDialogReplay();
+          }
+        }}
+        tabIndex={0}
+      >
         <p className="emphasis-chester-pop__tab">{eyebrow}</p>
         <div className="emphasis-chester-pop__dialog-body">
           <div className="emphasis-chester-pop__inner">
@@ -55,6 +74,7 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
             <div className="emphasis-chester-pop__copy">
               <EmphasisDialogWords
                 className="emphasis-chester-pop__quote"
+                replay={replayKey}
                 onRevealStart={handleRevealStart}
                 onRevealComplete={handleRevealComplete}
               >
