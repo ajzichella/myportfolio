@@ -707,7 +707,7 @@ a {
 
 .emphasis-chester-pop__tab {
   position: absolute;
-  top: -1.28rem;
+  top: -1.1rem;
   left: calc(
     var(--emphasis-body-pad-l) + var(--emphasis-cat-width) + var(--emphasis-inner-gap) +
       var(--emphasis-inset-x)
@@ -718,9 +718,10 @@ a {
   border-radius: 0;
   border: 2px solid #7c2d12;
   background: linear-gradient(180deg, #fdba74 0%, #f97316 42%, #ea580c 100%);
+  font-family: "Rethink Sans", "Figtree", system-ui, sans-serif;
   font-size: 0.58rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #fff7ed;
   text-shadow:
@@ -770,7 +771,7 @@ a {
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: 0.55rem var(--emphasis-inset-x) 0.95rem var(--emphasis-inset-x);
+  padding: 0.55rem var(--emphasis-inset-x) 1.2rem var(--emphasis-inset-x);
 }
 
 .emphasis-chester-pop__quote {
@@ -785,7 +786,7 @@ a {
 .emphasis-chester-pop__advance {
   position: absolute;
   right: var(--emphasis-inset-x);
-  bottom: 0;
+  bottom: 0.35rem;
   font-size: 0.5rem;
   line-height: 1;
   color: #f97316;
@@ -816,7 +817,7 @@ a {
   }
 
   .emphasis-chester-pop__tab {
-    top: -1.4rem;
+    top: -1.22rem;
     padding: 0.38rem 0.82rem 0.32rem;
     font-size: 0.62rem;
   }
@@ -835,7 +836,7 @@ a {
 
   .emphasis-chester-pop__copy {
     padding-top: 0.65rem;
-    padding-bottom: 1rem;
+    padding-bottom: 1.28rem;
   }
 }
 
