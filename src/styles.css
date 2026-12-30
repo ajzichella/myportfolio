@@ -847,6 +847,29 @@ a {
 @media (max-width: 639px) {
   .emphasis-chester-pop__dialog {
     --emphasis-cat-width: 5.35rem;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.35rem;
+    padding-top: 0.2rem;
+  }
+
+  .emphasis-chester-pop__tab {
+    position: relative;
+    top: auto;
+    left: auto;
+    align-self: flex-start;
+    margin: 0 0 0.4rem calc(
+      var(--emphasis-body-pad-l) + var(--emphasis-cat-width) + var(--emphasis-inner-gap) +
+        var(--emphasis-inset-x)
+    );
+    max-width: calc(
+      100% - var(--emphasis-body-pad-l) - var(--emphasis-cat-width) -
+        var(--emphasis-inner-gap) - (2 * var(--emphasis-inset-x))
+    );
+  }
+
+  .emphasis-chester-pop__copy {
+    padding-top: 0.35rem;
   }
 }
 
