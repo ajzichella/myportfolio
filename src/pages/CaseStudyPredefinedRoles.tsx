@@ -655,8 +655,8 @@ export function CaseStudyPredefinedRoles() {
         </motion.section>
 
         <CaseStudyEmphasis eyebrow="Roadmap advocacy" className="mt-16">
-          I fought to keep predefined roles on the RBAC roadmap—making the case to stakeholders
-          that shipping this slice first would prove value before custom roles and conditions.
+          Predefined roles was not originally on the roadmap, I fought for it to be there. I
+          leveraged research to promote its value and make sure it had a spot in the launch.
         </CaseStudyEmphasis>
 
         <motion.section
