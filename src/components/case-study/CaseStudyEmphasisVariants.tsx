@@ -56,9 +56,7 @@ export function EmphasisChesterPopNote({ eyebrow, children }: EmphasisVariantBod
           style={{ transformOrigin: "50% 88%" }}
         />
         <div className="emphasis-chester-pop__dialog" role="group" aria-label={eyebrow}>
-          <div className="emphasis-chester-pop__nameplate">
-            <p className="emphasis-chester-pop__eyebrow">{eyebrow}</p>
-          </div>
+          <p className="emphasis-chester-pop__tab">{eyebrow}</p>
           <div className="emphasis-chester-pop__dialog-body">
             <EmphasisDialogWords
               className="emphasis-chester-pop__quote"
