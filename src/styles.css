@@ -448,9 +448,9 @@ a {
   margin-top: 0.9rem;
   cursor: default;
   --emphasis-cat-width: 5.85rem;
-  --emphasis-inset-x: 1rem;
+  --emphasis-inset-x: 0.85rem;
   --emphasis-body-pad-l: 0.55rem;
-  --emphasis-inner-gap: 0.45rem;
+  --emphasis-inner-gap: 0.35rem;
   position: relative;
   width: 100%;
   overflow: visible;
@@ -530,7 +530,7 @@ a {
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: 0.65rem 0 1.4rem var(--emphasis-inset-x);
+  padding: 0.55rem 0 1.2rem var(--emphasis-inset-x);
   cursor: text;
   user-select: text;
 }
@@ -539,7 +539,7 @@ a {
   display: block;
   margin: 0;
   font-size: 1.125rem;
-  line-height: 1.55;
+  line-height: 1.6;
   font-weight: 600;
   color: #44281a;
   cursor: text;
@@ -558,7 +558,7 @@ a {
 .emphasis-chester-pop__advance {
   position: absolute;
   right: 0;
-  bottom: 0.55rem;
+  bottom: 0.35rem;
   font-size: 0.5rem;
   line-height: 1;
   color: #f97316;
@@ -584,7 +584,7 @@ a {
 @media (min-width: 640px) {
   .emphasis-chester-pop__dialog {
     --emphasis-cat-width: 7.1rem;
-    --emphasis-inset-x: 1.15rem;
+    --emphasis-inset-x: 1rem;
     --emphasis-body-pad-l: 0.65rem;
   }
 
@@ -604,8 +604,8 @@ a {
   }
 
   .emphasis-chester-pop__copy {
-    padding-top: 0.8rem;
-    padding-bottom: 1.55rem;
+    padding-top: 0.65rem;
+    padding-bottom: 1.28rem;
   }
 }
 
@@ -634,8 +634,7 @@ a {
   }
 
   .emphasis-chester-pop__copy {
-    padding-top: 0.5rem;
-    padding-bottom: 1.35rem;
+    padding-top: 0.35rem;
   }
 }
 
