@@ -16,7 +16,7 @@ function dialogTextFromChildren(children: ReactNode): string {
   return "";
 }
 
-export function CalloutDialogWords({
+export function EmphasisDialogWords({
   children,
   className,
   variant = "default",

@@ -1,23 +1,27 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "../../lib/utils";
-import { CALLOUT_MASCOT_POP_SRC, CALLOUT_MASCOT_STILL_SRC } from "./calloutShared";
-import { CalloutDialogWords } from "./CalloutDialogWords";
+import { CHESTER_POP_SRC, CHESTER_POP_STILL_SRC } from "./emphasisShared";
+import { EmphasisDialogWords } from "./EmphasisDialogWords";
 
-const MASCOT_POP_CYCLE_SEC = 0.34;
+const CHESTER_POP_CYCLE_SEC = 0.34;
 
-export type CaseStudyCalloutProps = {
-  /** Short label on the RPG nameplate (e.g. “Roadmap advocacy”). */
+export type CaseStudyChesterDialogProps = {
+  /** Short RPG nameplate label (e.g. “Roadmap advocacy”). */
   eyebrow: string;
   children: ReactNode;
   className?: string;
 };
 
 /**
- * Reusable case-study callout: RPG dialog, animated copy, mascot reacts while
- * lines reveal (or on mascot hover). Click the box to replay the line.
+ * Reusable Chester callout for case studies: RPG dialog, animated copy,
+ * Chester pops while lines reveal (or on hover). Click to replay.
  */
-export function CaseStudyCallout({ eyebrow, children, className }: CaseStudyCalloutProps) {
+export function CaseStudyChesterDialog({
+  eyebrow,
+  children,
+  className,
+}: CaseStudyChesterDialogProps) {
   const reduceMotion = useReducedMotion();
   const [textRevealing, setTextRevealing] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -26,7 +30,7 @@ export function CaseStudyCallout({ eyebrow, children, className }: CaseStudyCall
   const isPopping = !reduceMotion && (textRevealing || hovered);
 
   const popTransition = {
-    duration: MASCOT_POP_CYCLE_SEC,
+    duration: CHESTER_POP_CYCLE_SEC,
     repeat: Infinity,
     ease: "steps(2)" as const,
   };
@@ -40,9 +44,9 @@ export function CaseStudyCallout({ eyebrow, children, className }: CaseStudyCall
   }, []);
 
   return (
-    <div className={cn("case-study-callout relative", className)}>
+    <div className={cn("emphasis-chester-pop relative", className)}>
       <div
-        className="case-study-callout__dialog"
+        className="emphasis-chester-pop__dialog"
         role="group"
         aria-label={eyebrow}
         onClick={handleDialogReplay}
@@ -54,17 +58,17 @@ export function CaseStudyCallout({ eyebrow, children, className }: CaseStudyCall
         }}
         tabIndex={0}
       >
-        <p className="case-study-callout__tab">{eyebrow}</p>
-        <div className="case-study-callout__dialog-body">
-          <div className="case-study-callout__inner">
+        <p className="emphasis-chester-pop__tab">{eyebrow}</p>
+        <div className="emphasis-chester-pop__dialog-body">
+          <div className="emphasis-chester-pop__inner">
             <motion.img
-              src={isPopping ? CALLOUT_MASCOT_POP_SRC : CALLOUT_MASCOT_STILL_SRC}
+              src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
               alt=""
               width={99}
               height={109}
               decoding="async"
               aria-hidden
-              className="case-study-callout__mascot"
+              className="emphasis-chester-pop__cat"
               onMouseEnter={() => setHovered(true)}
               onMouseLeave={() => setHovered(false)}
               animate={
@@ -75,17 +79,17 @@ export function CaseStudyCallout({ eyebrow, children, className }: CaseStudyCall
               transition={isPopping ? popTransition : { duration: 0.15 }}
               style={{ transformOrigin: "50% 88%" }}
             />
-            <div className="case-study-callout__copy">
-              <CalloutDialogWords
-                className="case-study-callout__quote"
+            <div className="emphasis-chester-pop__copy">
+              <EmphasisDialogWords
+                className="emphasis-chester-pop__quote"
                 replay={replayKey}
                 onRevealStart={handleRevealStart}
                 onRevealComplete={handleRevealComplete}
               >
                 {children}
-              </CalloutDialogWords>
+              </EmphasisDialogWords>
               <span
-                className={`case-study-callout__advance${textRevealing ? " case-study-callout__advance--hidden" : ""}`}
+                className={`emphasis-chester-pop__advance${textRevealing ? " emphasis-chester-pop__advance--hidden" : ""}`}
                 aria-hidden
               >
                 ▼
