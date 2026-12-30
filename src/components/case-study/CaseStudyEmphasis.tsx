@@ -1,23 +1,17 @@
 import React from "react";
 import { motion } from "motion/react";
 import { cn } from "../../lib/utils";
-import { emphasisFadeUp } from "./emphasisShared";
-import {
-  CaseStudyChesterDialog,
-  type CaseStudyChesterDialogProps,
-} from "./CaseStudyChesterDialog";
+import { calloutFadeUp } from "./calloutShared";
+import { CaseStudyCallout, type CaseStudyCalloutProps } from "./CaseStudyCallout";
 
-export {
-  CaseStudyChesterDialog,
-  type CaseStudyChesterDialogProps,
-} from "./CaseStudyChesterDialog";
+export { CaseStudyCallout, type CaseStudyCalloutProps } from "./CaseStudyCallout";
 
-export type CaseStudyEmphasisProps = CaseStudyChesterDialogProps & {
+export type CaseStudyEmphasisProps = CaseStudyCalloutProps & {
   className?: string;
   id?: string;
 };
 
-/** Scroll-in wrapper around {@link CaseStudyChesterDialog} for case study pages. */
+/** Scroll-in wrapper around {@link CaseStudyCallout} for case study pages. */
 export function CaseStudyEmphasis({
   eyebrow,
   children,
@@ -26,13 +20,13 @@ export function CaseStudyEmphasis({
 }: CaseStudyEmphasisProps) {
   return (
     <motion.aside
-      {...emphasisFadeUp}
+      {...calloutFadeUp}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       id={id}
       className={cn("case-study-emphasis relative w-full min-w-0", className)}
       aria-label={eyebrow}
     >
-      <CaseStudyChesterDialog eyebrow={eyebrow}>{children}</CaseStudyChesterDialog>
+      <CaseStudyCallout eyebrow={eyebrow}>{children}</CaseStudyCallout>
     </motion.aside>
   );
 }

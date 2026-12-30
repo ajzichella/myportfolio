@@ -1,27 +1,23 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "../../lib/utils";
-import { CHESTER_POP_SRC, CHESTER_POP_STILL_SRC } from "./emphasisShared";
-import { EmphasisDialogWords } from "./EmphasisDialogWords";
+import { CALLOUT_MASCOT_POP_SRC, CALLOUT_MASCOT_STILL_SRC } from "./calloutShared";
+import { CalloutDialogWords } from "./CalloutDialogWords";
 
-const CHESTER_POP_CYCLE_SEC = 0.34;
+const MASCOT_POP_CYCLE_SEC = 0.34;
 
-export type CaseStudyChesterDialogProps = {
-  /** Short RPG nameplate label (e.g. “Roadmap advocacy”). */
+export type CaseStudyCalloutProps = {
+  /** Short label on the RPG nameplate (e.g. “Roadmap advocacy”). */
   eyebrow: string;
   children: ReactNode;
   className?: string;
 };
 
 /**
- * Clickable Chester dialog for case-study callouts: word reveal on scroll,
- * Chester pops while lines animate (or on portrait hover), click to replay.
+ * Reusable case-study callout: RPG dialog, animated copy, mascot reacts while
+ * lines reveal (or on mascot hover). Click the box to replay the line.
  */
-export function CaseStudyChesterDialog({
-  eyebrow,
-  children,
-  className,
-}: CaseStudyChesterDialogProps) {
+export function CaseStudyCallout({ eyebrow, children, className }: CaseStudyCalloutProps) {
   const reduceMotion = useReducedMotion();
   const [textRevealing, setTextRevealing] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -30,7 +26,7 @@ export function CaseStudyChesterDialog({
   const isPopping = !reduceMotion && (textRevealing || hovered);
 
   const popTransition = {
-    duration: CHESTER_POP_CYCLE_SEC,
+    duration: MASCOT_POP_CYCLE_SEC,
     repeat: Infinity,
     ease: "steps(2)" as const,
   };
@@ -44,9 +40,9 @@ export function CaseStudyChesterDialog({
   }, []);
 
   return (
-    <div className={cn("emphasis-chester-pop relative", className)}>
+    <div className={cn("case-study-callout relative", className)}>
       <div
-        className="emphasis-chester-pop__dialog"
+        className="case-study-callout__dialog"
         role="group"
         aria-label={eyebrow}
         onClick={handleDialogReplay}
@@ -58,17 +54,17 @@ export function CaseStudyChesterDialog({
         }}
         tabIndex={0}
       >
-        <p className="emphasis-chester-pop__tab">{eyebrow}</p>
-        <div className="emphasis-chester-pop__dialog-body">
-          <div className="emphasis-chester-pop__inner">
+        <p className="case-study-callout__tab">{eyebrow}</p>
+        <div className="case-study-callout__dialog-body">
+          <div className="case-study-callout__inner">
             <motion.img
-              src={isPopping ? CHESTER_POP_SRC : CHESTER_POP_STILL_SRC}
+              src={isPopping ? CALLOUT_MASCOT_POP_SRC : CALLOUT_MASCOT_STILL_SRC}
               alt=""
               width={99}
               height={109}
               decoding="async"
               aria-hidden
-              className="emphasis-chester-pop__cat"
+              className="case-study-callout__mascot"
               onMouseEnter={() => setHovered(true)}
               onMouseLeave={() => setHovered(false)}
               animate={
@@ -79,17 +75,17 @@ export function CaseStudyChesterDialog({
               transition={isPopping ? popTransition : { duration: 0.15 }}
               style={{ transformOrigin: "50% 88%" }}
             />
-            <div className="emphasis-chester-pop__copy">
-              <EmphasisDialogWords
-                className="emphasis-chester-pop__quote"
+            <div className="case-study-callout__copy">
+              <CalloutDialogWords
+                className="case-study-callout__quote"
                 replay={replayKey}
                 onRevealStart={handleRevealStart}
                 onRevealComplete={handleRevealComplete}
               >
                 {children}
-              </EmphasisDialogWords>
+              </CalloutDialogWords>
               <span
-                className={`emphasis-chester-pop__advance${textRevealing ? " emphasis-chester-pop__advance--hidden" : ""}`}
+                className={`case-study-callout__advance${textRevealing ? " case-study-callout__advance--hidden" : ""}`}
                 aria-hidden
               >
                 ▼

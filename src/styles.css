@@ -76,7 +76,7 @@ a {
   align-items: baseline;
 }
 
-.hero-simple__catch {
+.hero-simple__mascotch {
   position: fixed;
   z-index: 40;
 }
@@ -438,19 +438,19 @@ a {
   }
 }
 
-/* CaseStudyChesterDialog — RPG callout (see CaseStudyChesterDialog.tsx). */
-.emphasis-chester-pop {
+/* CaseStudyCallout — RPG callout (see CaseStudyCallout.tsx). */
+.case-study-callout {
   position: relative;
   padding: 0 0 0.25rem;
 }
 
-.emphasis-chester-pop__dialog {
+.case-study-callout__dialog {
   margin-top: 0.9rem;
   cursor: pointer;
-  --emphasis-cat-width: 5.85rem;
-  --emphasis-inset-x: 0.85rem;
-  --emphasis-body-pad-l: 0.55rem;
-  --emphasis-inner-gap: 0.35rem;
+  --callout-mascot-width: 5.85rem;
+  --callout-inset-x: 0.85rem;
+  --callout-body-pad-l: 0.55rem;
+  --callout-inner-gap: 0.35rem;
   position: relative;
   width: 100%;
   overflow: visible;
@@ -462,12 +462,12 @@ a {
     0 10px 28px -12px rgb(0 0 0 / 0.55);
 }
 
-.emphasis-chester-pop__tab {
+.case-study-callout__tab {
   position: absolute;
   top: -1.1rem;
   left: calc(
-    var(--emphasis-body-pad-l) + var(--emphasis-cat-width) + var(--emphasis-inner-gap) +
-      var(--emphasis-inset-x)
+    var(--callout-body-pad-l) + var(--callout-mascot-width) + var(--callout-inner-gap) +
+      var(--callout-inset-x)
   );
   z-index: 2;
   margin: 0;
@@ -491,7 +491,7 @@ a {
     0 6px 14px -4px rgb(0 0 0 / 0.45);
 }
 
-.emphasis-chester-pop__tab::before {
+.case-study-callout__tab::before {
   content: "";
   position: absolute;
   top: 2px;
@@ -502,22 +502,22 @@ a {
   pointer-events: none;
 }
 
-.emphasis-chester-pop__dialog-body {
+.case-study-callout__dialog-body {
   overflow: visible;
-  padding: 0.15rem var(--emphasis-inset-x) 0 var(--emphasis-body-pad-l);
+  padding: 0.15rem var(--callout-inset-x) 0 var(--callout-body-pad-l);
 }
 
-.emphasis-chester-pop__inner {
+.case-study-callout__inner {
   display: flex;
   align-items: flex-end;
-  gap: var(--emphasis-inner-gap);
+  gap: var(--callout-inner-gap);
 }
 
-.emphasis-chester-pop__cat {
+.case-study-callout__mascot {
   flex-shrink: 0;
   align-self: flex-end;
   display: block;
-  width: var(--emphasis-cat-width);
+  width: var(--callout-mascot-width);
   height: auto;
   margin: -0.35rem 0 0;
   image-rendering: pixelated;
@@ -526,14 +526,14 @@ a {
   cursor: default;
 }
 
-.emphasis-chester-pop__copy {
+.case-study-callout__copy {
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: 0.55rem 0 1.2rem var(--emphasis-inset-x);
+  padding: 0.55rem 0 1.2rem var(--callout-inset-x);
 }
 
-.emphasis-chester-pop__quote {
+.case-study-callout__quote {
   display: block;
   margin: 0;
   font-size: 0.94rem;
@@ -542,22 +542,22 @@ a {
   color: #44281a;
 }
 
-.emphasis-chester-pop__advance {
+.case-study-callout__advance {
   position: absolute;
   right: 0;
   bottom: 0.35rem;
   font-size: 0.5rem;
   line-height: 1;
   color: #f97316;
-  animation: emphasis-chester-pop-blink 0.85s steps(1, end) infinite;
+  animation: case-study-callout-blink 0.85s steps(1, end) infinite;
 }
 
-.emphasis-chester-pop__advance--hidden {
+.case-study-callout__advance--hidden {
   opacity: 0;
   animation: none;
 }
 
-@keyframes emphasis-chester-pop-blink {
+@keyframes case-study-callout-blink {
   0%,
   49% {
     opacity: 1;
@@ -569,68 +569,68 @@ a {
 }
 
 @media (min-width: 640px) {
-  .emphasis-chester-pop__dialog {
-    --emphasis-cat-width: 7.1rem;
-    --emphasis-inset-x: 1rem;
-    --emphasis-body-pad-l: 0.65rem;
+  .case-study-callout__dialog {
+    --callout-mascot-width: 7.1rem;
+    --callout-inset-x: 1rem;
+    --callout-body-pad-l: 0.65rem;
   }
 
-  .emphasis-chester-pop__tab {
+  .case-study-callout__tab {
     top: -1.22rem;
     padding: 0.42rem 0.95rem 0.36rem;
     font-size: 0.8rem;
     letter-spacing: 0.16em;
   }
 
-  .emphasis-chester-pop__cat {
+  .case-study-callout__mascot {
     margin-top: -0.45rem;
   }
 
-  .emphasis-chester-pop__quote {
+  .case-study-callout__quote {
     font-size: 1.02rem;
   }
 
-  .emphasis-chester-pop__dialog-body {
+  .case-study-callout__dialog-body {
     padding-top: 0.2rem;
   }
 
-  .emphasis-chester-pop__copy {
+  .case-study-callout__copy {
     padding-top: 0.65rem;
     padding-bottom: 1.28rem;
   }
 }
 
 @media (max-width: 639px) {
-  .emphasis-chester-pop__dialog {
-    --emphasis-cat-width: 5.35rem;
+  .case-study-callout__dialog {
+    --callout-mascot-width: 5.35rem;
     display: flex;
     flex-direction: column;
     margin-top: 0.35rem;
     padding-top: 0.2rem;
   }
 
-  .emphasis-chester-pop__tab {
+  .case-study-callout__tab {
     position: relative;
     top: auto;
     left: auto;
     align-self: flex-start;
     margin: 0 0 0.4rem calc(
-      var(--emphasis-body-pad-l) + var(--emphasis-cat-width) + var(--emphasis-inner-gap) +
-        var(--emphasis-inset-x)
+      var(--callout-body-pad-l) + var(--callout-mascot-width) + var(--callout-inner-gap) +
+        var(--callout-inset-x)
     );
     max-width: calc(
-      100% - var(--emphasis-body-pad-l) - var(--emphasis-cat-width) -
-        var(--emphasis-inner-gap) - (2 * var(--emphasis-inset-x))
+      100% - var(--callout-body-pad-l) - var(--callout-mascot-width) -
+        var(--callout-inner-gap) - (2 * var(--callout-inset-x))
     );
   }
 
-  .emphasis-chester-pop__copy {
+  .case-study-callout__copy {
     padding-top: 0.35rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .emphasis-chester-pop__advance {
+  .case-study-callout__advance {
     animation: none;
     opacity: 1;
   }
