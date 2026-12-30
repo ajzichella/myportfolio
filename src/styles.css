@@ -690,6 +690,10 @@ a {
 }
 
 .emphasis-chester-pop__dialog {
+  --emphasis-cat-width: 4.85rem;
+  --emphasis-inset-x: 0.85rem;
+  --emphasis-body-pad-l: 0.55rem;
+  --emphasis-inner-gap: 0.35rem;
   position: relative;
   width: 100%;
   border-radius: 0.35rem;
@@ -703,7 +707,10 @@ a {
 .emphasis-chester-pop__tab {
   position: absolute;
   top: -0.95rem;
-  left: 0.85rem;
+  left: calc(
+    var(--emphasis-body-pad-l) + var(--emphasis-cat-width) + var(--emphasis-inner-gap) +
+      var(--emphasis-inset-x)
+  );
   z-index: 2;
   margin: 0;
   padding: 0.28rem 0.55rem;
@@ -718,20 +725,20 @@ a {
 }
 
 .emphasis-chester-pop__dialog-body {
-  padding: 0.35rem 0.85rem 0 0.55rem;
+  padding: 0.35rem 0 0 var(--emphasis-body-pad-l);
 }
 
 .emphasis-chester-pop__inner {
   display: flex;
   align-items: flex-end;
-  gap: 0.35rem;
+  gap: var(--emphasis-inner-gap);
 }
 
 .emphasis-chester-pop__cat {
   flex-shrink: 0;
   align-self: flex-end;
   display: block;
-  width: 4.85rem;
+  width: var(--emphasis-cat-width);
   height: auto;
   margin: 0;
   image-rendering: pixelated;
@@ -742,7 +749,7 @@ a {
   position: relative;
   flex: 1;
   min-width: 0;
-  padding: 0.55rem 0 0.95rem;
+  padding: 0.55rem var(--emphasis-inset-x) 0.95rem var(--emphasis-inset-x);
 }
 
 .emphasis-chester-pop__quote {
@@ -756,7 +763,7 @@ a {
 
 .emphasis-chester-pop__advance {
   position: absolute;
-  right: 0.1rem;
+  right: var(--emphasis-inset-x);
   bottom: 0;
   font-size: 0.5rem;
   line-height: 1;
@@ -781,12 +788,14 @@ a {
 }
 
 @media (min-width: 640px) {
-  .emphasis-chester-pop__tab {
-    top: -1.05rem;
+  .emphasis-chester-pop__dialog {
+    --emphasis-cat-width: 5.35rem;
+    --emphasis-inset-x: 1rem;
+    --emphasis-body-pad-l: 0.65rem;
   }
 
-  .emphasis-chester-pop__cat {
-    width: 5.35rem;
+  .emphasis-chester-pop__tab {
+    top: -1.05rem;
   }
 
   .emphasis-chester-pop__quote {
@@ -794,17 +803,18 @@ a {
   }
 
   .emphasis-chester-pop__dialog-body {
-    padding: 0.4rem 1rem 0 0.65rem;
+    padding-top: 0.4rem;
   }
 
   .emphasis-chester-pop__copy {
-    padding: 0.65rem 0 1rem;
+    padding-top: 0.65rem;
+    padding-bottom: 1rem;
   }
 }
 
 @media (max-width: 639px) {
-  .emphasis-chester-pop__cat {
-    width: 4.25rem;
+  .emphasis-chester-pop__dialog {
+    --emphasis-cat-width: 4.25rem;
   }
 }
 
